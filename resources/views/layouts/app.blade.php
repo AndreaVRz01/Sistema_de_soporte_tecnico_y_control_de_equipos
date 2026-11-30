@@ -250,6 +250,7 @@
                     'encargado_prestamos' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
                         ['label' => 'Préstamos', 'route' => 'loans.index', 'active' => 'loans.*', 'icon' => 'handshake'],
+                        ['label' => 'Consultar inventario', 'route' => 'equipment.availability', 'active' => 'equipment.availability', 'icon' => 'inventory_2'],
                         ['label' => 'Solicitudes de registro', 'route' => 'users.registrations.index', 'active' => 'users.registrations.*', 'icon' => 'person_check'],
                     ],
                     'tecnico' => [
@@ -257,7 +258,7 @@
                     ],
                     'usuario' => [
                         ['label' => 'Mi panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
-                        ['label' => 'Catálogo', 'route' => 'public.catalog', 'active' => 'public.*', 'icon' => 'inventory_2'],
+                        ['label' => 'Catálogo', 'route' => 'portal.catalog', 'active' => 'portal.catalog', 'icon' => 'inventory_2'],
                         ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.*', 'icon' => 'history'],
                     ],
                     default => [],
@@ -386,7 +387,7 @@
         </div>
     </aside>
 
-    <main id="private-main" class="ml-0 w-full flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 transition-[margin-left,width] duration-300 ease-in-out">
+    <main id="private-main" class="ml-0 min-w-0 w-full flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 transition-[margin-left,width] duration-300 ease-in-out">
             
             <!-- Encabezado de Página (Si se define en la vista) -->
             @hasSection('header')

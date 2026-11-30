@@ -36,6 +36,8 @@ class PublicCatalogController extends Controller
      */
     public function index(Request $request, EquipmentSearchService $searchService): View
     {
+        $isInternalCatalog = $request->routeIs('portal.catalog');
+        $catalogRoute = $isInternalCatalog ? 'portal.catalog' : 'public.catalog';
         $query = Equipment::available()->with('category');
         $isFuzzySearch = false;
 
@@ -76,7 +78,15 @@ class PublicCatalogController extends Controller
         $availableEquipmentCount = Equipment::available()->count();
         $friendlyNames = self::$friendlyCategoryNames;
 
-        return view('public.catalog', compact('equipment', 'categories', 'availableEquipmentCount', 'friendlyNames', 'isFuzzySearch'));
+        return view('public.catalog', compact(
+            'equipment',
+            'categories',
+            'availableEquipmentCount',
+            'friendlyNames',
+            'isFuzzySearch',
+            'isInternalCatalog',
+            'catalogRoute'
+        ));
     }
 
     /**
@@ -256,7 +266,9 @@ class PublicCatalogController extends Controller
                 ]);
             }
 
-            return redirect()->route('public.catalog')->with('success', "¡Solicitud recibida! Folio asignado: {$loan->folio}. Acuda a ventanilla una vez aprobada.");
+            $catalogRoute = $request->routeIs('portal.catalog.request') ? 'portal.catalog' : 'public.catalog';
+
+            return redirect()->route($catalogRoute)->with('success', "¡Solicitud recibida! Folio asignado: {$loan->folio}. Acuda a ventanilla una vez aprobada.");
         } catch (\Throwable $e) {
             DB::rollBack();
             report($e);

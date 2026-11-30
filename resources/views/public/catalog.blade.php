@@ -1,4 +1,4 @@
-@extends('layouts.public')
+@extends($isInternalCatalog ? 'layouts.app' : 'layouts.public')
 
 @section('title', 'Catálogo Institucional de Equipos y Préstamos')
 
@@ -68,7 +68,7 @@
             {{-- ============================================================ --}}
             {{-- BARRA DE BÚSQUEDA CON SUGERENCIAS (sólo aplica con el botón) --}}
             {{-- ============================================================ --}}
-            <form method="GET" action="{{ route('public.catalog') }}" id="catalogSearchForm" data-equipment-search data-suggestions-url="{{ route('public.catalog.suggestions') }}" class="mt-6 max-w-2xl relative">
+            <form method="GET" action="{{ route($catalogRoute) }}" id="catalogSearchForm" data-equipment-search data-suggestions-url="{{ route('public.catalog.suggestions') }}" class="mt-6 max-w-2xl relative">
                 @if(request('category'))
                     <input type="hidden" name="category" value="{{ request('category') }}">
                 @endif
@@ -143,7 +143,7 @@
             @endphp
             <nav class="space-y-1">
                 <a
-                    href="{{ route('public.catalog', array_filter(['q' => request('q')])) }}"
+                    href="{{ route($catalogRoute, array_filter(['q' => request('q')])) }}"
                     @if (!request('category')) aria-current="page" @endif
                     class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition {{ !request('category') ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                 >
@@ -158,7 +158,7 @@
                         $cName = $friendlyNames[$cat->code] ?? $cat->name;
                     @endphp
                     <a
-                        href="{{ route('public.catalog', array_filter(['category' => $cat->code, 'q' => request('q')])) }}"
+                        href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q')])) }}"
                         @if (request('category') === $cat->code) aria-current="page" @endif
                         class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition {{ request('category') === $cat->code ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                     >
@@ -170,6 +170,7 @@
                     </a>
                 @endforeach
             </nav>
+            @if (!$isInternalCatalog)
             <div class="mt-4 rounded-xl bg-surface-container-low p-3 dark:bg-primary">
                 <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-secondary">¿Aún no tienes cuenta?</p>
                 <p class="mt-1 text-xs text-on-surface-variant dark:text-inverse-primary">Regístrate y espera la aprobación del personal institucional.</p>
@@ -177,6 +178,7 @@
                     Crear cuenta <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>
             </div>
+            @endif
         </aside>
 
         {{-- ============================================================ --}}
@@ -198,12 +200,12 @@
                             <span class="text-xs text-on-surface-variant dark:text-inverse-primary">Búsqueda activa:</span>
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/20 border border-secondary text-primary dark:text-surface font-mono text-xs font-semibold">
                                 "{{ request('q') }}"
-                                <a href="{{ route('public.catalog', array_filter(['category' => request('category')])) }}"
+                                <a href="{{ route($catalogRoute, array_filter(['category' => request('category')])) }}"
                                    class="text-primary hover:text-error dark:text-surface ml-1" title="Eliminar filtro de búsqueda">
                                     <span class="material-symbols-outlined text-sm">cancel</span>
                                 </a>
                             </span>
-                            <a href="{{ route('public.catalog') }}" class="text-xs text-secondary hover:underline font-medium ml-2">
+                            <a href="{{ route($catalogRoute) }}" class="text-xs text-secondary hover:underline font-medium ml-2">
                                 Restablecer todo
                             </a>
                         </div>
@@ -359,12 +361,12 @@
                         </p>
                         <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
                             @if (request()->hasAny(['q', 'category']))
-                                <a href="{{ route('public.catalog') }}" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-5 py-2.5 font-mono text-xs font-bold uppercase text-on-surface-variant transition hover:bg-surface-container dark:text-inverse-primary dark:hover:bg-primary">
+                                <a href="{{ route($catalogRoute) }}" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-5 py-2.5 font-mono text-xs font-bold uppercase text-on-surface-variant transition hover:bg-surface-container dark:text-inverse-primary dark:hover:bg-primary">
                                     <span class="material-symbols-outlined text-base">filter_alt_off</span>
                                     <span>Limpiar filtros</span>
                                 </a>
                             @else
-                                <a href="{{ route('public.catalog') }}" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-5 py-2.5 font-mono text-xs font-bold uppercase text-on-surface-variant transition hover:bg-surface-container dark:text-inverse-primary dark:hover:bg-primary">
+                                <a href="{{ route($catalogRoute) }}" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-5 py-2.5 font-mono text-xs font-bold uppercase text-on-surface-variant transition hover:bg-surface-container dark:text-inverse-primary dark:hover:bg-primary">
                                     <span class="material-symbols-outlined text-base">restart_alt</span>
                                     <span>Ver catálogo completo</span>
                                 </a>
@@ -381,6 +383,7 @@
     </div>
 </section>
 
+@if (!$isInternalCatalog)
 <!-- ========================================================================= -->
 <!-- SECCIÓN DE INFORMACIÓN: CÓMO FUNCIONA EL PRÉSTAMO                         -->
 <!-- ========================================================================= -->
@@ -508,6 +511,7 @@
         </div>
     </div>
 </div>
+@endif
 
 <!-- ========================================================================= -->
 <!-- MODAL: SOLICITUD DE PRÉSTAMO PÚBLICA                                      -->
@@ -527,7 +531,7 @@
             </button>
         </div>
 
-        <form method="POST" action="{{ route('public.catalog.request') }}" class="space-y-4">
+        <form method="POST" action="{{ route($isInternalCatalog ? 'portal.catalog.request' : 'public.catalog.request') }}" class="space-y-4">
             @csrf
             <input type="hidden" name="equipment_id" id="publicLoanEquipId" value="" />
 
