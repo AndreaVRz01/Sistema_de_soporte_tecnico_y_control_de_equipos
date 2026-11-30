@@ -107,8 +107,8 @@ class EquipmentService
 
     private function authorize(User $actor): void
     {
-        if (!\in_array($actor->role, [User::ROLE_ADMIN, User::ROLE_ENCARGADO_ACTIVOS], true)) {
-            throw new AuthorizationException('Solo el administrador o el encargado de activos puede modificar el inventario.');
+        if (! in_array($actor->role, [User::ROLE_ADMIN, User::ROLE_SUPERVISOR, User::ROLE_ENCARGADO_ACTIVOS], true)) {
+            throw new AuthorizationException('No tienes permiso para modificar el inventario.');
         }
     }
 }

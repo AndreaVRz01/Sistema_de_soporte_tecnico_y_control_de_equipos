@@ -80,8 +80,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [EquipmentController::class, 'store'])->name('store');
         Route::get('/{equipment}', [EquipmentController::class, 'show'])->name('show');
         Route::put('/{equipment}', [EquipmentController::class, 'update'])->name('update');
-        Route::delete('/{equipment}', [EquipmentController::class, 'destroy'])
-            ->middleware('role:admin,encargado_activos')->name('destroy');
+        Route::patch('/{equipment}/desactivar', [EquipmentController::class, 'deactivate'])->name('deactivate');
+        Route::patch('/{equipment}/reactivar', [EquipmentController::class, 'reactivate'])->name('reactivate');
     });
 
     Route::prefix('prestamos')->name('loans.')->middleware('role:admin,supervisor,encargado_prestamos')->group(function () {
