@@ -22,7 +22,66 @@
 <div class="space-y-6">
     @php
         $rejectedList = $rejectedLoans ?? collect();
+        $allSanctions = $mySanctions ?? collect();
+        $activeSanctionsList = $activeSanctions ?? collect();
+        $borrowAllowed = $canBorrow ?? $user->canBorrow();
+        $sanctionTypeLabels = [
+            'suspension_temporal' => 'Suspensión temporal',
+            'cobro_reparacion' => 'Cobro por daño o pérdida',
+            'amonestacion_escrita' => 'Amonestación escrita',
+            'bloqueo_definitivo' => 'Bloqueo definitivo',
+        ];
     @endphp
+
+    @if ($activeSanctionsList->isNotEmpty() || !$borrowAllowed)
+        <section class="rounded-2xl bg-error-container border border-error/40 text-on-error-container p-4 sm:p-5 neu-raised space-y-3" aria-label="Sanciones activas en tu cuenta">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-error text-2xl shrink-0">gavel</span>
+                    <div>
+                        <h2 class="font-headline text-sm sm:text-base font-bold">
+                            {{ $activeSanctionsList->isNotEmpty()
+                                ? 'Tienes ' . $activeSanctionsList->count() . ($activeSanctionsList->count() === 1 ? ' sanción activa' : ' sanciones activas') . ' en tu cuenta'
+                                : 'Tu cuenta presenta restricciones activas' }}
+                        </h2>
+                        <p class="font-body text-xs mt-0.5 font-semibold">
+                            {{ !$borrowAllowed
+                                ? 'Actualmente no puedes solicitar préstamos de equipos hasta que la sanción sea cumplida o levantada por administración.'
+                                : 'Revisa los detalles y fechas de seguimiento de tus sanciones.' }}
+                        </p>
+                    </div>
+                </div>
+                <span class="shrink-0 rounded-full bg-error text-on-error px-3 py-1 font-mono text-[10px] font-bold uppercase">
+                    {{ !$borrowAllowed ? 'Préstamos bloqueados' : 'Sanción activa' }}
+                </span>
+            </div>
+
+            @if ($activeSanctionsList->isNotEmpty())
+                <div class="space-y-2 pl-0 sm:pl-8">
+                    @foreach ($activeSanctionsList as $sanction)
+                        <div class="rounded-xl bg-white/80 dark:bg-primary/80 border border-error/30 p-3 text-xs space-y-1 text-[#001a2b] dark:text-surface">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-mono font-bold uppercase text-error dark:text-error-container">
+                                    {{ $sanctionTypeLabels[$sanction->sanction_type] ?? ucfirst(str_replace('_', ' ', $sanction->sanction_type)) }}
+                                </span>
+                                <span class="font-mono text-[11px] text-on-surface-variant dark:text-inverse-primary">
+                                    Vigencia: {{ $sanction->start_date?->format('d/m/Y') }}
+                                    {{ $sanction->end_date ? 'al ' . $sanction->end_date->format('d/m/Y') : '· Indefinido' }}
+                                </span>
+                            </div>
+                            <p class="font-body"><strong>Motivo:</strong> {{ $sanction->reason }}</p>
+                            @if ($sanction->amount_to_pay > 0)
+                                <p class="font-mono text-[11px]">
+                                    <strong>Monto por daño/reposición:</strong> ${{ number_format($sanction->amount_to_pay, 2) }} MXN
+                                    ({{ $sanction->is_paid ? 'Pagado' : 'Pendiente de pago' }})
+                                </p>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </section>
+    @endif
 
     @if ($rejectedList->isNotEmpty())
         <section class="rounded-2xl bg-error-container border border-error/35 text-on-error-container p-4 neu-raised space-y-2" aria-label="Solicitudes de préstamo no aceptadas">
@@ -101,6 +160,64 @@
                     <p class="p-5 font-body text-sm text-outline">Aún no has enviado reportes.</p>
                 @endforelse
             </div>
+        </div>
+    </section>
+
+    <section class="neu-raised rounded-2xl overflow-hidden" aria-label="Historial de sanciones">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-outline-variant/30">
+            <div>
+                <h2 class="font-headline font-bold text-primary dark:text-surface flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg {{ $activeSanctionsList->isNotEmpty() ? 'text-error' : 'text-secondary' }}">gavel</span>
+                    <span>Mis sanciones y restricciones</span>
+                </h2>
+                <p class="font-body text-xs text-outline mt-0.5">Medidas disciplinarias, fechas de vigencia y estado para solicitar préstamos.</p>
+            </div>
+            <span class="rounded-full px-3 py-1 font-mono text-[10px] font-bold {{ $borrowAllowed ? 'bg-emerald-50 text-emerald-800 border border-emerald-300' : 'bg-error-container text-on-error-container border border-error/40' }}">
+                {{ $borrowAllowed ? 'Habilitado para préstamos' : 'Solicitudes de préstamo bloqueadas' }}
+            </span>
+        </div>
+        <div class="divide-y divide-outline-variant/20">
+            @forelse ($allSanctions as $sanction)
+                @php
+                    $sanctionBadge = match ($sanction->status) {
+                        'activa' => 'bg-error-container text-on-error-container border border-error/40',
+                        'cumplida' => 'bg-emerald-50 text-emerald-800 border border-emerald-300',
+                        default => 'bg-gray-100 text-gray-700 border border-gray-300',
+                    };
+                    $sanctionStatusLabel = match ($sanction->status) {
+                        'activa' => 'Activa (Impide préstamos)',
+                        'cumplida' => 'Cumplida / Levantada',
+                        default => ucfirst($sanction->status),
+                    };
+                @endphp
+                <div class="p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 min-w-0 flex-1">
+                        <p class="font-mono text-xs font-bold text-primary dark:text-surface">
+                            {{ $sanctionTypeLabels[$sanction->sanction_type] ?? ucfirst(str_replace('_', ' ', $sanction->sanction_type)) }}
+                        </p>
+                        <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">
+                            <strong>Motivo:</strong> {{ $sanction->reason }}
+                        </p>
+                        <p class="font-mono text-[11px] text-outline">
+                            Del {{ $sanction->start_date?->format('d/m/Y') }}
+                            {{ $sanction->end_date ? 'al ' . $sanction->end_date->format('d/m/Y') : '· Vigencia indefinida' }}
+                            @if ($sanction->amount_to_pay > 0)
+                                · Monto: ${{ number_format($sanction->amount_to_pay, 2) }} MXN ({{ $sanction->is_paid ? 'Pagado' : 'Pendiente' }})
+                            @endif
+                        </p>
+                        @if ($sanction->resolution_notes)
+                            <p class="font-body text-[11px] text-emerald-700 dark:text-emerald-400">
+                                <strong>Resolución:</strong> {{ $sanction->resolution_notes }}
+                            </p>
+                        @endif
+                    </div>
+                    <span class="shrink-0 self-start rounded-full px-2.5 py-1 font-mono text-[10px] font-bold {{ $sanctionBadge }}">
+                        {{ $sanctionStatusLabel }}
+                    </span>
+                </div>
+            @empty
+                <p class="p-5 font-body text-sm text-outline">No tienes sanciones registradas en tu cuenta.</p>
+            @endforelse
         </div>
     </section>
 

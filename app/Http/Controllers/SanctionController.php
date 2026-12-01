@@ -4,13 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Sanction;
 use App\Models\User;
+use App\Notifications\SanctionApplied;
 use App\Rules\ValidOperativeDate;
+use App\Services\ActivityLogService;
 use App\Services\AuditService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class SanctionController extends Controller
@@ -90,6 +93,18 @@ class SanctionController extends Controller
                 'advertencia'
             );
 
+            app(ActivityLogService::class)->record($user, 'sancion.aplicada', $sanction, [
+                'operator_id' => Auth::id(),
+                'sanction_type' => $sanction->sanction_type,
+                'reason' => $sanction->reason,
+                'start_date' => $sanction->start_date?->format('Y-m-d'),
+                'end_date' => $sanction->end_date?->format('Y-m-d'),
+            ]);
+
+            if (Schema::hasTable('notifications')) {
+                $user->notify(new SanctionApplied($sanction, Auth::user()?->name));
+            }
+
             if ($request->wantsJson()) {
                 return response()->json([
                     'success' => true,
@@ -147,6 +162,12 @@ class SanctionController extends Controller
                 $validated,
                 'normal'
             );
+
+            app(ActivityLogService::class)->record($user, 'sancion.levantada', $sanction, [
+                'operator_id' => Auth::id(),
+                'status' => $validated['status'],
+                'resolution_notes' => $validated['resolution_notes'],
+            ]);
 
             return redirect()->route('sanctions.index')->with('success', "Sanción actualizada con éxito.");
         } catch (\Throwable $e) {

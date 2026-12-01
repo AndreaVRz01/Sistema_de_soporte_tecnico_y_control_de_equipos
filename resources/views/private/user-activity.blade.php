@@ -35,6 +35,22 @@
                                     <span class="block mt-1 text-xs text-error font-medium">Motivo: {{ $reason }}</span>
                                 @endif
                             @endif
+                            @if ($entry->event === 'sancion.aplicada')
+                                @php
+                                    $sanctionReason = $entry->metadata['reason'] ?? $entry->subject?->reason;
+                                @endphp
+                                @if ($sanctionReason)
+                                    <span class="block mt-1 text-xs text-error font-medium">Motivo: {{ $sanctionReason }}</span>
+                                @endif
+                            @endif
+                            @if ($entry->event === 'sancion.levantada')
+                                @php
+                                    $resolutionNotes = $entry->metadata['resolution_notes'] ?? $entry->subject?->resolution_notes;
+                                @endphp
+                                @if ($resolutionNotes)
+                                    <span class="block mt-1 text-xs text-emerald-700 font-medium">Resolución: {{ $resolutionNotes }}</span>
+                                @endif
+                            @endif
                         </td>
                     </tr>
                 @empty

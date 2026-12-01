@@ -209,5 +209,60 @@ it('valida las mismas restricciones de fecha y horario en solicitudes del catál
         'expected_return_date' => '2026-11-28T11:30',
     ])->assertRedirect(route('public.catalog'));
 
+    // Más de 30 días bloqueado (27 dic = 31 días desde 26 nov; 28 dic = 32 días)
+    $this->actingAs($requester)->post(route('public.catalog.request'), [
+        'equipment_id' => $equipment->id,
+        'purpose' => 'Práctica fuera de límite',
+        'location_of_use' => 'Aula 2',
+        'expected_return_date' => '2026-12-28T10:00',
+    ])->assertSessionHasErrors('expected_return_date');
+
+    // Exactamente 30 días permitido dentro del horario operativo (26 dic = sábado 10:00)
+    $this->actingAs($requester)->post(route('public.catalog.request'), [
+        'equipment_id' => $equipment->id,
+        'purpose' => 'Práctica en límite 30 días',
+        'location_of_use' => 'Aula 2',
+        'expected_return_date' => '2026-12-26T10:00',
+    ])->assertRedirect(route('public.catalog'));
+
+    Carbon::setTestNow();
+});
+
+it('muestra las sanciones activas al usuario sancionado e informa el bloqueo de préstamos', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    $this->actingAs($admin)->post(route('sanctions.store'), [
+        'user_id' => $student->id,
+        'sanction_type' => 'suspension_temporal',
+        'reason' => 'Devolución con daño en pantalla',
+        'start_date' => '2026-11-30',
+        'end_date' => '2026-12-07',
+    ])->assertRedirect(route('sanctions.index'));
+
+    $this->actingAs($student)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Devolución con daño en pantalla')
+        ->assertSee('Préstamos bloqueados')
+        ->assertSee('Activa (Impide préstamos)');
+
+    $this->actingAs($student)
+        ->get(route('portal.activity'))
+        ->assertOk()
+        ->assertSee('Sanción aplicada')
+        ->assertSee('Devolución con daño en pantalla');
+
+    $this->actingAs($student)
+        ->get(route('public.catalog'))
+        ->assertOk()
+        ->assertSee('Tu cuenta tiene una sanción activa y no puedes solicitar préstamos');
+
     Carbon::setTestNow();
 });

@@ -12,6 +12,7 @@ class OperatingSchedule
     public const WEEKDAY_END_MINUTES = 20 * 60;   // 20:00
     public const SATURDAY_START_MINUTES = 9 * 60; // 09:00
     public const SATURDAY_END_MINUTES = 13 * 60;  // 13:00
+    public const MAX_LOAN_DAYS = 30;
 
     /**
      * Valida una fecha de calendario (sin hora): no permite días pasados ni domingos.
@@ -38,11 +39,12 @@ class OperatingSchedule
     /**
      * Valida una fecha y hora operativa de préstamo/devolución:
      * - No permite días pasados ni horas anteriores al momento actual.
+     * - No permite exceder el límite máximo de días (por defecto 30 días / 1 mes).
      * - Domingos: inhábil (sin horario disponible).
      * - Lunes a viernes: 07:00 a 20:00 hrs.
      * - Sábados: 09:00 a 13:00 hrs.
      */
-    public static function validateDateTime(string $value, bool $requireFuture = true): ?string
+    public static function validateDateTime(string $value, bool $requireFuture = true, ?int $maxDays = self::MAX_LOAN_DAYS): ?string
     {
         try {
             $dateTime = Carbon::parse($value);
@@ -52,6 +54,10 @@ class OperatingSchedule
 
         if ($dateTime->copy()->startOfDay()->lt(today())) {
             return 'No se pueden seleccionar días pasados. Solo se permite la fecha actual o fechas futuras.';
+        }
+
+        if ($maxDays !== null && $dateTime->copy()->startOfDay()->gt(today()->addDays($maxDays))) {
+            return "La fecha pactada de devolución no puede exceder un máximo de 1 mes ({$maxDays} días) a partir de la fecha actual.";
         }
 
         if ($dateTime->isSunday()) {
