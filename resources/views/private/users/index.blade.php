@@ -112,12 +112,22 @@
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">No. Identificación</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Rol Asignado</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Carrera / Área</th>
+                        <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Advertencias</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Estado Operativo</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase text-right">Acciones</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-outline-variant/30">
                     @forelse ($users as $user)
+                        @php
+                            $warningBadge = $user->warningStatusBadge();
+                            $warningBadgeClasses = match ($warningBadge['tone']) {
+                                'danger' => 'bg-error-container text-on-error-container border border-error/40',
+                                'orange' => 'bg-orange-100 text-orange-900 border border-orange-300',
+                                'amber' => 'bg-amber-100 text-amber-900 border border-amber-300',
+                                default => 'bg-surface-container text-on-surface-variant border border-outline-variant/40',
+                            };
+                        @endphp
                         <tr class="hover:bg-surface-container/50 dark:hover:bg-primary/40 transition-colors">
                             <!-- Usuario / Correo -->
                             <td class="p-3.5">
@@ -155,6 +165,18 @@
                                 {{ $user->career_or_department ?? 'Sin Asignar' }}
                             </td>
 
+                            <!-- Advertencias -->
+                            <td class="p-3.5">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold {{ $warningBadgeClasses }}">
+                                    @if ($warningBadge['blocked'])
+                                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    @elseif ($warningBadge['count'] > 0)
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                    @endif
+                                    {{ $warningBadge['label'] }}
+                                </span>
+                            </td>
+
                             <!-- Estado -->
                             <td class="p-3.5">
                                 @if ($user->status === 'activo')
@@ -163,7 +185,7 @@
                                     </span>
                                 @elseif ($user->status === 'sancionado')
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/40 font-mono text-[10px] font-bold">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Sancionado
+                                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Bloqueado
                                     </span>
                                 @else
                                     <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-mono text-[10px]">
@@ -175,10 +197,20 @@
                             <!-- Acciones -->
                             <td class="p-3.5 text-right">
                                 <div class="flex items-center justify-end gap-1">
+                                    @if ($warningBadge['blocked'])
+                                        <button type="button"
+                                            onclick="openUnlockUserFromUsersModal({{ $user->id }}, @js($user->name), @js($warningBadge['label']))"
+                                            class="neu-btn-secondary px-2 py-1 rounded-lg font-mono text-[10px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer"
+                                            title="Desbloquear cuenta y reiniciar advertencias activas a 0/4">
+                                            <span class="material-symbols-outlined text-sm">lock_open</span>
+                                            <span>Desbloquear</span>
+                                        </button>
+                                    @endif
+
                                     <!-- Alternar Estatus -->
                                     <form method="POST" action="{{ route('users.toggle-status', $user) }}" class="inline">
                                         @csrf
-                                        <button type="submit" class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="{{ $user->status === 'activo' ? 'Suspender acceso' : 'Reactivar acceso' }}">
+                                        <button type="submit" class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors cursor-pointer" title="{{ $user->status === 'activo' ? 'Suspender acceso' : 'Reactivar acceso' }}">
                                             <span class="material-symbols-outlined text-base">{{ $user->status === 'activo' ? 'toggle_on' : 'toggle_off' }}</span>
                                         </button>
                                     </form>
@@ -186,7 +218,7 @@
                                     <!-- Reset provisional -->
                                     <form method="POST" action="{{ route('users.reset-credentials', $user) }}" class="inline" onsubmit="return confirm('¿Emitir credencial provisional temporal para este usuario?')">
                                         @csrf
-                                        <button type="submit" class="p-1 rounded-lg hover:bg-amber-50 text-on-surface-variant hover:text-secondary transition-colors" title="Generar clave temporal">
+                                        <button type="submit" class="p-1 rounded-lg hover:bg-amber-50 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" title="Generar clave temporal">
                                             <span class="material-symbols-outlined text-base">password</span>
                                         </button>
                                     </form>
@@ -195,7 +227,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="p-8 text-center text-outline">
+                            <td colspan="7" class="p-8 text-center text-outline">
                                 <span class="material-symbols-outlined text-3xl mb-1 block">manage_accounts</span>
                                 <p class="font-headline font-semibold text-sm">No se encontraron usuarios coincidentes.</p>
                             </td>
@@ -343,12 +375,63 @@
     </div>
 </div>
 
+<!-- ========================================================================= -->
+<!-- MODAL: DESBLOQUEAR USUARIO (REINICIO 0/4 SIN BORRAR HISTORIAL)            -->
+<!-- ========================================================================= -->
+<div id="modalUnlockUserFromUsers" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="neu-raised rounded-2xl w-full max-w-md p-6 border border-outline-variant/40 shadow-xl">
+        <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-700 text-xl">lock_open</span>
+                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">Desbloquear Cuenta</h3>
+            </div>
+            <button type="button" onclick="closeUnlockUserFromUsersModal()" class="text-outline hover:text-primary cursor-pointer">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <form id="unlockUserFromUsersForm" method="POST" action="" class="space-y-4">
+            @csrf
+
+            <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-3 text-xs text-emerald-950 space-y-1">
+                <p><strong>Usuario:</strong> <span id="unlockUserFromUsersName"></span></p>
+                <p><strong>Situación actual:</strong> <span id="unlockUserFromUsersBadge" class="font-mono font-bold"></span></p>
+                <p class="pt-1">Sus advertencias y bloqueos activos se marcarán como <strong>Resueltas / Inactivas</strong> (reiniciando a <strong>0/4</strong>) sin borrar el historial en base de datos.</p>
+            </div>
+
+            <div class="space-y-1">
+                <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Nota del desbloqueo (opcional)</label>
+                <textarea name="resolution_notes" rows="2" placeholder="Ej. Desbloqueo autorizado tras aclaración administrativa..." class="neu-inset w-full px-3 py-2 rounded-xl text-xs"></textarea>
+            </div>
+
+            <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
+                <button type="button" onclick="closeUnlockUserFromUsersModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                    Cancelar
+                </button>
+                <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">lock_open</span>
+                    <span>Desbloquear (0/4)</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
     function openCreateUserModal() {
         document.getElementById('modalCreateUser').classList.remove('hidden');
     }
     function closeCreateUserModal() {
         document.getElementById('modalCreateUser').classList.add('hidden');
+    }
+    function openUnlockUserFromUsersModal(userId, userName, badgeLabel) {
+        document.getElementById('unlockUserFromUsersName').textContent = userName;
+        document.getElementById('unlockUserFromUsersBadge').textContent = badgeLabel;
+        document.getElementById('unlockUserFromUsersForm').action = `/sanciones/usuarios/${userId}/desbloquear`;
+        document.getElementById('modalUnlockUserFromUsers').classList.remove('hidden');
+    }
+    function closeUnlockUserFromUsersModal() {
+        document.getElementById('modalUnlockUserFromUsers').classList.add('hidden');
     }
 </script>
 @endsection

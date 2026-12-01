@@ -12,7 +12,9 @@ class SanctionApplied extends Notification
 
     public function __construct(
         private readonly Sanction $sanction,
-        private readonly ?string $appliedByName = null
+        private readonly ?string $appliedByName = null,
+        private readonly ?int $activeWarningsCount = null,
+        private readonly bool $accountBlocked = false
     ) {
     }
 
@@ -23,13 +25,19 @@ class SanctionApplied extends Notification
 
     public function toArray(object $notifiable): array
     {
-        $typeLabel = match ($this->sanction->sanction_type) {
-            'suspension_temporal' => 'Suspensión temporal',
-            'cobro_reparacion' => 'Cobro por daño o pérdida',
-            'amonestacion_escrita' => 'Amonestación escrita',
-            'bloqueo_definitivo' => 'Bloqueo definitivo',
-            default => ucfirst(str_replace('_', ' ', (string) $this->sanction->sanction_type)),
-        };
+        $typeLabel = $this->sanction->typeLabel();
+        $max = Sanction::MAX_WARNINGS;
+
+        if ($this->sanction->isDirectBlock()) {
+            $message = "Tu cuenta fue bloqueada de forma directa ({$typeLabel}): {$this->sanction->reason}";
+        } elseif ($this->accountBlocked) {
+            $count = $this->activeWarningsCount ?? $max;
+            $message = "Alcanzaste {$count}/{$max} advertencias y tu cuenta fue bloqueada automáticamente. Motivo: {$this->sanction->reason}";
+        } elseif ($this->activeWarningsCount !== null) {
+            $message = "Recibiste una advertencia ({$this->activeWarningsCount}/{$max}): {$this->sanction->reason}. Al llegar a {$max} advertencias tu cuenta se bloqueará automáticamente.";
+        } else {
+            $message = "Se te aplicó una sanción ({$typeLabel}): {$this->sanction->reason}";
+        }
 
         return [
             'sanction_id' => $this->sanction->id,
@@ -38,7 +46,9 @@ class SanctionApplied extends Notification
             'start_date' => $this->sanction->start_date?->format('d/m/Y'),
             'end_date' => $this->sanction->end_date?->format('d/m/Y'),
             'applied_by' => $this->appliedByName ?? $this->sanction->appliedBy?->name,
-            'message' => "Se te aplicó una sanción ({$typeLabel}): {$this->sanction->reason}",
+            'active_warnings_count' => $this->activeWarningsCount,
+            'account_blocked' => $this->accountBlocked,
+            'message' => $message,
         ];
     }
 }

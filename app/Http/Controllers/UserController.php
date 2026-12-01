@@ -21,7 +21,13 @@ class UserController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = User::withCount(['loans', 'reportedIncidents', 'sanctions']);
+        $query = User::withCount([
+            'loans',
+            'reportedIncidents',
+            'sanctions',
+            'sanctions as active_warnings_count' => fn ($q) => $q->activeWarnings(),
+            'sanctions as active_direct_blocks_count' => fn ($q) => $q->activeDirectBlocks(),
+        ]);
 
         // 1. Filtro por Rol Operativo
         if ($role = $request->input('role')) {
@@ -303,15 +309,28 @@ class UserController extends Controller
      */
     public function toggleStatus(Request $request, User $user): RedirectResponse
     {
+        $wasSanctioned = $user->status === 'sancionado';
         $newStatus = ($user->status === 'activo') ? 'inactivo' : 'activo';
-        $user->update(['status' => $newStatus]);
+
+        DB::transaction(function () use ($user, $wasSanctioned, $newStatus): void {
+            if ($wasSanctioned && $newStatus === 'activo') {
+                $user->sanctions()
+                    ->where('status', 'activa')
+                    ->update([
+                        'status' => 'cumplida',
+                        'resolution_notes' => 'Cuenta reactivada por el administrador. Contador de advertencias reiniciado a 0/' . \App\Models\Sanction::MAX_WARNINGS . '.',
+                    ]);
+            }
+
+            $user->update(['status' => $newStatus]);
+        });
 
         AuditService::log(
             'User',
             $user->id,
-            'USUARIO_STATUS_CAMBIO',
+            $wasSanctioned && $newStatus === 'activo' ? 'USUARIO_DESBLOQUEADO' : 'USUARIO_STATUS_CAMBIO',
             "Cambio de estatus para {$user->name}: {$newStatus}",
-            ['nuevo_estatus' => $newStatus],
+            ['nuevo_estatus' => $newStatus, 'desde_sancionado' => $wasSanctioned],
             ($newStatus === 'inactivo') ? 'advertencia' : 'normal'
         );
 

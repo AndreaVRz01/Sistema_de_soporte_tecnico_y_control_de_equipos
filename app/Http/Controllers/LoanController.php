@@ -112,9 +112,9 @@ class LoanController extends Controller
 
         $borrower = User::findOrFail($validated['user_id']);
 
-        // Verificación de sanciones activas
+        // Verificación de bloqueo por sanciones (4/4 advertencias o bloqueo directo)
         if (!$borrower->canBorrow()) {
-            return back()->withInput()->with('error', "El usuario {$borrower->name} cuenta con sanciones activas o suspensión temporal. No es posible generar el préstamo.");
+            return back()->withInput()->with('error', "El usuario {$borrower->name} tiene la cuenta bloqueada por sanciones (4/4 advertencias o bloqueo directo). No es posible generar el préstamo.");
         }
 
         // Generación de Folio Institucional: PR-YYYY-####

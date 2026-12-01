@@ -1,0 +1,359 @@
+<?php
+
+use App\Models\Category;
+use App\Models\Equipment;
+use App\Models\Sanction;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+function warningTestEquipment(string $code = 'WRN-001'): Equipment
+{
+    $category = Category::firstOrCreate(
+        ['code' => 'WRN'],
+        ['name' => 'Pruebas Advertencias']
+    );
+
+    return Equipment::create([
+        'category_id' => $category->id,
+        'inventory_code' => $code,
+        'serial_number' => 'SN-' . $code,
+        'name' => 'Laptop de prueba',
+        'brand' => 'Dell',
+        'model' => 'Latitude',
+        'status' => 'disponible',
+        'functional_status' => 'funcional',
+        'physical_condition' => 'bueno',
+    ]);
+}
+
+it('acumula advertencias de 1/4 a 3/4 sin bloquear y bloquea automáticamente al llegar a 4/4', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+    $equipment = warningTestEquipment('WRN-100');
+
+    // Advertencias 1, 2 y 3: no bloquean la cuenta
+    foreach (range(1, 3) as $step) {
+        $this->actingAs($admin)->post(route('sanctions.store'), [
+            'user_id' => $student->id,
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => "Retraso menor #{$step}",
+            'start_date' => '2026-11-30',
+        ])->assertRedirect(route('sanctions.index'));
+
+        $student->refresh();
+
+        expect($student->status)->toBe('activo')
+            ->and($student->activeWarningsCount())->toBe($step)
+            ->and($student->canBorrow())->toBeTrue();
+
+        $this->actingAs($admin)
+            ->get(route('users.index'))
+            ->assertOk()
+            ->assertSee("{$step}/4 advertencias");
+
+        $this->actingAs($admin)
+            ->get(route('sanctions.index'))
+            ->assertOk()
+            ->assertSee("{$step}/4 advertencias");
+
+        $this->actingAs($student)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee("Llevas {$step} de 4 advertencias")
+            ->assertSee("Retraso menor #{$step}")
+            ->assertSee('Habilitado para préstamos');
+    }
+
+    // Con 3/4 advertencias aún puede solicitar un préstamo
+    $this->actingAs($student)->post(route('public.catalog.request'), [
+        'equipment_id' => $equipment->id,
+        'purpose' => 'Práctica permitida con 3 advertencias',
+        'location_of_use' => 'Aula 101',
+        'expected_return_date' => '2026-12-01T10:00',
+    ])->assertRedirect(route('public.catalog'));
+
+    // Advertencia 4/4: bloquea automáticamente
+    $this->actingAs($admin)->post(route('sanctions.store'), [
+        'user_id' => $student->id,
+        'sanction_type' => Sanction::TYPE_WARNING,
+        'reason' => 'Cuarta falta consecutiva',
+        'start_date' => '2026-11-30',
+    ])->assertRedirect(route('sanctions.index'));
+
+    $student->refresh();
+
+    expect($student->status)->toBe('sancionado')
+        ->and($student->activeWarningsCount())->toBe(4)
+        ->and($student->canBorrow())->toBeFalse();
+
+    $this->actingAs($admin)
+        ->get(route('users.index'))
+        ->assertOk()
+        ->assertSee('4/4 - Bloqueado');
+
+    $this->actingAs($student)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Llevas 4 de 4 advertencias')
+        ->assertSee('Cuarta falta consecutiva')
+        ->assertSee('Préstamos bloqueados');
+
+    // Intento de solicitud de préstamo bloqueado
+    $this->actingAs($student)->post(route('public.catalog.request'), [
+        'equipment_id' => $equipment->id,
+        'purpose' => 'No debería poder solicitar',
+        'location_of_use' => 'Aula 101',
+        'expected_return_date' => '2026-12-01T11:00',
+    ])->assertForbidden();
+
+    Carbon::setTestNow();
+});
+
+it('permite al administrador y al supervisor desbloquear manualmente un usuario, reiniciar advertencias a 0/4 y conservar el historial', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $supervisor = User::factory()->create(['role' => User::ROLE_SUPERVISOR]);
+    $loanManager = User::factory()->create(['role' => User::ROLE_ENCARGADO_PRESTAMOS]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+    $equipment = warningTestEquipment('WRN-200');
+
+    // Acumular 4 advertencias hasta bloqueo automático
+    foreach (range(1, 4) as $step) {
+        $this->actingAs($admin)->post(route('sanctions.store'), [
+            'user_id' => $student->id,
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => "Advertencia historial #{$step}",
+            'start_date' => '2026-11-30',
+        ]);
+    }
+
+    expect($student->fresh()->status)->toBe('sancionado')
+        ->and($student->fresh()->activeWarningsCount())->toBe(4);
+
+    // El encargado de préstamos NO puede desbloquear la cuenta (403)
+    $this->actingAs($loanManager)
+        ->post(route('sanctions.unlock-user', $student))
+        ->assertForbidden();
+
+    // El supervisor SÍ puede desbloquear la cuenta manualmente
+    $this->actingAs($supervisor)
+        ->post(route('sanctions.unlock-user', $student), [
+            'resolution_notes' => 'Situación regularizada en coordinación académica.',
+        ])
+        ->assertRedirect();
+
+    $student->refresh();
+
+    expect($student->status)->toBe('activo')
+        ->and($student->activeWarningsCount())->toBe(0)
+        ->and($student->canBorrow())->toBeTrue()
+        ->and($student->sanctions()->count())->toBe(4)
+        ->and($student->sanctions()->where('status', 'cumplida')->count())->toBe(4);
+
+    // Vuelve a operar normalmente y puede solicitar préstamo
+    $this->actingAs($student)->post(route('public.catalog.request'), [
+        'equipment_id' => $equipment->id,
+        'purpose' => 'Préstamo tras desbloqueo',
+        'location_of_use' => 'Lab 2',
+        'expected_return_date' => '2026-12-01T12:00',
+    ])->assertRedirect(route('public.catalog'));
+
+    Carbon::setTestNow();
+});
+
+it('permite aplicar bloqueo directo por falta grave y desbloquearlo manualmente solo por admin o supervisor', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $loanManager = User::factory()->create(['role' => User::ROLE_ENCARGADO_PRESTAMOS]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    $this->actingAs($admin)->post(route('sanctions.store'), [
+        'user_id' => $student->id,
+        'sanction_type' => Sanction::TYPE_DIRECT_BLOCK,
+        'reason' => 'Extravió equipo institucional sin reporte',
+        'start_date' => '2026-11-30',
+    ])->assertRedirect(route('sanctions.index'));
+
+    $directBlock = $student->sanctions()->latest('id')->first();
+    $student->refresh();
+
+    expect($student->status)->toBe('sancionado')
+        ->and($student->hasDirectBlock())->toBeTrue()
+        ->and($student->activeWarningsCount())->toBe(0)
+        ->and($student->canBorrow())->toBeFalse();
+
+    // Encargado de préstamos NO puede quitar falta grave ni desbloquear
+    $this->actingAs($loanManager)
+        ->post(route('sanctions.resolve', $directBlock), [
+            'status' => 'cancelada',
+            'resolution_notes' => 'Intento sin permiso',
+        ])
+        ->assertForbidden();
+
+    $this->actingAs($loanManager)
+        ->post(route('sanctions.unlock-user', $student))
+        ->assertForbidden();
+
+    // Administrador desbloquea correctamente
+    $this->actingAs($admin)
+        ->post(route('sanctions.unlock-user', $student))
+        ->assertRedirect();
+
+    $student->refresh();
+
+    expect($student->status)->toBe('activo')
+        ->and($student->hasDirectBlock())->toBeFalse()
+        ->and($student->canBorrow())->toBeTrue()
+        ->and($student->sanctions()->count())->toBe(1);
+
+    Carbon::setTestNow();
+});
+
+it('permite al encargado de préstamos aplicar sanciones y quitar advertencias no bloqueantes, pero le impide desbloquear cuentas o quitar faltas graves', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $loanManager = User::factory()->create(['role' => User::ROLE_ENCARGADO_PRESTAMOS]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    // Ve el enlace a Sanciones en su módulo de préstamos y accede a /sanciones sin 403
+    $this->actingAs($loanManager)
+        ->get(route('loans.index'))
+        ->assertOk()
+        ->assertSee(route('sanctions.index'));
+
+    $this->actingAs($loanManager)
+        ->get(route('sanctions.index'))
+        ->assertOk()
+        ->assertSee('Control de Advertencias, Sanciones y Bloqueos')
+        ->assertDontSee('id="modalUnlockUser"', false);
+
+    // Aplica 2 advertencias y quita 1 advertencia individual (cuenta NO bloqueada) -> permitido
+    foreach (range(1, 2) as $step) {
+        $this->actingAs($loanManager)->post(route('sanctions.store'), [
+            'user_id' => $student->id,
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => "Advertencia menor #{$step}",
+            'start_date' => '2026-11-30',
+        ])->assertRedirect(route('sanctions.index'));
+    }
+
+    $firstWarning = $student->sanctions()->where('status', 'activa')->first();
+
+    $this->actingAs($loanManager)->post(route('sanctions.resolve', $firstWarning), [
+        'status' => 'cancelada',
+        'resolution_notes' => 'Justificante presentado en ventanilla.',
+    ])->assertRedirect(route('sanctions.index'));
+
+    expect($student->fresh()->activeWarningsCount())->toBe(1)
+        ->and($student->fresh()->status)->toBe('activo');
+
+    // Completa hasta 4/4 advertencias para provocar bloqueo automático
+    foreach (range(2, 4) as $step) {
+        $this->actingAs($loanManager)->post(route('sanctions.store'), [
+            'user_id' => $student->id,
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => "Advertencia acumulación #{$step}",
+            'start_date' => '2026-11-30',
+        ])->assertRedirect(route('sanctions.index'));
+    }
+
+    expect($student->fresh()->status)->toBe('sancionado')
+        ->and($student->fresh()->activeWarningsCount())->toBe(4);
+
+    // Con la cuenta bloqueada (4/4), el encargado NO puede quitar una advertencia ni desbloquear la cuenta (403)
+    $warningOnBlockedAccount = $student->sanctions()->where('status', 'activa')->latest('id')->first();
+
+    $this->actingAs($loanManager)
+        ->post(route('sanctions.resolve', $warningOnBlockedAccount), [
+            'status' => 'cumplida',
+            'resolution_notes' => 'No debería poder desbloquear quitando una advertencia',
+        ])
+        ->assertForbidden();
+
+    $this->actingAs($loanManager)
+        ->post(route('sanctions.unlock-user', $student))
+        ->assertForbidden();
+
+    expect($student->fresh()->status)->toBe('sancionado')
+        ->and($student->fresh()->activeWarningsCount())->toBe(4);
+
+    // En la vista no se muestran botones de desbloqueo al encargado de préstamos
+    $this->actingAs($loanManager)
+        ->get(route('sanctions.index'))
+        ->assertOk()
+        ->assertSee('Solo Admin / Supervisor')
+        ->assertDontSee('Desbloquear (0/4)');
+
+    Carbon::setTestNow();
+});
+
+it('marca las notificaciones como vistas automáticamente al abrirlas o descartarlas y oculta el badge visual', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    // Generar una notificación de advertencia
+    $this->actingAs($admin)->post(route('sanctions.store'), [
+        'user_id' => $student->id,
+        'sanction_type' => Sanction::TYPE_WARNING,
+        'reason' => 'Notificación de advertencia de prueba',
+        'start_date' => '2026-11-30',
+    ])->assertRedirect(route('sanctions.index'));
+
+    expect($student->unreadNotifications()->count())->toBe(1);
+
+    // Antes de abrirla: aparece el badge indicador de no leída
+    $this->actingAs($student)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('id="notifications-unread-badge"', false)
+        ->assertSee('Notificación de advertencia de prueba');
+
+    // Al abrir el panel de notificaciones, se marcan como vistas en el backend
+    $this->actingAs($student)
+        ->postJson(route('notifications.read-all'))
+        ->assertOk()
+        ->assertJson([
+            'success' => true,
+            'unread_count' => 0,
+        ]);
+
+    expect($student->fresh()->unreadNotifications()->count())->toBe(0);
+
+    // Al recargar: el badge visual y la notificación ya desaparecieron
+    $this->actingAs($student)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertDontSee('id="notifications-unread-badge"', false)
+        ->assertSee('Sin notificaciones pendientes.');
+
+    Carbon::setTestNow();
+});

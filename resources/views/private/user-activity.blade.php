@@ -38,12 +38,19 @@
                             @if ($entry->event === 'sancion.aplicada')
                                 @php
                                     $sanctionReason = $entry->metadata['reason'] ?? $entry->subject?->reason;
+                                    $warningsAtEvent = $entry->metadata['active_warnings_count'] ?? null;
+                                    $blockedAtEvent = (bool) ($entry->metadata['account_blocked'] ?? false);
                                 @endphp
                                 @if ($sanctionReason)
-                                    <span class="block mt-1 text-xs text-error font-medium">Motivo: {{ $sanctionReason }}</span>
+                                    <span class="block mt-1 text-xs {{ $blockedAtEvent ? 'text-error' : 'text-amber-800 dark:text-amber-300' }} font-medium">
+                                        Motivo: {{ $sanctionReason }}
+                                        @if ($warningsAtEvent !== null)
+                                            ({{ $warningsAtEvent }}/{{ \App\Models\Sanction::MAX_WARNINGS }} advertencias{{ $blockedAtEvent ? ' · Cuenta bloqueada' : '' }})
+                                        @endif
+                                    </span>
                                 @endif
                             @endif
-                            @if ($entry->event === 'sancion.levantada')
+                            @if (in_array($entry->event, ['sancion.levantada', 'sancion.usuario_desbloqueado'], true))
                                 @php
                                     $resolutionNotes = $entry->metadata['resolution_notes'] ?? $entry->subject?->resolution_notes;
                                 @endphp

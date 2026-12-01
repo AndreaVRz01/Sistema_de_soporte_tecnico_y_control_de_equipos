@@ -110,6 +110,48 @@ class User extends Authenticatable
         return $this->role === self::ROLE_USUARIO;
     }
 
+    public function canManageSanctions(): bool
+    {
+        return in_array($this->role, [
+            self::ROLE_ADMIN,
+            self::ROLE_SUPERVISOR,
+            self::ROLE_ENCARGADO_ACTIVOS,
+            self::ROLE_ENCARGADO_PRESTAMOS,
+        ], true);
+    }
+
+    public function canUnlockSanctions(): bool
+    {
+        return in_array($this->role, [
+            self::ROLE_ADMIN,
+            self::ROLE_SUPERVISOR,
+        ], true);
+    }
+
+    /**
+     * Determina si el usuario actual puede quitar/resolver una sanción individual.
+     * - Administrador y Supervisor: cualquier sanción (advertencias, faltas graves y cuentas bloqueadas).
+     * - Encargado de préstamos / otros con gestión: solo advertencias no graves de cuentas NO bloqueadas.
+     */
+    public function canResolveSanction(Sanction $sanction): bool
+    {
+        if ($this->canUnlockSanctions()) {
+            return true;
+        }
+
+        if (!$this->canManageSanctions()) {
+            return false;
+        }
+
+        if ($sanction->isDirectBlock()) {
+            return false;
+        }
+
+        $targetUser = $sanction->relationLoaded('user') ? $sanction->user : $sanction->user()->first();
+
+        return $targetUser !== null && !$targetUser->isBlockedBySanctions();
+    }
+
     public function isDocente(): bool
     {
         return $this->user_type === self::TYPE_DOCENTE;
@@ -125,14 +167,121 @@ class User extends Authenticatable
         return $this->belongsTo(self::class, 'registration_reviewed_by_id');
     }
 
+    public const MAX_ACTIVE_WARNINGS = Sanction::MAX_WARNINGS;
+
+    public function activeWarningsCount(bool $fresh = false): int
+    {
+        if (!$fresh && array_key_exists('active_warnings_count', $this->attributes)) {
+            return (int) $this->attributes['active_warnings_count'];
+        }
+
+        return $this->sanctions()->activeWarnings()->count();
+    }
+
+    public function hasDirectBlock(bool $fresh = false): bool
+    {
+        if (!$fresh && array_key_exists('active_direct_blocks_count', $this->attributes)) {
+            return (int) $this->attributes['active_direct_blocks_count'] > 0;
+        }
+
+        return $this->sanctions()->activeDirectBlocks()->exists();
+    }
+
+    public function isBlockedBySanctions(bool $fresh = false): bool
+    {
+        return $this->status === 'sancionado'
+            || $this->hasDirectBlock($fresh)
+            || $this->activeWarningsCount($fresh) >= self::MAX_ACTIVE_WARNINGS;
+    }
+
+    /**
+     * Sincroniza el estatus del usuario ('activo' / 'sancionado') según sus advertencias y bloqueos activos.
+     */
+    public function syncSanctionStatus(): void
+    {
+        if ($this->status === 'inactivo') {
+            return;
+        }
+
+        $shouldBeBlocked = $this->hasDirectBlock(fresh: true)
+            || $this->activeWarningsCount(fresh: true) >= self::MAX_ACTIVE_WARNINGS;
+
+        $targetStatus = $shouldBeBlocked ? 'sancionado' : 'activo';
+
+        if ($this->status !== $targetStatus) {
+            $this->update(['status' => $targetStatus]);
+        }
+    }
+
+    /**
+     * Etiqueta y nivel visual del contador de advertencias / bloqueo para las vistas.
+     *
+     * @return array{label: string, tone: string, count: int, blocked: bool}
+     */
+    public function warningStatusBadge(): array
+    {
+        $count = $this->activeWarningsCount();
+        $hasDirectBlock = $this->hasDirectBlock();
+        $blocked = $this->status === 'sancionado' || $hasDirectBlock || $count >= self::MAX_ACTIVE_WARNINGS;
+
+        if ($count >= self::MAX_ACTIVE_WARNINGS) {
+            return [
+                'label' => "{$count}/" . self::MAX_ACTIVE_WARNINGS . ' - Bloqueado',
+                'tone' => 'danger',
+                'count' => $count,
+                'blocked' => true,
+            ];
+        }
+
+        if ($hasDirectBlock) {
+            return [
+                'label' => 'Bloqueo directo',
+                'tone' => 'danger',
+                'count' => $count,
+                'blocked' => true,
+            ];
+        }
+
+        if ($blocked) {
+            return [
+                'label' => 'Bloqueado',
+                'tone' => 'danger',
+                'count' => $count,
+                'blocked' => true,
+            ];
+        }
+
+        if ($count === 3) {
+            return [
+                'label' => '3/' . self::MAX_ACTIVE_WARNINGS . ' advertencias',
+                'tone' => 'orange',
+                'count' => $count,
+                'blocked' => false,
+            ];
+        }
+
+        if ($count >= 1) {
+            return [
+                'label' => "{$count}/" . self::MAX_ACTIVE_WARNINGS . ' advertencias',
+                'tone' => 'amber',
+                'count' => $count,
+                'blocked' => false,
+            ];
+        }
+
+        return [
+            'label' => '0/' . self::MAX_ACTIVE_WARNINGS . ' advertencias',
+            'tone' => 'clean',
+            'count' => 0,
+            'blocked' => false,
+        ];
+    }
+
     public function canBorrow(): bool
     {
         return $this->status === 'activo'
-            && $this->sanctions()->where('status', '!=', 'cancelada')->count() <= 4
-            && !$this->sanctions()
-                ->where('sanction_type', 'bloqueo_definitivo')
-                ->where('status', 'activa')
-                ->exists()
+            && $this->activeWarningsCount() < self::MAX_ACTIVE_WARNINGS
+            && !$this->hasDirectBlock()
             && !$this->paymentTickets()->where('status', 'pendiente')->exists();
     }
 

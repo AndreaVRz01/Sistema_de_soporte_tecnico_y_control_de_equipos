@@ -208,7 +208,7 @@ class PublicCatalogController extends Controller
         ]);
 
         if (!$user->canBorrow()) {
-            return back()->withInput()->with('error', "El usuario {$user->name} presenta sanciones disciplinarias activas. Solicitud denegada.");
+            return back()->withInput()->with('error', "Tu cuenta está bloqueada por sanciones (4/4 advertencias o bloqueo directo). Solicitud denegada.");
         }
 
         $equipment = Equipment::available()->find($validated['equipment_id']);

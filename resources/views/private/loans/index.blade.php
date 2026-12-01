@@ -12,11 +12,17 @@
         </p>
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
         <a href="{{ route('equipment.availability') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5">
             <span class="material-symbols-outlined text-base">inventory_2</span>
             <span>Consultar inventario</span>
         </a>
+        @if (Auth::user()->canManageSanctions())
+            <a href="{{ route('sanctions.index') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">gavel</span>
+                <span>Sanciones</span>
+            </a>
+        @endif
         @if (Auth::user()->role === \App\Models\User::ROLE_ENCARGADO_PRESTAMOS)
             <a href="{{ route('loans.borrowers.create') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-base">person_add</span>

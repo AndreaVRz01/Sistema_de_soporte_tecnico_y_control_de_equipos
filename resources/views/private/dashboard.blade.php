@@ -98,7 +98,7 @@
     @endif
 
     <!-- Métrica 4: Sanciones & Alertas -->
-    @if (in_array(Auth::user()->role, ['admin', 'supervisor', 'encargado_activos'], true))
+    @if (Auth::user()->canManageSanctions())
     <a href="{{ route('sanctions.index') }}" class="p-5 rounded-2xl neu-raised neu-card-interactive border border-white/70 dark:border-primary-container block">
         <div class="flex items-center justify-between mb-3">
             <span class="font-mono text-xs text-outline font-semibold uppercase tracking-wider">Sanciones Activas</span>

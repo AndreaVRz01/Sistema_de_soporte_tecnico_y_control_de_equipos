@@ -32,22 +32,35 @@ function businessTestEquipment(Category $category, string $code): Equipment
     ]);
 }
 
-it('bloquea préstamos al superar cuatro penalizaciones no canceladas', function (): void {
-    $user = User::factory()->create(['role' => User::ROLE_USUARIO]);
+it('bloquea préstamos al acumular cuatro advertencias activas y permite operar con tres o menos', function (): void {
+    $user = User::factory()->create(['role' => User::ROLE_USUARIO, 'status' => 'activo']);
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
-    foreach (range(1, 5) as $number) {
+    foreach (range(1, 3) as $number) {
         Sanction::create([
             'user_id' => $user->id,
             'applied_by_id' => $admin->id,
-            'sanction_type' => 'amonestacion_escrita',
-            'reason' => "Penalización {$number}",
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => "Advertencia {$number}",
             'start_date' => today(),
-            'status' => 'cumplida',
+            'status' => 'activa',
         ]);
     }
 
-    expect($user->fresh()->canBorrow())->toBeFalse();
+    expect($user->fresh()->activeWarningsCount())->toBe(3)
+        ->and($user->fresh()->canBorrow())->toBeTrue();
+
+    Sanction::create([
+        'user_id' => $user->id,
+        'applied_by_id' => $admin->id,
+        'sanction_type' => Sanction::TYPE_WARNING,
+        'reason' => 'Advertencia 4',
+        'start_date' => today(),
+        'status' => 'activa',
+    ]);
+
+    expect($user->fresh()->activeWarningsCount())->toBe(4)
+        ->and($user->fresh()->canBorrow())->toBeFalse();
 });
 
 it('requiere supervisor para aprobar solicitudes con más de diez equipos', function (): void {
