@@ -94,6 +94,8 @@ class PaymentTicketService
                     'start_date' => today(),
                     'status' => 'activa',
                 ]);
+
+                $lockedLoan->user?->syncSanctionStatus();
             }
 
             $this->activityLog->record($actor, 'prestamo.no_devolucion_reportada', $ticket, [

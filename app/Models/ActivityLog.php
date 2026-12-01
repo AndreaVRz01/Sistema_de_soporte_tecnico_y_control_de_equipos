@@ -50,8 +50,9 @@ class ActivityLog extends Model
             'usuario.solicitante_registrado' => 'Solicitante registrado',
             'usuario.cuenta_creada' => 'Cuenta creada',
             'inventario.activo_creado' => 'Activo agregado al inventario',
-            'sancion.aplicada' => 'Sanción aplicada',
+            'sancion.aplicada' => 'Sanción / advertencia aplicada',
             'sancion.levantada' => 'Sanción levantada',
+            'sancion.usuario_desbloqueado' => 'Cuenta desbloqueada y advertencias reiniciadas',
             default => Str::headline(str_replace(['.', '_'], ' ', $this->event)),
         };
     }

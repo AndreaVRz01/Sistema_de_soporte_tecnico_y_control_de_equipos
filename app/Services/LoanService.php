@@ -39,7 +39,7 @@ class LoanService
         }
         if (!$requester->canBorrow()) {
             throw ValidationException::withMessages([
-                'user' => 'El usuario está inactivo, bloqueado o tiene más de cuatro penalizaciones.',
+                'user' => 'El usuario está inactivo o bloqueado por sanciones (4/4 advertencias o bloqueo directo).',
             ]);
         }
 
@@ -353,7 +353,7 @@ class LoanService
             return null;
         }
 
-        return Sanction::create([
+        $sanction = Sanction::create([
             'user_id' => $loan->user_id,
             'loan_id' => $loan->id,
             'loan_item_id' => $loanItemId,
@@ -366,6 +366,10 @@ class LoanService
             'amount_to_pay' => $amount,
             'status' => 'activa',
         ]);
+
+        $loan->user?->syncSanctionStatus();
+
+        return $sanction;
     }
 
     private function releaseReservedEquipment(Loan $loan): void

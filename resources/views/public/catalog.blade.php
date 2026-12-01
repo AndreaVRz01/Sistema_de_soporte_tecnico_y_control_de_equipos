@@ -54,29 +54,61 @@
 @endif
 
 @auth
-    @if (Auth::user()->isUsuario() && !Auth::user()->canBorrow())
+    @if (Auth::user()->isUsuario())
         @php
-            $userActiveSanction = Auth::user()->sanctions()->where('status', 'activa')->latest('start_date')->first();
+            $catalogWarningsCount = Auth::user()->activeWarningsCount();
+            $catalogHasDirectBlock = Auth::user()->hasDirectBlock();
+            $catalogCanBorrow = Auth::user()->canBorrow();
+            $userActiveSanction = Auth::user()->sanctions()->where('status', 'activa')->latest('start_date')->latest('id')->first();
         @endphp
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-            <div class="p-4 rounded-xl bg-error-container border border-error/35 text-on-error-container neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
-                <div class="flex items-start gap-3">
-                    <span class="material-symbols-outlined text-error text-xl mt-0.5">gavel</span>
-                    <div class="space-y-0.5">
-                        <p class="font-headline text-sm font-bold">Tu cuenta tiene una sanción activa y no puedes solicitar préstamos en este momento.</p>
-                        @if ($userActiveSanction)
-                            <p class="font-body text-xs">
-                                <strong>Motivo:</strong> {{ $userActiveSanction->reason }}
-                                ({{ $userActiveSanction->start_date?->format('d/m/Y') }}{{ $userActiveSanction->end_date ? ' al ' . $userActiveSanction->end_date->format('d/m/Y') : ' · Indefinido' }})
+        @if (!$catalogCanBorrow)
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                <div class="p-4 rounded-xl bg-error-container border border-error/35 text-on-error-container neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-error text-xl mt-0.5">gavel</span>
+                        <div class="space-y-0.5">
+                            <p class="font-headline text-sm font-bold">
+                                @if ($catalogHasDirectBlock)
+                                    Tu cuenta tiene un bloqueo directo activo y no puedes solicitar préstamos en este momento.
+                                @elseif ($catalogWarningsCount >= \App\Models\Sanction::MAX_WARNINGS)
+                                    Alcanzaste {{ $catalogWarningsCount }}/{{ \App\Models\Sanction::MAX_WARNINGS }} advertencias activas: tu cuenta está bloqueada y no puedes solicitar préstamos.
+                                @else
+                                    Tu cuenta está bloqueada y no puedes solicitar préstamos en este momento.
+                                @endif
                             </p>
-                        @endif
+                            @if ($userActiveSanction)
+                                <p class="font-body text-xs">
+                                    <strong>Motivo reciente:</strong> {{ $userActiveSanction->reason }}
+                                    ({{ $userActiveSanction->start_date?->format('d/m/Y') }})
+                                </p>
+                            @endif
+                        </div>
                     </div>
+                    <a href="{{ route('dashboard') }}" class="rounded-xl bg-error px-3.5 py-2 font-mono text-[11px] font-bold uppercase text-on-error hover:brightness-95">
+                        Ver mis advertencias
+                    </a>
                 </div>
-                <a href="{{ route('dashboard') }}" class="rounded-xl bg-error px-3.5 py-2 font-mono text-[11px] font-bold uppercase text-on-error hover:brightness-95">
-                    Ver mis sanciones
-                </a>
             </div>
-        </div>
+        @elseif ($catalogWarningsCount > 0)
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-amber-700 text-xl mt-0.5">warning</span>
+                        <div class="space-y-0.5">
+                            <p class="font-headline text-sm font-bold">
+                                Llevas {{ $catalogWarningsCount }} de {{ \App\Models\Sanction::MAX_WARNINGS }} advertencias activas.
+                            </p>
+                            <p class="font-body text-xs">
+                                Aún puedes solicitar préstamos, pero al llegar a {{ \App\Models\Sanction::MAX_WARNINGS }} advertencias tu cuenta se bloqueará automáticamente.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="{{ route('dashboard') }}" class="rounded-xl bg-amber-600 px-3.5 py-2 font-mono text-[11px] font-bold uppercase text-white hover:brightness-95">
+                        Ver detalle ({{ $catalogWarningsCount }}/{{ \App\Models\Sanction::MAX_WARNINGS }})
+                    </a>
+                </div>
+            </div>
+        @endif
     @endif
 @endauth
 

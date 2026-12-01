@@ -228,7 +228,7 @@ it('valida las mismas restricciones de fecha y horario en solicitudes del catál
     Carbon::setTestNow();
 });
 
-it('muestra las sanciones activas al usuario sancionado e informa el bloqueo de préstamos', function (): void {
+it('muestra el bloqueo directo al usuario sancionado e informa el bloqueo de préstamos', function (): void {
     Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
 
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
@@ -240,8 +240,8 @@ it('muestra las sanciones activas al usuario sancionado e informa el bloqueo de 
 
     $this->actingAs($admin)->post(route('sanctions.store'), [
         'user_id' => $student->id,
-        'sanction_type' => 'suspension_temporal',
-        'reason' => 'Devolución con daño en pantalla',
+        'sanction_type' => 'bloqueo_directo',
+        'reason' => 'Devolución con daño grave en pantalla',
         'start_date' => '2026-11-30',
         'end_date' => '2026-12-07',
     ])->assertRedirect(route('sanctions.index'));
@@ -249,20 +249,20 @@ it('muestra las sanciones activas al usuario sancionado e informa el bloqueo de 
     $this->actingAs($student)
         ->get(route('dashboard'))
         ->assertOk()
-        ->assertSee('Devolución con daño en pantalla')
+        ->assertSee('Devolución con daño grave en pantalla')
         ->assertSee('Préstamos bloqueados')
-        ->assertSee('Activa (Impide préstamos)');
+        ->assertSee('Activa (Bloqueo directo)');
 
     $this->actingAs($student)
         ->get(route('portal.activity'))
         ->assertOk()
-        ->assertSee('Sanción aplicada')
-        ->assertSee('Devolución con daño en pantalla');
+        ->assertSee('Sanción / advertencia aplicada')
+        ->assertSee('Devolución con daño grave en pantalla');
 
     $this->actingAs($student)
         ->get(route('public.catalog'))
         ->assertOk()
-        ->assertSee('Tu cuenta tiene una sanción activa y no puedes solicitar préstamos');
+        ->assertSee('Tu cuenta tiene un bloqueo directo activo y no puedes solicitar préstamos');
 
     Carbon::setTestNow();
 });

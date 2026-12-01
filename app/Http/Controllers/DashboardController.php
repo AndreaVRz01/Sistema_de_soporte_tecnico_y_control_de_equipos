@@ -38,6 +38,11 @@ class DashboardController extends Controller
                 ->latest('id')
                 ->get();
             $activeSanctions = $mySanctions->where('status', 'activa')->values();
+            $activeWarnings = $activeSanctions->filter(fn (Sanction $sanction) => $sanction->isWarning())->values();
+            $activeDirectBlocks = $activeSanctions->filter(fn (Sanction $sanction) => $sanction->isDirectBlock())->values();
+            $activeWarningsCount = $activeWarnings->count();
+            $maxWarnings = Sanction::MAX_WARNINGS;
+            $hasDirectBlock = $activeDirectBlocks->isNotEmpty();
             $canBorrow = $user->canBorrow();
             $unreadNotifications = Schema::hasTable('notifications')
                 ? $user->unreadNotifications()->latest()->take(5)->get()
@@ -52,6 +57,11 @@ class DashboardController extends Controller
                 'rejectedLoans',
                 'mySanctions',
                 'activeSanctions',
+                'activeWarnings',
+                'activeDirectBlocks',
+                'activeWarningsCount',
+                'maxWarnings',
+                'hasDirectBlock',
                 'canBorrow',
                 'unreadNotifications'
             ));

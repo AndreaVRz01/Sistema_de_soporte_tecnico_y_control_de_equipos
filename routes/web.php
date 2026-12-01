@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\IncidentController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\SanctionController;
@@ -48,6 +49,11 @@ Route::post('/restablecer-password', [AuthController::class, 'resetPassword'])->
 // 3. CONSOLA OPERATIVA PRIVADA (DASHBOARD & MÓDULOS DE GESTIÓN)
 // =========================================================================
 Route::middleware('auth')->group(function () {
+    Route::post('/notificaciones/leer-todas', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.read-all');
+    Route::post('/notificaciones/{notification}/leer', [NotificationController::class, 'markAsRead'])
+        ->name('notifications.read');
+
     Route::post('/catalogo/solicitar', [PublicCatalogController::class, 'requestLoan'])
         ->middleware('role:usuario')->name('public.catalog.request');
 
@@ -124,9 +130,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/{id}', [AuditController::class, 'show'])->name('show');
     });
 
-    Route::prefix('sanciones')->name('sanctions.')->middleware('role:admin,supervisor,encargado_activos')->group(function () {
+    Route::prefix('sanciones')->name('sanctions.')->middleware('role:admin,supervisor,encargado_activos,encargado_prestamos')->group(function () {
         Route::get('/', [SanctionController::class, 'index'])->name('index');
         Route::post('/', [SanctionController::class, 'store'])->name('store');
         Route::post('/{sanction}/resolver', [SanctionController::class, 'resolve'])->name('resolve');
+        Route::post('/usuarios/{user}/desbloquear', [SanctionController::class, 'unlockUser'])
+            ->middleware('role:admin,supervisor')
+            ->name('unlock-user');
     });
 });

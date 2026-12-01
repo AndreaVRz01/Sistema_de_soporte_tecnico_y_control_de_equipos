@@ -252,6 +252,7 @@
                         ['label' => 'Préstamos', 'route' => 'loans.index', 'active' => 'loans.*', 'icon' => 'handshake'],
                         ['label' => 'Consultar inventario', 'route' => 'equipment.availability', 'active' => 'equipment.availability', 'icon' => 'inventory_2'],
                         ['label' => 'Solicitudes de registro', 'route' => 'users.registrations.index', 'active' => 'users.registrations.*', 'icon' => 'person_check'],
+                        ['label' => 'Sanciones', 'route' => 'sanctions.index', 'active' => 'sanctions.*', 'icon' => 'gavel'],
                     ],
                     'tecnico' => [
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
@@ -276,29 +277,49 @@
 
                 <!-- Notificaciones con Alerta -->
                 @php
-                    $topbarNotifications = \Illuminate\Support\Facades\Schema::hasTable('notifications')
+                    $hasNotificationsTable = \Illuminate\Support\Facades\Schema::hasTable('notifications');
+                    $topbarNotifications = $hasNotificationsTable
                         ? Auth::user()->unreadNotifications()->latest()->take(6)->get()
                         : collect();
+                    $topbarUnreadCount = $hasNotificationsTable
+                        ? Auth::user()->unreadNotifications()->count()
+                        : 0;
                 @endphp
                 <div class="relative">
-                    <button id="notifications-menu-btn" aria-label="Notificaciones del sistema" class="w-9 h-9 rounded-xl neu-raised flex items-center justify-center text-primary dark:text-surface neu-btn cursor-pointer" type="button">
+                    <button
+                        id="notifications-menu-btn"
+                        aria-label="Notificaciones del sistema"
+                        data-read-all-url="{{ route('notifications.read-all') }}"
+                        data-unread-count="{{ $topbarUnreadCount }}"
+                        class="w-9 h-9 rounded-xl neu-raised flex items-center justify-center text-primary dark:text-surface neu-btn cursor-pointer"
+                        type="button"
+                    >
                         <span class="material-symbols-outlined text-lg">notifications</span>
                     </button>
-                    @if ($topbarNotifications->isNotEmpty())
-                        <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span>
+                    @if ($topbarUnreadCount > 0)
+                        <span id="notifications-unread-badge" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface" aria-hidden="true"></span>
                     @endif
                     <div id="notifications-dropdown" class="hidden absolute right-0 top-12 w-72 rounded-2xl bg-surface dark:bg-primary neu-floating p-3 z-50 border border-outline-variant/30 space-y-2">
                         <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-secondary pb-2 border-b border-outline-variant/20">
-                            Notificaciones ({{ $topbarNotifications->count() }})
+                            Notificaciones (<span id="notifications-unread-count">{{ $topbarUnreadCount }}</span>)
                         </p>
-                        @forelse ($topbarNotifications as $notif)
-                            <div class="p-2 rounded-xl bg-surface-container-low dark:bg-primary-container text-xs space-y-0.5">
-                                <p class="font-body text-primary dark:text-surface leading-snug">{{ $notif->data['message'] ?? 'Nueva notificación del sistema' }}</p>
-                                <span class="font-mono text-[10px] text-outline">{{ $notif->created_at->diffForHumans() }}</span>
-                            </div>
-                        @empty
-                            <p class="font-body text-xs text-outline py-2 text-center">Sin notificaciones pendientes.</p>
-                        @endforelse
+                        <div id="notifications-list" class="space-y-2 max-h-72 overflow-y-auto">
+                            @forelse ($topbarNotifications as $notif)
+                                <button
+                                    type="button"
+                                    data-notification-item
+                                    data-notification-id="{{ $notif->id }}"
+                                    data-read-url="{{ route('notifications.read', $notif->id) }}"
+                                    class="w-full text-left p-2 rounded-xl bg-surface-container-low dark:bg-primary-container hover:bg-surface-container dark:hover:bg-primary/80 text-xs space-y-0.5 transition-opacity duration-200 cursor-pointer"
+                                    title="Clic para descartar notificación"
+                                >
+                                    <p class="font-body text-primary dark:text-surface leading-snug">{{ $notif->data['message'] ?? 'Nueva notificación del sistema' }}</p>
+                                    <span class="font-mono text-[10px] text-outline block">{{ $notif->created_at->diffForHumans() }}</span>
+                                </button>
+                            @empty
+                                <p data-notifications-empty class="font-body text-xs text-outline py-2 text-center">Sin notificaciones pendientes.</p>
+                            @endforelse
+                        </div>
                     </div>
                 </div>
 
@@ -545,15 +566,62 @@
             if (event.key === 'Escape' && isPrivateDrawerOpen()) setPrivateDrawerOpen(false);
         });
 
-        // Menú desplegable de perfil de usuario y notificaciones
+        // Menú desplegable de perfil de usuario y notificaciones (marcado automático al ver/abrir)
         const userBtn = document.getElementById('user-profile-menu-btn');
         const userDropdown = document.getElementById('user-profile-dropdown');
         const notifBtn = document.getElementById('notifications-menu-btn');
         const notifDropdown = document.getElementById('notifications-dropdown');
+        const notifBadge = document.getElementById('notifications-unread-badge');
+        const notifCountEl = document.getElementById('notifications-unread-count');
+        const notifListEl = document.getElementById('notifications-list');
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        let notificationsMarkedAsRead = false;
+
+        function renderEmptyNotificationsState() {
+            if (!notifListEl) return;
+            notifListEl.innerHTML = '<p data-notifications-empty class="font-body text-xs text-outline py-2 text-center">Sin notificaciones pendientes.</p>';
+        }
+
+        function clearUnreadIndicator() {
+            if (notifBadge) notifBadge.remove();
+            if (notifCountEl) notifCountEl.textContent = '0';
+            if (notifBtn) notifBtn.dataset.unreadCount = '0';
+        }
+
+        function markAllNotificationsRead() {
+            if (!notifBtn || notificationsMarkedAsRead) return;
+            const unreadCount = parseInt(notifBtn.dataset.unreadCount || '0', 10);
+            if (unreadCount <= 0) return;
+
+            notificationsMarkedAsRead = true;
+            clearUnreadIndicator();
+
+            const readAllUrl = notifBtn.dataset.readAllUrl;
+            if (!readAllUrl) return;
+
+            fetch(readAllUrl, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                credentials: 'same-origin',
+            }).catch(() => {});
+        }
+
+        function closeNotificationsDropdown() {
+            if (!notifDropdown || notifDropdown.classList.contains('hidden')) return;
+            notifDropdown.classList.add('hidden');
+            if (notificationsMarkedAsRead) {
+                renderEmptyNotificationsState();
+            }
+        }
+
         if (userBtn && userDropdown) {
             userBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                notifDropdown?.classList.add('hidden');
+                closeNotificationsDropdown();
                 userDropdown.classList.toggle('hidden');
             });
         }
@@ -561,7 +629,41 @@
             notifBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 userDropdown?.classList.add('hidden');
-                notifDropdown.classList.toggle('hidden');
+                const willOpen = notifDropdown.classList.contains('hidden');
+                if (willOpen) {
+                    notifDropdown.classList.remove('hidden');
+                    markAllNotificationsRead();
+                } else {
+                    closeNotificationsDropdown();
+                }
+            });
+        }
+        if (notifListEl) {
+            notifListEl.addEventListener('click', (e) => {
+                const item = e.target.closest('[data-notification-item]');
+                if (!item) return;
+
+                const readUrl = item.dataset.readUrl;
+                if (readUrl && !notificationsMarkedAsRead) {
+                    fetch(readUrl, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                        credentials: 'same-origin',
+                    }).catch(() => {});
+                }
+
+                item.remove();
+                const remaining = notifListEl.querySelectorAll('[data-notification-item]').length;
+                if (remaining === 0) {
+                    clearUnreadIndicator();
+                    renderEmptyNotificationsState();
+                } else if (!notificationsMarkedAsRead && notifCountEl) {
+                    notifCountEl.textContent = String(remaining);
+                }
             });
         }
 
@@ -571,7 +673,7 @@
                 userDropdown.classList.add('hidden');
             }
             if (notifDropdown && !notifDropdown.contains(e.target) && notifBtn && !notifBtn.contains(e.target)) {
-                notifDropdown.classList.add('hidden');
+                closeNotificationsDropdown();
             }
         });
     </script>
