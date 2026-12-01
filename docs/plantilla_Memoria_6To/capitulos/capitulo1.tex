@@ -47,3 +47,12 @@ En consecuencia, las limitaciones del proyecto están relacionadas con el nivel 
 
 
 \section{Justificación}
+En las instituciones de educación superior, el control y préstamo de equipamiento tecnológico mediante bitácoras físicas u hojas de cálculo genera cuellos de botella en ventanilla, pérdida de trazabilidad y falta de control sobre el estado real del inventario. Aunque existen herramientas genéricas de gestión de activos de TI (como Snipe-IT o GLPI), estas están enfocadas en asignaciones empresariales a largo plazo y no contemplan las reglas específicas de operación universitaria, tales como el bloqueo de mantenimiento ante garantías vigentes, la suspensión automática por reincidencia en retrasos o el escalamiento al supervisor para solicitudes masivas.
+
+Por ello, el desarrollo de una plataforma web a la medida utilizando PHP, el framework Laravel bajo el patrón Modelo-Vista-Controlador (MVC) y una base de datos relacional MySQL se justifica en tres dimensiones principales:
+
+\begin{itemize}
+    \item \textbf{Operativa y Logística:} Agiliza la atención en ventanilla mediante la localización física exacta de cada activo en almacén, la consulta en tiempo real del catálogo disponible para docentes y alumnos, y una segregación clara de seis roles institucionales (Administrador, Supervisor, Encargado de Activos, Encargado de Préstamos, Técnico de Soporte y Usuario).
+    \item \textbf{Económica y Patrimonial:} Evita gastos innecesarios y la pérdida de cobertura al prohibir reparaciones internas en equipos que aún cuentan con garantía vigente del proveedor. Asimismo, protege el patrimonio institucional asegurando la recuperación de activos mediante adeudos automáticos y bloqueos de cuenta tras acumular cuatro reportes de entregas tardías o por no devolución.
+    \item \textbf{Tecnológica y de Seguridad:} Implementa una arquitectura MVC escalable y centralizada en Laravel y MySQL que garantiza la integridad de la información, mantiene auditoría de movimientos y elimina la rigidez en la gestión de accesos mediante la recuperación autónoma de contraseñas a través de tokens criptográficos temporales de un solo uso.
+\end{itemize}

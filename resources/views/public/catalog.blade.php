@@ -53,6 +53,33 @@
     </div>
 @endif
 
+@auth
+    @if (Auth::user()->isUsuario() && !Auth::user()->canBorrow())
+        @php
+            $userActiveSanction = Auth::user()->sanctions()->where('status', 'activa')->latest('start_date')->first();
+        @endphp
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+            <div class="p-4 rounded-xl bg-error-container border border-error/35 text-on-error-container neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-error text-xl mt-0.5">gavel</span>
+                    <div class="space-y-0.5">
+                        <p class="font-headline text-sm font-bold">Tu cuenta tiene una sanción activa y no puedes solicitar préstamos en este momento.</p>
+                        @if ($userActiveSanction)
+                            <p class="font-body text-xs">
+                                <strong>Motivo:</strong> {{ $userActiveSanction->reason }}
+                                ({{ $userActiveSanction->start_date?->format('d/m/Y') }}{{ $userActiveSanction->end_date ? ' al ' . $userActiveSanction->end_date->format('d/m/Y') : ' · Indefinido' }})
+                            </p>
+                        @endif
+                    </div>
+                </div>
+                <a href="{{ route('dashboard') }}" class="rounded-xl bg-error px-3.5 py-2 font-mono text-[11px] font-bold uppercase text-on-error hover:brightness-95">
+                    Ver mis sanciones
+                </a>
+            </div>
+        </div>
+    @endif
+@endauth
+
 <section class="relative z-30 mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 lg:px-8" id="hero">
     <div class="relative rounded-3xl bg-primary-container px-6 py-8 text-white shadow-lg sm:px-10 sm:py-10">
         <div class="max-w-3xl">
@@ -332,12 +359,20 @@
                             <div class="mt-5">
                                 @auth
                                     @if (Auth::user()->isUsuario())
-                                        <button type="button"
-                                            onclick="openPublicLoanModal({{ $item->id }}, @js($item->name), @js($item->inventory_code))"
-                                            class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
-                                            <span class="material-symbols-outlined text-base">handshake</span>
-                                            <span>Solicitar préstamo</span>
-                                        </button>
+                                        @if (Auth::user()->canBorrow())
+                                            <button type="button"
+                                                onclick="openPublicLoanModal({{ $item->id }}, @js($item->name), @js($item->inventory_code))"
+                                                class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+                                                <span class="material-symbols-outlined text-base">handshake</span>
+                                                <span>Solicitar préstamo</span>
+                                            </button>
+                                        @else
+                                            <a href="{{ route('dashboard') }}"
+                                               class="w-full rounded-xl bg-error-container border border-error/40 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-error-container transition hover:brightness-95 flex items-center justify-center gap-2">
+                                                <span class="material-symbols-outlined text-base">gavel</span>
+                                                <span>Bloqueado por sanción</span>
+                                            </a>
+                                        @endif
                                     @else
                                         <p class="rounded-xl bg-surface-container-low px-3 py-2.5 text-center text-xs text-outline dark:bg-primary">Inicia sesión con una cuenta solicitante para pedirlo.</p>
                                     @endif
@@ -567,6 +602,7 @@
                         name="expected_return_date"
                         mode="datetime"
                         :required="true"
+                        :max-days="30"
                         :value="old('expected_return_date', \App\Support\OperatingSchedule::defaultReturnDateTime()->format('Y-m-d\TH:i'))"
                     />
                 </div>

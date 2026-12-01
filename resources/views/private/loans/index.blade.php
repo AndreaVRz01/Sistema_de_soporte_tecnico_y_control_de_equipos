@@ -338,6 +338,7 @@
                         name="expected_return_date"
                         mode="datetime"
                         :required="true"
+                        :max-days="30"
                         :value="old('expected_return_date', \App\Support\OperatingSchedule::defaultReturnDateTime()->format('Y-m-d\TH:i'))"
                     />
                 </div>

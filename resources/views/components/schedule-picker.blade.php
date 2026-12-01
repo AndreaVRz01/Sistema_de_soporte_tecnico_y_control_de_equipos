@@ -5,6 +5,7 @@
     'value' => '',
     'required' => false,
     'minDateField' => null,
+    'maxDays' => null,
     'placeholder' => 'Seleccionar fecha',
 ])
 
@@ -25,6 +26,7 @@
     data-mode="{{ $mode }}"
     data-required="{{ $required ? 'true' : 'false' }}"
     @if ($minDateField) data-min-date-field="{{ $minDateField }}" @endif
+    @if ($maxDays !== null) data-max-days="{{ $maxDays }}" @endif
 >
     <input
         type="hidden"
@@ -134,9 +136,9 @@
 
     <p class="font-mono text-[10px] text-outline">
         @if ($mode === 'datetime')
-            Horario operativo: Lun–Vie 07:00–20:00 · Sáb 09:00–13:00 · Dom inhábil
+            Horario operativo: Lun–Vie 07:00–20:00 · Sáb 09:00–13:00 · Dom inhábil{{ $maxDays ? " · Máx. {$maxDays} días" : '' }}
         @else
-            Solo se permiten la fecha actual o fechas futuras (domingos inhábiles).
+            Solo se permiten la fecha actual o fechas futuras (domingos inhábiles){{ $maxDays ? " · Máx. {$maxDays} días" : '' }}.
         @endif
     </p>
 
@@ -214,7 +216,17 @@
         return nowMinutes >= bounds.endHour * 60;
     }
 
-    function validateScheduleValue(valueStr, mode, required, minDateObj) {
+    function getMaxDateObj(maxDays) {
+        if (maxDays === null || maxDays === undefined || maxDays === '') return null;
+        const n = Number(maxDays);
+        if (Number.isNaN(n) || n < 0) return null;
+        const today = getTodayMidnight();
+        const maxD = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        maxD.setDate(maxD.getDate() + n);
+        return maxD;
+    }
+
+    function validateScheduleValue(valueStr, mode, required, minDateObj, maxDateObj = null) {
         if (!valueStr) {
             return required ? 'Debe seleccionar una fecha válida dentro del horario operativo.' : null;
         }
@@ -228,6 +240,9 @@
         }
         if (minDateObj && date < minDateObj) {
             return 'La fecha seleccionada no puede ser anterior a la fecha inicial.';
+        }
+        if (maxDateObj && date > maxDateObj) {
+            return 'La fecha de devolución no puede exceder un máximo de 1 mes (30 días) a partir de la fecha actual.';
         }
         if (date.getDay() === 0) {
             return 'Los domingos son días inhábiles (sin servicio). Seleccione entre lunes y sábado.';
@@ -261,6 +276,7 @@
         const mode = root.dataset.mode || 'date';
         const isRequired = root.dataset.required === 'true';
         const minDateField = root.dataset.minDateField || null;
+        const maxDays = root.dataset.maxDays || null;
 
         const hiddenInput = root.querySelector('[data-schedule-value]');
         const triggerBtn = root.querySelector('[data-schedule-trigger]');
@@ -393,7 +409,7 @@
             displayEl.textContent = formatHumanDate(selectedDate);
             if (clearBtn) clearBtn.classList.remove('hidden');
 
-            const err = validateScheduleValue(hiddenInput.value, mode, isRequired, getMinConstraintDate());
+            const err = validateScheduleValue(hiddenInput.value, mode, isRequired, getMinConstraintDate(), getMaxDateObj(maxDays));
             showError(err);
 
             hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
@@ -403,9 +419,15 @@
             const todayDate = getTodayMidnight();
             const minConstraint = getMinConstraintDate();
             const effectiveMin = (minConstraint && minConstraint > todayDate) ? minConstraint : todayDate;
+            const maxDateObj = getMaxDateObj(maxDays);
 
             monthLabelEl.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
             prevMonthBtn.disabled = (viewYear < todayDate.getFullYear()) || (viewYear === todayDate.getFullYear() && viewMonth <= todayDate.getMonth());
+            nextMonthBtn.disabled = maxDateObj
+                ? ((viewYear > maxDateObj.getFullYear()) || (viewYear === maxDateObj.getFullYear() && viewMonth >= maxDateObj.getMonth()))
+                : false;
+            nextMonthBtn.classList.toggle('opacity-30', nextMonthBtn.disabled);
+            nextMonthBtn.classList.toggle('cursor-not-allowed', nextMonthBtn.disabled);
 
             daysGridEl.innerHTML = '';
 
@@ -424,8 +446,9 @@
                 const cellDate = new Date(viewYear, viewMonth, day, 0, 0, 0, 0);
                 const isSunday = cellDate.getDay() === 0;
                 const isPast = cellDate < effectiveMin;
+                const isAfterMax = maxDateObj ? cellDate > maxDateObj : false;
                 const isClosedToday = isDayClosedForToday(cellDate, mode);
-                const isDisabled = isSunday || isPast || isClosedToday;
+                const isDisabled = isSunday || isPast || isAfterMax || isClosedToday;
                 const isSelected = isSameDay(cellDate, selectedDate);
                 const isTodayCell = isSameDay(cellDate, todayDate);
 
@@ -440,6 +463,9 @@
                     if (isSunday) {
                         btn.title = 'Domingo: día inhábil';
                         btn.className = 'h-8 rounded-lg font-mono text-[11px] bg-error-container/35 text-error/60 cursor-not-allowed';
+                    } else if (isAfterMax) {
+                        btn.title = 'Excede el límite máximo de 1 mes (30 días)';
+                        btn.className = 'h-8 rounded-lg font-mono text-[11px] opacity-35 line-through text-outline cursor-not-allowed';
                     } else if (isClosedToday) {
                         btn.title = 'Horario operativo de hoy finalizado';
                         btn.className = 'h-8 rounded-lg font-mono text-[11px] opacity-40 text-outline cursor-not-allowed';
@@ -556,12 +582,13 @@
                     const pMode = pickerRoot.dataset.mode || 'date';
                     const pReq = pickerRoot.dataset.required === 'true';
                     const pMinField = pickerRoot.dataset.minDateField || null;
+                    const pMaxDays = pickerRoot.dataset.maxDays || null;
                     let minD = null;
                     if (pMinField) {
                         const other = parentForm.querySelector(`[name="${pMinField}"]`);
                         minD = other ? parseLocalDate(other.value) : null;
                     }
-                    const err = validateScheduleValue(input.value, pMode, pReq, minD);
+                    const err = validateScheduleValue(input.value, pMode, pReq, minD, getMaxDateObj(pMaxDays));
                     const errNode = pickerRoot.querySelector('[data-schedule-error]');
                     if (err) {
                         event.preventDefault();

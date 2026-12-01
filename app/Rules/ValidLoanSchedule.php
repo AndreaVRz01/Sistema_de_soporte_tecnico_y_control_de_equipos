@@ -8,8 +8,10 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 class ValidLoanSchedule implements ValidationRule
 {
-    public function __construct(private readonly bool $requireFuture = true)
-    {
+    public function __construct(
+        private readonly bool $requireFuture = true,
+        private readonly ?int $maxDays = OperatingSchedule::MAX_LOAN_DAYS
+    ) {
     }
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
@@ -20,7 +22,7 @@ class ValidLoanSchedule implements ValidationRule
             return;
         }
 
-        $error = OperatingSchedule::validateDateTime((string) $value, $this->requireFuture);
+        $error = OperatingSchedule::validateDateTime((string) $value, $this->requireFuture, $this->maxDays);
         if ($error !== null) {
             $fail($error);
         }

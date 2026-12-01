@@ -32,6 +32,13 @@ class DashboardController extends Controller
             $myReports = $user->reportedIncidents()->with('equipment')->latest('reported_at')->take(5)->get();
             $recentActivity = $user->activityLogs()->latest()->take(6)->get();
             $rejectedLoans = $user->loans()->where('status', 'rechazado')->latest('updated_at')->take(5)->get();
+            $mySanctions = $user->sanctions()
+                ->with(['appliedBy', 'loan'])
+                ->latest('start_date')
+                ->latest('id')
+                ->get();
+            $activeSanctions = $mySanctions->where('status', 'activa')->values();
+            $canBorrow = $user->canBorrow();
             $unreadNotifications = Schema::hasTable('notifications')
                 ? $user->unreadNotifications()->latest()->take(5)->get()
                 : collect();
@@ -43,6 +50,9 @@ class DashboardController extends Controller
                 'myReports',
                 'recentActivity',
                 'rejectedLoans',
+                'mySanctions',
+                'activeSanctions',
+                'canBorrow',
                 'unreadNotifications'
             ));
         }
