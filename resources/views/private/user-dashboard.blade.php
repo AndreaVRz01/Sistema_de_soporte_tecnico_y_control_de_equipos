@@ -12,7 +12,7 @@
         <a href="{{ route('portal.reports.create') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary inline-flex items-center gap-1.5">
             <span class="material-symbols-outlined text-base">report</span><span>Enviar reporte</span>
         </a>
-        <a href="{{ route('public.catalog') }}" class="neu-btn-primary px-3.5 py-2 rounded-xl font-mono text-xs font-bold inline-flex items-center gap-1.5">
+        <a href="{{ route('portal.catalog') }}" class="neu-btn-primary px-3.5 py-2 rounded-xl font-mono text-xs font-bold inline-flex items-center gap-1.5">
             <span class="material-symbols-outlined text-base">inventory_2</span><span>Solicitar préstamo</span>
         </a>
     </div>
@@ -51,7 +51,7 @@
         <div class="neu-raised rounded-2xl overflow-hidden">
             <div class="flex items-center justify-between p-4 border-b border-outline-variant/30">
                 <div><h2 class="font-headline font-bold text-primary dark:text-surface">Mis préstamos</h2><p class="font-body text-xs text-outline mt-0.5">Solicitudes y activos asignados a tu cuenta.</p></div>
-                <a href="{{ route('public.catalog') }}" class="font-mono text-xs font-bold text-secondary">Ver catálogo</a>
+                <a href="{{ route('portal.catalog') }}" class="font-mono text-xs font-bold text-secondary">Ver catálogo</a>
             </div>
             <div class="divide-y divide-outline-variant/20">
                 @forelse ($myLoans as $loan)

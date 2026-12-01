@@ -113,7 +113,8 @@
             </h3>
             
             <div class="neu-inset rounded-xl overflow-hidden">
-                <table class="w-full text-left font-body text-xs border-collapse">
+                <div class="overflow-x-auto">
+                <table class="w-full min-w-[700px] text-left font-body text-xs border-collapse">
                     <thead>
                         <tr class="border-b border-outline-variant/30 bg-surface-container-low">
                             <th class="p-3 font-mono text-[10px] font-bold text-secondary uppercase">Código</th>
@@ -143,6 +144,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
 

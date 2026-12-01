@@ -18,6 +18,54 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class EquipmentController extends Controller
 {
+    public function availability(Request $request): View
+    {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'in:disponible,prestado,en_mantenimiento,baja,reservado'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+        $pendingLoans = ['solicitado', 'aprobado'];
+
+        $query = Equipment::with([
+            'category',
+            'loanItems' => fn ($items) => $items->whereHas(
+                'loan',
+                fn (Builder $loans) => $loans->whereIn('status', $pendingLoans)
+            ),
+        ]);
+
+        if ($search !== '') {
+            $query->where(function (Builder $matches) use ($search): void {
+                $pattern = "%{$search}%";
+                $matches->whereRaw('LOWER(name) LIKE LOWER(?)', [$pattern])
+                    ->orWhereRaw('LOWER(inventory_code) LIKE LOWER(?)', [$pattern])
+                    ->orWhereRaw('LOWER(serial_number) LIKE LOWER(?)', [$pattern])
+                    ->orWhereRaw('LOWER(location) LIKE LOWER(?)', [$pattern])
+                    ->orWhereHas('category', fn (Builder $category) => $category
+                        ->whereRaw('LOWER(name) LIKE LOWER(?)', [$pattern]));
+            });
+        }
+
+        if (!empty($validated['status'])) {
+            $query->where('status', $validated['status']);
+        }
+
+        $equipment = $query->orderBy('name')->paginate(15)->withQueryString();
+        $counts = [
+            'total' => Equipment::count(),
+            'available' => Equipment::available()
+                ->whereDoesntHave('loanItems.loan', fn (Builder $loans) => $loans->whereIn('status', $pendingLoans))
+                ->count(),
+            'pending' => Equipment::whereHas('loanItems.loan', fn (Builder $loans) => $loans->whereIn('status', $pendingLoans))
+                ->count(),
+            'loaned' => Equipment::where('status', 'prestado')->count(),
+            'maintenance' => Equipment::whereIn('status', ['mantenimiento', 'en_mantenimiento'])->count(),
+        ];
+
+        return view('private.equipment.availability', compact('equipment', 'counts'));
+    }
+
     /**
      * Listado maestro de activos con filtros multifactoriales.
      * Basado en: docs/stitch_asset_loan_maintenance_system/control_de_activos_y_pr_stamos_crud
@@ -76,7 +124,11 @@ class EquipmentController extends Controller
         ];
 
         $equipment = $query->latest()->paginate(10)->withQueryString();
-        $categories = Category::where('is_active', true)->get();
+        $categories = Category::query()
+            ->where('is_active', true)
+            ->orWhereHas('equipment')
+            ->orderBy('name')
+            ->get();
         $locations = Equipment::select('location')->distinct()->pluck('location');
 
         return view('private.equipment.index', compact('equipment', 'categories', 'locations', 'counts', 'isFuzzySearch'));
@@ -252,12 +304,16 @@ class EquipmentController extends Controller
         return redirect()->route('equipment.index')->with('success', "Activo {$equipment->inventory_code} actualizado.");
     }
 
-    /**
-     * Aplica la baja lógica de un activo institucional.
-     */
-    public function destroy(Request $request, Equipment $equipment): RedirectResponse
+    public function deactivate(Request $request, Equipment $equipment): RedirectResponse
     {
-        $reason = $request->input('reason', 'Baja por obsolescencia o daño irreparable');
+        if ($equipment->status === 'baja') {
+            return back()->with('error', 'El activo ya se encuentra dado de baja.');
+        }
+
+        $validated = $request->validate([
+            'reason' => ['nullable', 'string', 'max:500'],
+        ]);
+        $reason = $validated['reason'] ?? 'Baja por obsolescencia o daño irreparable';
 
         $oldStatus = $equipment->status;
         $equipment->update([
@@ -274,7 +330,26 @@ class EquipmentController extends Controller
             'advertencia'
         );
 
-        return redirect()->route('equipment.index')->with('success', "El activo {$equipment->inventory_code} ha sido dado de baja en el inventario.");
+        return redirect()->route('equipment.index')->with('success', "El activo {$equipment->inventory_code} fue desactivado sin eliminarse del inventario.");
+    }
+
+    public function reactivate(Equipment $equipment): RedirectResponse
+    {
+        if ($equipment->status !== 'baja') {
+            return back()->with('error', 'Solo pueden reactivarse activos dados de baja.');
+        }
+
+        $equipment->update(['status' => 'disponible']);
+        AuditService::log(
+            'Equipment',
+            $equipment->id,
+            'REACTIVAR',
+            "Reactivación de activo {$equipment->inventory_code} ({$equipment->name})",
+            ['estado_anterior' => 'baja', 'estado_nuevo' => 'disponible'],
+            'normal'
+        );
+
+        return redirect()->route('equipment.index')->with('success', "El activo {$equipment->inventory_code} fue reactivado y está disponible.");
     }
 
     /**

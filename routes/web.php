@@ -51,6 +51,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/catalogo/solicitar', [PublicCatalogController::class, 'requestLoan'])
         ->middleware('role:usuario')->name('public.catalog.request');
 
+    Route::get('/inventario/consulta', [EquipmentController::class, 'availability'])
+        ->middleware('role:admin,supervisor,encargado_prestamos')->name('equipment.availability');
+
     Route::prefix('solicitudes-cuenta')->name('users.registrations.')
         ->middleware('role:admin,supervisor,encargado_prestamos')->group(function () {
             Route::get('/', [UserController::class, 'registrations'])->name('index');
@@ -63,6 +66,8 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::prefix('mi')->name('portal.')->middleware('role:usuario')->group(function () {
+        Route::get('/catalogo', [PublicCatalogController::class, 'index'])->name('catalog');
+        Route::post('/catalogo/solicitar', [PublicCatalogController::class, 'requestLoan'])->name('catalog.request');
         Route::get('/bitacora', [UserPortalController::class, 'activity'])->name('activity');
         Route::get('/reportes/crear', [UserPortalController::class, 'createReport'])->name('reports.create');
         Route::post('/reportes', [UserPortalController::class, 'storeReport'])->name('reports.store');
@@ -75,8 +80,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [EquipmentController::class, 'store'])->name('store');
         Route::get('/{equipment}', [EquipmentController::class, 'show'])->name('show');
         Route::put('/{equipment}', [EquipmentController::class, 'update'])->name('update');
-        Route::delete('/{equipment}', [EquipmentController::class, 'destroy'])
-            ->middleware('role:admin,encargado_activos')->name('destroy');
+        Route::patch('/{equipment}/desactivar', [EquipmentController::class, 'deactivate'])->name('deactivate');
+        Route::patch('/{equipment}/reactivar', [EquipmentController::class, 'reactivate'])->name('reactivate');
     });
 
     Route::prefix('prestamos')->name('loans.')->middleware('role:admin,supervisor,encargado_prestamos')->group(function () {
