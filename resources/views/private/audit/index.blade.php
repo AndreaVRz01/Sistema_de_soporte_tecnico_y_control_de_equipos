@@ -156,15 +156,15 @@
                             <!-- Riesgo -->
                             <td class="p-3.5">
                                 @if ($log->risk_level === 'critico')
-                                    <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-[10px] font-bold uppercase animate-pulse">
+                                    <span class="px-2 py-0.5 rounded-full siga-badge-red font-mono text-[10px] font-bold uppercase animate-pulse">
                                         Crítico
                                     </span>
                                 @elseif ($log->risk_level === 'advertencia')
-                                    <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-mono text-[10px] font-bold uppercase">
+                                    <span class="px-2 py-0.5 rounded-full siga-badge-yellow font-mono text-[10px] font-bold uppercase">
                                         Advertencia
                                     </span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-mono text-[10px]">
+                                    <span class="px-2 py-0.5 rounded-full siga-badge-green font-mono text-[10px] font-bold">
                                         Normal
                                     </span>
                                 @endif

@@ -27,7 +27,7 @@
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <h2 class="font-headline text-lg font-bold text-primary dark:text-surface">{{ $registration->name }}</h2>
-                        <span class="rounded-full bg-amber-100 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-amber-900">
+                        <span class="rounded-full siga-badge-yellow px-2.5 py-1 font-mono text-[10px] font-bold uppercase">
                             {{ $registration->user_type === \App\Models\User::TYPE_ALUMNO ? 'Alumno' : 'Profesor' }}
                         </span>
                     </div>
@@ -61,7 +61,7 @@
                     </form>
                     <form method="POST" action="{{ route('users.registrations.reject', $registration) }}" onsubmit="return confirm('¿Rechazar esta solicitud? La cuenta no podrá iniciar sesión.')">
                         @csrf
-                        <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-error/30 bg-error-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-error-container transition hover:brightness-95 sm:w-auto">
+                        <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl siga-badge-red px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide transition hover:brightness-95 sm:w-auto cursor-pointer">
                             <span class="material-symbols-outlined text-base">close</span>Rechazar
                         </button>
                     </form>

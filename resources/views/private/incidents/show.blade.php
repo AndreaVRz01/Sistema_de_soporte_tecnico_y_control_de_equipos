@@ -15,8 +15,10 @@
         <h1 class="font-headline text-xl sm:text-2xl font-bold text-primary dark:text-surface tracking-tight flex items-center gap-2">
             <span>Ticket: {{ $incident->ticket_code }}</span>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold
-                @if (in_array($incident->priority, ['critica', 'alta'])) bg-error-container text-on-error-container
-                @else bg-blue-100 text-blue-800 @endif">
+                @if ($incident->priority === 'critica') siga-badge-red
+                @elseif ($incident->priority === 'alta') siga-badge-orange
+                @elseif ($incident->priority === 'media') siga-badge-yellow
+                @else siga-badge-gray @endif">
                 Prioridad {{ ucfirst($incident->priority) }}
             </span>
         </h1>
@@ -133,8 +135,8 @@
                 @endif
 
                 @if ($incident->solution_applied)
-                    <div class="p-3 rounded-xl neu-inset bg-emerald-50 border border-emerald-200 space-y-1">
-                        <span class="font-mono text-[10px] text-emerald-800 font-bold uppercase block">Solución Definitiva Aplicada</span>
+                    <div class="p-3 rounded-xl neu-inset bg-emerald-50 border border-emerald-200 siga-alert-green space-y-1">
+                        <span class="font-mono text-[10px] text-emerald-800 siga-text-green font-bold uppercase block">Solución Definitiva Aplicada</span>
                         <p class="text-emerald-950 leading-relaxed">{{ $incident->solution_applied }}</p>
                     </div>
                 @endif

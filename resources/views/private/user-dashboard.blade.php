@@ -34,14 +34,27 @@
     @endphp
 
     @if ($activeSanctionsList->isNotEmpty() || !$borrowAllowed)
-        <section class="rounded-2xl {{ $isBlockedAccount ? 'bg-error-container border border-error/40 text-on-error-container' : 'bg-amber-50 border border-amber-300 text-amber-950' }} p-4 sm:p-5 neu-raised space-y-3" aria-label="Estado de advertencias y sanciones en tu cuenta">
+        @php
+            $alertCardClass = $isBlockedAccount
+                ? 'bg-error-container border border-error/40 text-on-error-container siga-alert-red'
+                : ($warningsCount >= 2
+                    ? 'bg-orange-50 border border-orange-300 text-orange-950 siga-alert-orange'
+                    : 'bg-yellow-50 border border-yellow-300 text-yellow-950 siga-alert-yellow');
+            $alertIconColor = $isBlockedAccount
+                ? 'text-error'
+                : ($warningsCount >= 2 ? 'text-orange-600' : 'text-yellow-700');
+            $alertPillClass = $isBlockedAccount
+                ? 'siga-badge-red'
+                : ($warningsCount >= 2 ? 'siga-badge-orange' : 'siga-badge-yellow');
+        @endphp
+        <section class="rounded-2xl {{ $alertCardClass }} p-4 sm:p-5 neu-raised space-y-3" aria-label="Estado de advertencias y sanciones en tu cuenta">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="flex items-start gap-2.5">
-                    <span class="material-symbols-outlined {{ $isBlockedAccount ? 'text-error' : 'text-amber-700' }} text-2xl shrink-0">
+                    <span class="material-symbols-outlined {{ $alertIconColor }} siga-alert-icon text-2xl shrink-0">
                         {{ $isBlockedAccount ? 'gavel' : 'warning' }}
                     </span>
                     <div>
-                        <h2 class="font-headline text-sm sm:text-base font-bold">
+                        <h2 class="font-headline text-sm sm:text-base font-bold siga-alert-title">
                             @if ($directBlockActive)
                                 Tu cuenta fue bloqueada de forma directa
                             @elseif ($warningsCount >= $warningsMax)
@@ -52,7 +65,7 @@
                                 Tu cuenta presenta restricciones activas
                             @endif
                         </h2>
-                        <p class="font-body text-xs mt-0.5 font-semibold">
+                        <p class="font-body text-xs mt-0.5 font-semibold siga-alert-body">
                             @if ($isBlockedAccount)
                                 Actualmente no puedes solicitar préstamos de equipos hasta que un administrador desbloquee tu cuenta.
                             @else
@@ -61,7 +74,7 @@
                         </p>
                     </div>
                 </div>
-                <span class="shrink-0 rounded-full {{ $isBlockedAccount ? 'bg-error text-on-error' : 'bg-amber-600 text-white' }} px-3 py-1 font-mono text-[10px] font-bold uppercase">
+                <span class="shrink-0 rounded-full {{ $alertPillClass }} px-3 py-1 font-mono text-[10px] font-bold uppercase">
                     @if ($directBlockActive)
                         Bloqueo directo · Préstamos bloqueados
                     @elseif ($isBlockedAccount)
@@ -74,7 +87,7 @@
 
             <!-- Indicador visual de progreso 1/4 a 4/4 -->
             <div class="pl-0 sm:pl-8 space-y-1.5">
-                <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
+                <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase siga-alert-body">
                     <span>Progreso de advertencias activas</span>
                     <span>{{ min($warningsCount, $warningsMax) }}/{{ $warningsMax }}</span>
                 </div>
@@ -83,8 +96,10 @@
                         @php
                             $filled = $step <= $warningsCount;
                             $barColor = !$filled
-                                ? 'bg-black/10'
-                                : ($warningsCount >= $warningsMax ? 'bg-error' : ($warningsCount === 3 ? 'bg-orange-500' : 'bg-amber-500'));
+                                ? 'bg-black/10 dark:bg-white/15'
+                                : ($warningsCount >= $warningsMax
+                                    ? 'bg-[#F87171]'
+                                    : ($warningsCount >= 2 ? 'bg-[#F97316]' : 'bg-[#FACC15]'));
                         @endphp
                         <div class="h-2 rounded-full {{ $barColor }}" title="Advertencia {{ $step }} de {{ $warningsMax }}"></div>
                     @endfor
@@ -94,12 +109,12 @@
             @if ($activeSanctionsList->isNotEmpty())
                 <div class="space-y-2 pl-0 sm:pl-8">
                     @foreach ($activeSanctionsList as $sanction)
-                        <div class="rounded-xl bg-white/85 dark:bg-primary/80 border {{ $sanction->isDirectBlock() || $isBlockedAccount ? 'border-error/30' : 'border-amber-300' }} p-3 text-xs space-y-1 text-[#001a2b] dark:text-surface">
+                        <div class="rounded-xl bg-white/85 border {{ $sanction->isDirectBlock() || $isBlockedAccount ? 'border-error/30' : ($warningsCount >= 2 ? 'border-orange-300' : 'border-yellow-300') }} siga-alert-item p-3 text-xs space-y-1 text-[#001a2b]">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-mono font-bold uppercase {{ $sanction->isDirectBlock() ? 'text-error dark:text-error-container' : 'text-amber-800 dark:text-amber-300' }}">
+                                <span class="font-mono font-bold uppercase {{ $sanction->isDirectBlock() || $isBlockedAccount ? 'text-error siga-text-red' : ($warningsCount >= 2 ? 'text-orange-800 siga-text-orange' : 'text-yellow-800 siga-text-yellow') }}">
                                     {{ $sanction->typeLabel() }}
                                 </span>
-                                <span class="font-mono text-[11px] text-on-surface-variant dark:text-inverse-primary">
+                                <span class="font-mono text-[11px] text-on-surface-variant siga-alert-meta">
                                     Fecha: {{ $sanction->start_date?->format('d/m/Y') }}
                                     @if ($sanction->end_date)
                                         · Hasta {{ $sanction->end_date->format('d/m/Y') }}
@@ -121,12 +136,12 @@
     @endif
 
     @if ($rejectedList->isNotEmpty())
-        <section class="rounded-2xl bg-error-container border border-error/35 text-on-error-container p-4 neu-raised space-y-2" aria-label="Solicitudes de préstamo no aceptadas">
+        <section class="rounded-2xl bg-error-container border border-error/35 text-on-error-container siga-alert-red p-4 neu-raised space-y-2" aria-label="Solicitudes de préstamo no aceptadas">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-error text-xl">cancel</span>
-                <h2 class="font-headline text-sm font-bold">Tienes {{ $rejectedList->count() === 1 ? 'una solicitud de préstamo no aceptada' : $rejectedList->count() . ' solicitudes de préstamo no aceptadas' }}</h2>
+                <span class="material-symbols-outlined text-error siga-alert-icon text-xl">cancel</span>
+                <h2 class="font-headline text-sm font-bold siga-alert-title">Tienes {{ $rejectedList->count() === 1 ? 'una solicitud de préstamo no aceptada' : $rejectedList->count() . ' solicitudes de préstamo no aceptadas' }}</h2>
             </div>
-            <ul class="space-y-1.5 pl-7 text-xs font-body">
+            <ul class="space-y-1.5 pl-7 text-xs font-body siga-alert-body">
                 @foreach ($rejectedList as $rejected)
                     <li>
                         <strong class="font-mono">{{ $rejected->folio }}</strong>:
@@ -140,7 +155,7 @@
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-3" aria-label="Resumen personal">
         <div class="neu-raised rounded-xl p-4"><p class="font-mono text-[10px] text-outline uppercase font-semibold">Mis préstamos</p><p class="font-headline text-2xl font-bold text-primary dark:text-surface mt-1">{{ $loanCounts['total'] }}</p></div>
         <div class="neu-raised rounded-xl p-4"><p class="font-mono text-[10px] text-secondary uppercase font-semibold">En proceso</p><p class="font-headline text-2xl font-bold text-secondary mt-1">{{ $loanCounts['pending'] }}</p></div>
-        <div class="neu-raised rounded-xl p-4"><p class="font-mono text-[10px] text-emerald-700 uppercase font-semibold">En mi resguardo</p><p class="font-headline text-2xl font-bold text-emerald-700 mt-1">{{ $loanCounts['active'] }}</p></div>
+        <div class="neu-raised rounded-xl p-4"><p class="font-mono text-[10px] text-emerald-700 siga-text-green uppercase font-semibold">En mi resguardo</p><p class="font-headline text-2xl font-bold text-emerald-700 siga-text-green mt-1">{{ $loanCounts['active'] }}</p></div>
     </section>
 
     <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -153,11 +168,12 @@
                 @forelse ($myLoans as $loan)
                     @php
                         $badgeClasses = match ($loan->status) {
-                            'rechazado' => 'bg-error-container text-on-error-container border border-error/40',
-                            'entregado' => 'bg-emerald-50 text-emerald-800 border border-emerald-300',
-                            'aprobado' => 'bg-blue-50 text-blue-800 border border-blue-300',
-                            'vencido' => 'bg-error-container text-on-error-container border border-error/40',
-                            default => 'bg-surface-container text-secondary',
+                            'rechazado', 'vencido' => 'siga-badge-red',
+                            'entregado', 'aprobado' => 'siga-badge-green',
+                            'solicitado' => 'siga-badge-yellow',
+                            'devuelto_con_observacion' => 'siga-badge-orange',
+                            'devuelto', 'cancelado' => 'siga-badge-gray',
+                            default => 'siga-badge-gray',
                         };
                         $statusLabel = $loan->status === 'rechazado'
                             ? 'No aceptado'
@@ -169,8 +185,9 @@
                             <p class="font-body text-xs text-on-surface-variant mt-1">{{ $loan->purpose }}</p>
                             <p class="font-mono text-[10px] text-outline mt-1">{{ $loan->items->pluck('equipment.name')->filter()->join(', ') ?: 'Equipo por confirmar' }}</p>
                             @if ($loan->status === 'rechazado')
-                                <p class="mt-2 rounded-lg bg-error-container/60 border border-error/30 px-2.5 py-1.5 font-body text-xs text-on-error-container">
-                                    <strong>Motivo:</strong> {{ $loan->rejection_reason ?: 'No especificado.' }}
+                                <p class="mt-2 rounded-lg bg-error-container/60 border border-error/30 siga-rejection-box px-2.5 py-1.5 font-body text-xs text-on-error-container flex items-start gap-1.5">
+                                    <span class="material-symbols-outlined text-error siga-alert-icon text-sm mt-0.5 shrink-0">error</span>
+                                    <span><strong>Motivo:</strong> {{ $loan->rejection_reason ?: 'No especificado.' }}</span>
                                 </p>
                             @endif
                         </div>
@@ -189,9 +206,16 @@
             </div>
             <div class="divide-y divide-outline-variant/20">
                 @forelse ($myReports as $report)
+                    @php
+                        $reportBadgeClass = match ($report->status) {
+                            'resuelto' => 'siga-badge-green',
+                            'baja_definitiva', 'cancelado' => 'siga-badge-gray',
+                            default => 'siga-badge-yellow',
+                        };
+                    @endphp
                     <div class="p-4 flex items-start justify-between gap-3">
                         <div><p class="font-mono text-xs font-bold text-primary dark:text-surface">{{ $report->ticket_code }}</p><p class="font-body text-sm font-semibold text-on-surface mt-1">{{ $report->title }}</p><p class="font-mono text-[10px] text-outline mt-1">{{ $report->equipment->name ?? 'Activo eliminado' }} · {{ $report->reported_at->format('d/m/Y') }}</p></div>
-                        <span class="shrink-0 rounded-full bg-surface-container px-2.5 py-1 font-mono text-[10px] font-bold text-secondary">{{ ucfirst(str_replace('_', ' ', $report->status)) }}</span>
+                        <span class="shrink-0 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold {{ $reportBadgeClass }}">{{ ucfirst(str_replace('_', ' ', $report->status)) }}</span>
                     </div>
                 @empty
                     <p class="p-5 font-body text-sm text-outline">Aún no has enviado reportes.</p>
@@ -204,7 +228,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 p-4 border-b border-outline-variant/30">
             <div>
                 <h2 class="font-headline font-bold text-primary dark:text-surface flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg {{ $isBlockedAccount ? 'text-error' : ($warningsCount > 0 ? 'text-amber-600' : 'text-secondary') }}">gavel</span>
+                    <span class="material-symbols-outlined text-lg {{ $isBlockedAccount ? 'text-error siga-text-red' : ($warningsCount >= 2 ? 'text-orange-600 siga-text-orange' : ($warningsCount === 1 ? 'text-yellow-600 siga-text-yellow' : 'text-secondary')) }}">gavel</span>
                     <span>Mis advertencias y sanciones</span>
                 </h2>
                 <p class="font-body text-xs text-outline mt-0.5">
@@ -212,10 +236,17 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-full px-3 py-1 font-mono text-[10px] font-bold {{ $isBlockedAccount ? 'bg-error-container text-on-error-container border border-error/40' : ($warningsCount > 0 ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-surface-container text-primary') }}">
+                @php
+                    $warningsCounterBadge = $isBlockedAccount
+                        ? 'siga-badge-red'
+                        : ($warningsCount >= 2
+                            ? 'siga-badge-orange'
+                            : ($warningsCount === 1 ? 'siga-badge-yellow' : 'siga-badge-gray'));
+                @endphp
+                <span class="rounded-full px-3 py-1 font-mono text-[10px] font-bold {{ $warningsCounterBadge }}">
                     {{ $directBlockActive ? 'Bloqueo directo' : ($warningsCount >= $warningsMax ? "{$warningsCount}/{$warningsMax} - Bloqueado" : "{$warningsCount}/{$warningsMax} advertencias") }}
                 </span>
-                <span class="rounded-full px-3 py-1 font-mono text-[10px] font-bold {{ $borrowAllowed ? 'bg-emerald-50 text-emerald-800 border border-emerald-300' : 'bg-error-container text-on-error-container border border-error/40' }}">
+                <span class="rounded-full px-3 py-1 font-mono text-[10px] font-bold {{ $borrowAllowed ? 'siga-badge-green' : 'siga-badge-red' }}">
                     {{ $borrowAllowed ? 'Habilitado para préstamos' : 'Solicitudes de préstamo bloqueadas' }}
                 </span>
             </div>
@@ -225,10 +256,10 @@
                 @php
                     $sanctionBadge = match ($sanction->status) {
                         'activa' => ($sanction->isDirectBlock() || $isBlockedAccount)
-                            ? 'bg-error-container text-on-error-container border border-error/40'
-                            : 'bg-amber-100 text-amber-900 border border-amber-300',
-                        'cumplida' => 'bg-emerald-50 text-emerald-800 border border-emerald-300',
-                        default => 'bg-gray-100 text-gray-700 border border-gray-300',
+                            ? 'siga-badge-red'
+                            : ($warningsCount >= 2 ? 'siga-badge-orange' : 'siga-badge-yellow'),
+                        'cumplida' => 'siga-badge-green',
+                        default => 'siga-badge-gray',
                     };
                     $sanctionStatusLabel = match ($sanction->status) {
                         'activa' => $sanction->isDirectBlock()
@@ -256,7 +287,7 @@
                             @endif
                         </p>
                         @if ($sanction->resolution_notes)
-                            <p class="font-body text-[11px] text-emerald-700 dark:text-emerald-400">
+                            <p class="font-body text-[11px] text-emerald-700 siga-text-green">
                                 <strong>Resolución:</strong> {{ $sanction->resolution_notes }}
                             </p>
                         @endif

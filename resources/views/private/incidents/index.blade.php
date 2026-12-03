@@ -155,7 +155,7 @@
                                     $formattedType = $serviceTypeLabels[$ticket->type]
                                         ?? (mb_strtoupper(mb_substr($rawType, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($rawType, 1, null, 'UTF-8'));
                                 @endphp
-                                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-surface-container border border-outline-variant/40 text-[#001a2b] dark:!text-[#001a2b]">
+                                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold siga-badge-gray">
                                     {{ $formattedType }}
                                 </span>
                             </td>
@@ -163,19 +163,19 @@
                             <!-- Prioridad -->
                             <td class="p-3.5">
                                 @if ($ticket->priority === 'critica')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/40 font-mono text-[10px] font-bold uppercase animate-pulse">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-red font-mono text-[10px] font-bold uppercase animate-pulse">
                                         <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Crítica
                                     </span>
                                 @elseif ($ticket->priority === 'alta')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-mono text-[10px] font-bold uppercase">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-orange font-mono text-[10px] font-bold uppercase">
                                         Alta
                                     </span>
                                 @elseif ($ticket->priority === 'media')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-yellow font-mono text-[10px] font-bold">
                                         Media
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-outline font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[10px] font-bold">
                                         Baja
                                     </span>
                                 @endif
@@ -198,19 +198,19 @@
                             <!-- Estatus -->
                             <td class="p-3.5">
                                 @if (in_array($ticket->status, ['reportado', 'asignado', 'en_diagnostico', 'en_reparacion']))
-                                    <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-[10px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-yellow font-mono text-[10px] font-bold">
                                         {{ ucfirst(str_replace('_', ' ', $ticket->status)) }}
                                     </span>
                                 @elseif ($ticket->status === 'resuelto')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-green font-mono text-[10px] font-bold">
                                         Resuelto
                                     </span>
                                 @elseif ($ticket->status === 'baja_definitiva')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[10px] font-bold">
                                         Baja Definitiva
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-outline font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[10px] font-bold">
                                         {{ ucfirst($ticket->status) }}
                                     </span>
                                 @endif

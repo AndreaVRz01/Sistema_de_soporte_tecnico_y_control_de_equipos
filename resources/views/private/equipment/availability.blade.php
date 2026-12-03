@@ -108,19 +108,27 @@
                                 <td class="p-3.5 text-on-surface-variant dark:text-inverse-primary">{{ $item->category?->name ?? 'General' }}</td>
                                 <td class="p-3.5 text-on-surface-variant dark:text-inverse-primary">{{ $item->location }}</td>
                                 <td class="p-3.5">
-                                    <span class="inline-flex rounded-full bg-surface-container px-2.5 py-1 font-mono text-[10px] font-semibold text-on-surface-variant dark:bg-primary-container dark:text-inverse-primary">
+                                    @php
+                                        $equipStatusBadge = match ($item->status) {
+                                            'disponible' => 'siga-badge-green',
+                                            'en_mantenimiento', 'prestado', 'reservado' => 'siga-badge-yellow',
+                                            'baja' => 'siga-badge-gray',
+                                            default => 'siga-badge-gray',
+                                        };
+                                    @endphp
+                                    <span class="inline-flex rounded-full {{ $equipStatusBadge }} px-2.5 py-1 font-mono text-[10px] font-semibold">
                                         {{ $statusLabels[$item->status] ?? ucfirst(str_replace('_', ' ', $item->status)) }}
                                     </span>
                                 </td>
                                 <td class="p-3.5">
                                     @if ($isActuallyAvailable)
-                                        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-800">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full siga-badge-green px-2.5 py-1 font-mono text-[10px] font-bold">
                                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Disponible
                                         </span>
                                     @elseif ($hasPendingLoan)
-                                        <span class="inline-flex rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-800">Solicitud en curso</span>
+                                        <span class="inline-flex rounded-full siga-badge-yellow px-2.5 py-1 font-mono text-[10px] font-bold">Solicitud en curso</span>
                                     @else
-                                        <span class="inline-flex rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-1 font-mono text-[10px] font-bold text-on-surface-variant dark:text-inverse-primary">No disponible</span>
+                                        <span class="inline-flex rounded-full siga-badge-gray px-2.5 py-1 font-mono text-[10px] font-bold">No disponible</span>
                                     @endif
                                 </td>
                                 <td class="p-3.5 capitalize text-on-surface-variant dark:text-inverse-primary">{{ $item->physical_condition }}</td>

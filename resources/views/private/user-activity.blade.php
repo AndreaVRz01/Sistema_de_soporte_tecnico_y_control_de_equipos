@@ -32,7 +32,10 @@
                                     $reason = $entry->metadata['rejection_reason'] ?? $entry->subject?->rejection_reason;
                                 @endphp
                                 @if ($reason)
-                                    <span class="block mt-1 text-xs text-error font-medium">Motivo: {{ $reason }}</span>
+                                    <span class="mt-1 inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs text-error siga-rejection-box font-medium">
+                                        <span class="material-symbols-outlined text-error siga-alert-icon text-xs">error</span>
+                                        <span><strong>Motivo:</strong> {{ $reason }}</span>
+                                    </span>
                                 @endif
                             @endif
                             @if ($entry->event === 'sancion.aplicada')
@@ -42,8 +45,8 @@
                                     $blockedAtEvent = (bool) ($entry->metadata['account_blocked'] ?? false);
                                 @endphp
                                 @if ($sanctionReason)
-                                    <span class="block mt-1 text-xs {{ $blockedAtEvent ? 'text-error' : 'text-amber-800 dark:text-amber-300' }} font-medium">
-                                        Motivo: {{ $sanctionReason }}
+                                    <span class="block mt-1 text-xs {{ $blockedAtEvent ? 'text-error dark:text-[#F8FAFC]' : 'text-amber-800 dark:text-[#CBD5E1]' }} font-medium">
+                                        <strong class="{{ $blockedAtEvent ? 'siga-text-red' : ($warningsAtEvent >= 2 ? 'siga-text-orange' : 'siga-text-yellow') }}">Motivo:</strong> {{ $sanctionReason }}
                                         @if ($warningsAtEvent !== null)
                                             ({{ $warningsAtEvent }}/{{ \App\Models\Sanction::MAX_WARNINGS }} advertencias{{ $blockedAtEvent ? ' · Cuenta bloqueada' : '' }})
                                         @endif
@@ -55,7 +58,7 @@
                                     $resolutionNotes = $entry->metadata['resolution_notes'] ?? $entry->subject?->resolution_notes;
                                 @endphp
                                 @if ($resolutionNotes)
-                                    <span class="block mt-1 text-xs text-emerald-700 font-medium">Resolución: {{ $resolutionNotes }}</span>
+                                    <span class="block mt-1 text-xs text-emerald-700 siga-text-green font-medium">Resolución: {{ $resolutionNotes }}</span>
                                 @endif
                             @endif
                         </td>
