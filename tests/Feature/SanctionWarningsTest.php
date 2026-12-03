@@ -486,3 +486,109 @@ it('registra automáticamente las notificaciones recibidas en la bitácora perso
 
     Carbon::setTestNow();
 });
+
+it('impide que un administrador se bloquee, desactive o sancione a sí mismo, pero le permite gestionar a otros usuarios', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 12, 3, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create([
+        'role' => User::ROLE_ADMIN,
+        'status' => 'activo',
+    ]);
+    $otherUser = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    // 1. No puede desactivarse/bloquearse mediante toggle-status (web ni JSON)
+    $this->actingAs($admin)
+        ->post(route('users.toggle-status', $admin))
+        ->assertRedirect()
+        ->assertSessionHas('error', 'No puedes bloquear o desactivar tu propia cuenta.');
+
+    $this->actingAs($admin)
+        ->postJson(route('users.toggle-status', $admin))
+        ->assertStatus(422)
+        ->assertJson([
+            'success' => false,
+            'message' => 'No puedes bloquear o desactivar tu propia cuenta.',
+        ]);
+
+    expect($admin->fresh()->status)->toBe('activo');
+
+    // 2. No puede cambiar su propio estatus a inactivo/sancionado mediante update
+    $this->actingAs($admin)
+        ->put(route('users.update', $admin), [
+            'name' => $admin->name,
+            'institutional_id' => $admin->institutional_id,
+            'email' => $admin->email,
+            'role' => $admin->role,
+            'user_type' => $admin->user_type,
+            'status' => 'sancionado',
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('error', 'No puedes bloquear, sancionar o desactivar tu propia cuenta.');
+
+    expect($admin->fresh()->status)->toBe('activo');
+
+    // 3. No puede imponerse advertencias ni bloqueo directo mediante sanctions.store (web ni JSON)
+    $this->actingAs($admin)
+        ->post(route('sanctions.store'), [
+            'user_id' => $admin->id,
+            'sanction_type' => Sanction::TYPE_DIRECT_BLOCK,
+            'reason' => 'Intento de auto-bloqueo',
+            'start_date' => '2026-12-03',
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('error', 'No puedes bloquear o sancionar tu propia cuenta.');
+
+    $this->actingAs($admin)
+        ->postJson(route('sanctions.store'), [
+            'user_id' => $admin->id,
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => 'Intento de auto-advertencia',
+            'start_date' => '2026-12-03',
+        ])
+        ->assertStatus(422)
+        ->assertJson([
+            'success' => false,
+            'message' => 'No puedes bloquear o sancionar tu propia cuenta.',
+        ]);
+
+    expect($admin->fresh()->status)->toBe('activo')
+        ->and($admin->sanctions()->count())->toBe(0);
+
+    // 4. En las vistas Blade, aparece "Tu cuenta" y no se muestran botones para desactivarse ni su opción en el selector de sanciones
+    $this->actingAs($admin)
+        ->get(route('users.index'))
+        ->assertOk()
+        ->assertSee('Tu cuenta')
+        ->assertDontSee(route('users.toggle-status', $admin))
+        ->assertSee(route('users.toggle-status', $otherUser));
+
+    $this->actingAs($admin)
+        ->get(route('sanctions.index'))
+        ->assertOk()
+        ->assertDontSee('<option value="' . $admin->id . '">', false)
+        ->assertSee('<option value="' . $otherUser->id . '">', false);
+
+    // 5. Sigue pudiendo sancionar, bloquear y desbloquear a otros usuarios normalmente
+    $this->actingAs($admin)
+        ->post(route('sanctions.store'), [
+            'user_id' => $otherUser->id,
+            'sanction_type' => Sanction::TYPE_DIRECT_BLOCK,
+            'reason' => 'Bloqueo válido a otro usuario',
+            'start_date' => '2026-12-03',
+        ])
+        ->assertRedirect(route('sanctions.index'));
+
+    expect($otherUser->fresh()->status)->toBe('sancionado');
+
+    $this->actingAs($admin)
+        ->post(route('sanctions.unlock-user', $otherUser))
+        ->assertRedirect();
+
+    expect($otherUser->fresh()->status)->toBe('activo');
+
+    Carbon::setTestNow();
+});

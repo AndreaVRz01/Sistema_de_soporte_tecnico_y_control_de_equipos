@@ -343,6 +343,12 @@ class LoanService
         ?float $amount = null,
         ?int $loanItemId = null
     ): ?Sanction {
+        if ($actor !== null && (int) $loan->user_id === (int) $actor->id) {
+            throw ValidationException::withMessages([
+                'user_id' => 'No puedes bloquear o sancionar tu propia cuenta.',
+            ]);
+        }
+
         $exists = Sanction::query()
             ->where('loan_id', $loan->id)
             ->where('sanction_type', $type)

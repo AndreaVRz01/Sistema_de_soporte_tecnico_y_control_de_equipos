@@ -109,6 +109,7 @@
                 <tbody class="divide-y divide-outline-variant/30">
                     @forelse ($sanctions as $sanc)
                         @php
+                            $isCurrentUser = $sanc->user && (int) $sanc->user->id === (int) Auth::id();
                             $userBadge = $sanc->user ? $sanc->user->warningStatusBadge() : null;
                             $badgeStyle = 'siga-badge-gray';
                             if ($userBadge) {
@@ -127,7 +128,12 @@
                         <tr class="hover:bg-surface-container/50 dark:hover:bg-primary/40 transition-colors">
                             <!-- Usuario y contador -->
                             <td class="p-3.5">
-                                <span class="font-headline font-bold text-primary dark:text-surface block">{{ $sanc->user->name ?? 'Usuario' }}</span>
+                                <span class="font-headline font-bold text-primary dark:text-surface flex items-center gap-1.5 flex-wrap">
+                                    <span>{{ $sanc->user->name ?? 'Usuario' }}</span>
+                                    @if ($isCurrentUser)
+                                        <span class="px-2 py-0.5 rounded-full siga-badge-gray font-mono text-[9px] font-bold uppercase">Tu cuenta</span>
+                                    @endif
+                                </span>
                                 <span class="font-mono text-[11px] text-outline block">{{ $sanc->user->institutional_id ?? 'N/A' }} • {{ ucfirst($sanc->user->user_type ?? 'Usuario') }}</span>
                                 @if ($userBadge)
                                     <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold {{ $badgeStyle }}">
@@ -265,6 +271,7 @@
                 <select name="user_id" required class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
                     <option value="">Seleccione al alumno o docente...</option>
                     @foreach ($users as $u)
+                        @continue((int) $u->id === (int) Auth::id())
                         <option value="{{ $u->id }}">
                             {{ $u->name }} ({{ $u->institutional_id }}) — {{ $u->warningStatusBadge()['label'] }}
                         </option>

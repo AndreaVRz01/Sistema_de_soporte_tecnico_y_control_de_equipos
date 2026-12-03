@@ -29,6 +29,12 @@ class PaymentTicketService
     ): PaymentTicket {
         $this->authorize($actor);
 
+        if ((int) $loan->user_id === (int) $actor->id) {
+            throw ValidationException::withMessages([
+                'user_id' => 'No puedes bloquear o sancionar tu propia cuenta.',
+            ]);
+        }
+
         $validated = Validator::make([
             'amount_due' => $amountDue,
             'reason' => $reason,
