@@ -98,7 +98,7 @@ Hostinger Premium incluye acceso por SSH, lo cual facilita ejecutar comandos de 
    composer install --no-dev --optimize-autoloader
 
    # Ejecutar las migraciones y seeders
-   php artisan migrate --force
+   22
    # php artisan db:seed --force  (si tienes seeders iniciales)
 
    # Crear el enlace simbólico para imágenes y archivos subidos
