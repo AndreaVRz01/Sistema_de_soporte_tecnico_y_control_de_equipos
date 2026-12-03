@@ -120,6 +120,7 @@
                 <tbody class="divide-y divide-outline-variant/30">
                     @forelse ($users as $user)
                         @php
+                            $isCurrentUser = (int) $user->id === (int) Auth::id();
                             $warningBadge = $user->warningStatusBadge();
                             if ($warningBadge['blocked'] || $warningBadge['count'] >= 4) {
                                 $warningBadgeClasses = 'siga-badge-red';
@@ -146,7 +147,12 @@
                                         {{ substr($user->name, 0, 1) }}
                                     </div>
                                     <div>
-                                        <p class="font-headline font-semibold text-primary dark:text-surface">{{ $user->name }}</p>
+                                        <p class="font-headline font-semibold text-primary dark:text-surface flex items-center gap-1.5 flex-wrap">
+                                            <span>{{ $user->name }}</span>
+                                            @if ($isCurrentUser)
+                                                <span class="px-2 py-0.5 rounded-full siga-badge-gray font-mono text-[9px] font-bold uppercase">Tu cuenta</span>
+                                            @endif
+                                        </p>
                                         <p class="font-mono text-[11px] text-outline">{{ $user->email }}</p>
                                     </div>
                                 </div>
@@ -204,31 +210,38 @@
                             <!-- Acciones -->
                             <td class="p-3.5 text-right">
                                 <div class="flex items-center justify-end gap-1">
-                                    @if ($warningBadge['blocked'])
-                                        <button type="button"
-                                            onclick="openUnlockUserFromUsersModal({{ $user->id }}, @js($user->name), @js($warningBadge['label']))"
-                                            class="neu-btn-secondary px-2 py-1 rounded-lg font-mono text-[10px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer"
-                                            title="Desbloquear cuenta y reiniciar advertencias activas a 0/4">
-                                            <span class="material-symbols-outlined text-sm">lock_open</span>
-                                            <span>Desbloquear</span>
-                                        </button>
+                                    @if ($isCurrentUser)
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg siga-badge-gray font-mono text-[10px] font-semibold" title="No puedes bloquear, desactivar o sancionar tu propia cuenta">
+                                            <span class="material-symbols-outlined text-xs">verified_user</span>
+                                            <span>Tu cuenta</span>
+                                        </span>
+                                    @else
+                                        @if ($warningBadge['blocked'])
+                                            <button type="button"
+                                                onclick="openUnlockUserFromUsersModal({{ $user->id }}, @js($user->name), @js($warningBadge['label']))"
+                                                class="neu-btn-secondary px-2 py-1 rounded-lg font-mono text-[10px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer"
+                                                title="Desbloquear cuenta y reiniciar advertencias activas a 0/4">
+                                                <span class="material-symbols-outlined text-sm">lock_open</span>
+                                                <span>Desbloquear</span>
+                                            </button>
+                                        @endif
+
+                                        <!-- Alternar Estatus -->
+                                        <form method="POST" action="{{ route('users.toggle-status', $user) }}" class="inline">
+                                            @csrf
+                                            <button type="submit" class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors cursor-pointer" title="{{ $user->status === 'activo' ? 'Suspender acceso' : 'Reactivar acceso' }}">
+                                                <span class="material-symbols-outlined text-base">{{ $user->status === 'activo' ? 'toggle_on' : 'toggle_off' }}</span>
+                                            </button>
+                                        </form>
+
+                                        <!-- Reset provisional -->
+                                        <form method="POST" action="{{ route('users.reset-credentials', $user) }}" class="inline" onsubmit="return confirm('¿Emitir credencial provisional temporal para este usuario?')">
+                                            @csrf
+                                            <button type="submit" class="p-1 rounded-lg hover:bg-amber-50 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" title="Generar clave temporal">
+                                                <span class="material-symbols-outlined text-base">password</span>
+                                            </button>
+                                        </form>
                                     @endif
-
-                                    <!-- Alternar Estatus -->
-                                    <form method="POST" action="{{ route('users.toggle-status', $user) }}" class="inline">
-                                        @csrf
-                                        <button type="submit" class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors cursor-pointer" title="{{ $user->status === 'activo' ? 'Suspender acceso' : 'Reactivar acceso' }}">
-                                            <span class="material-symbols-outlined text-base">{{ $user->status === 'activo' ? 'toggle_on' : 'toggle_off' }}</span>
-                                        </button>
-                                    </form>
-
-                                    <!-- Reset provisional -->
-                                    <form method="POST" action="{{ route('users.reset-credentials', $user) }}" class="inline" onsubmit="return confirm('¿Emitir credencial provisional temporal para este usuario?')">
-                                        @csrf
-                                        <button type="submit" class="p-1 rounded-lg hover:bg-amber-50 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" title="Generar clave temporal">
-                                            <span class="material-symbols-outlined text-base">password</span>
-                                        </button>
-                                    </form>
                                 </div>
                             </td>
                         </tr>

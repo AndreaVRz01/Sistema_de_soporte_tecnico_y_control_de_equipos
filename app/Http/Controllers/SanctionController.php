@@ -68,6 +68,7 @@ class SanctionController extends Controller
         $sanctions = $query->latest('start_date')->latest('id')->paginate(10)->withQueryString();
 
         $users = User::where('status', '!=', 'inactivo')
+            ->where('id', '!=', Auth::id())
             ->withCount($userCountsCallback)
             ->orderBy('name')
             ->get();
@@ -85,6 +86,19 @@ class SanctionController extends Controller
      */
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        if ((int) $request->input('user_id') === (int) $request->user()?->id) {
+            $message = 'No puedes bloquear o sancionar tu propia cuenta.';
+
+            if ($request->wantsJson() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->withInput()->with('error', $message);
+        }
+
         $validated = $request->validate([
             'user_id' => ['required', 'exists:users,id'],
             'sanction_type' => [

@@ -275,6 +275,19 @@ class UserController extends Controller
             'status' => ['required', 'in:activo,inactivo,sancionado'],
         ]);
 
+        if ((int) $user->id === (int) $request->user()?->id && $validated['status'] !== 'activo') {
+            $message = 'No puedes bloquear, sancionar o desactivar tu propia cuenta.';
+
+            if ($request->wantsJson() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->withInput()->with('error', $message);
+        }
+
         if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
@@ -307,8 +320,21 @@ class UserController extends Controller
     /**
      * Alterna rápidamente el estado operativo del usuario (Activo / Inactivo).
      */
-    public function toggleStatus(Request $request, User $user): RedirectResponse
+    public function toggleStatus(Request $request, User $user): RedirectResponse|JsonResponse
     {
+        if ((int) $user->id === (int) $request->user()?->id) {
+            $message = 'No puedes bloquear o desactivar tu propia cuenta.';
+
+            if ($request->wantsJson() || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $message,
+                ], 422);
+            }
+
+            return back()->with('error', $message);
+        }
+
         $wasSanctioned = $user->status === 'sancionado';
         $newStatus = ($user->status === 'activo') ? 'inactivo' : 'activo';
 
