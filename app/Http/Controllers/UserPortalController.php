@@ -14,12 +14,22 @@ class UserPortalController extends Controller
 {
     public function activity(Request $request): View
     {
-        $activityLogs = ActivityLog::with('subject')
-            ->where('user_id', $request->user()->id)
-            ->latest()
-            ->paginate(15);
+        $filter = (string) $request->input('tipo', '');
 
-        return view('private.user-activity', compact('activityLogs'));
+        $query = ActivityLog::with('subject')
+            ->where('user_id', $request->user()->id);
+
+        if ($filter === 'notificaciones') {
+            $query->where('event', 'notificacion.recibida');
+        }
+
+        $activityLogs = $query->latest()->paginate(15)->withQueryString();
+        $notificationsCount = ActivityLog::query()
+            ->where('user_id', $request->user()->id)
+            ->where('event', 'notificacion.recibida')
+            ->count();
+
+        return view('private.user-activity', compact('activityLogs', 'filter', 'notificationsCount'));
     }
 
     public function createReport(): View

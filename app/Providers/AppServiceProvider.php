@@ -2,13 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,6 +34,51 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureEmailRateLimiting();
+        $this->configureNotificationActivityLogging();
+    }
+
+    /**
+     * Registra automáticamente en la bitácora personal (activity_logs) todas las notificaciones
+     * de base de datos recibidas por cualquier rol/perfil del sistema.
+     */
+    private function configureNotificationActivityLogging(): void
+    {
+        Event::listen(NotificationSent::class, function (NotificationSent $event): void {
+            if ($event->channel !== 'database') {
+                return;
+            }
+
+            $notifiable = $event->notifiable;
+            if (!$notifiable instanceof User || !Schema::hasTable('activity_logs')) {
+                return;
+            }
+
+            $payload = [];
+            if (method_exists($event->notification, 'toArray')) {
+                $raw = $event->notification->toArray($notifiable);
+                if (is_array($raw)) {
+                    $payload = $raw;
+                }
+            }
+
+            $message = is_string($payload['message'] ?? null) && trim($payload['message']) !== ''
+                ? trim($payload['message'])
+                : 'Nueva notificación del sistema.';
+
+            ActivityLog::create([
+                'user_id' => $notifiable->id,
+                'event' => 'notificacion.recibida',
+                'subject_type' => $notifiable->getMorphClass(),
+                'subject_id' => $notifiable->getKey(),
+                'metadata' => [
+                    'notification_class' => class_basename($event->notification),
+                    'notification_id' => $event->notification->id ?? null,
+                    'message' => $message,
+                    'data' => $payload,
+                    'sent_at' => now()->toIso8601String(),
+                ],
+            ]);
+        });
     }
 
     /**

@@ -31,7 +31,11 @@ class DashboardController extends Controller
             $myLoans = $user->loans()->with('items.equipment')->latest('request_date')->take(5)->get();
             $myReports = $user->reportedIncidents()->with('equipment')->latest('reported_at')->take(5)->get();
             $recentActivity = $user->activityLogs()->latest()->take(6)->get();
-            $rejectedLoans = $user->loans()->where('status', 'rechazado')->latest('updated_at')->take(5)->get();
+            $rejectedLoansQuery = $user->loans()->where('status', 'rechazado');
+            if (Schema::hasColumn('loans', 'rejection_alert_dismissed_at')) {
+                $rejectedLoansQuery->whereNull('rejection_alert_dismissed_at');
+            }
+            $rejectedLoans = $rejectedLoansQuery->latest('updated_at')->take(5)->get();
             $mySanctions = $user->sanctions()
                 ->with(['appliedBy', 'loan'])
                 ->latest('start_date')

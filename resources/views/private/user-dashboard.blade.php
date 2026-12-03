@@ -136,10 +136,35 @@
     @endif
 
     @if ($rejectedList->isNotEmpty())
-        <section class="rounded-2xl bg-error-container border border-error/35 text-on-error-container siga-alert-red p-4 neu-raised space-y-2" aria-label="Solicitudes de préstamo no aceptadas">
-            <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-error siga-alert-icon text-xl">cancel</span>
-                <h2 class="font-headline text-sm font-bold siga-alert-title">Tienes {{ $rejectedList->count() === 1 ? 'una solicitud de préstamo no aceptada' : $rejectedList->count() . ' solicitudes de préstamo no aceptadas' }}</h2>
+        <section
+            id="rejected-loans-alert"
+            class="rounded-2xl bg-error-container border border-error/35 text-on-error-container siga-alert-red p-4 neu-raised space-y-2"
+            aria-label="Solicitudes de préstamo no aceptadas"
+        >
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-error siga-alert-icon text-xl shrink-0">cancel</span>
+                    <h2 class="font-headline text-sm font-bold siga-alert-title">Tienes {{ $rejectedList->count() === 1 ? 'una solicitud de préstamo no aceptada' : $rejectedList->count() . ' solicitudes de préstamo no aceptadas' }}</h2>
+                </div>
+                <form
+                    method="POST"
+                    action="{{ route('alerts.rejected-loans.dismiss') }}"
+                    data-dismiss-rejected-alert
+                    class="shrink-0"
+                >
+                    @csrf
+                    @foreach ($rejectedList as $rejectedItem)
+                        <input type="hidden" name="loan_ids[]" value="{{ $rejectedItem->id }}">
+                    @endforeach
+                    <button
+                        type="submit"
+                        class="rounded-lg p-1 text-on-error-container dark:text-[#CBD5E1] hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        aria-label="Cerrar alerta de préstamos no aceptados"
+                        title="Cerrar alerta"
+                    >
+                        <span class="material-symbols-outlined text-base">close</span>
+                    </button>
+                </form>
             </div>
             <ul class="space-y-1.5 pl-7 text-xs font-body siga-alert-body">
                 @foreach ($rejectedList as $rejected)
@@ -309,11 +334,45 @@
         </div>
         <div class="divide-y divide-outline-variant/20">
             @forelse ($recentActivity as $entry)
-                <div class="px-4 py-3 flex items-center justify-between gap-3"><span class="font-body text-sm text-on-surface">{{ $entry->displayName() }}</span><time class="font-mono text-[10px] text-outline">{{ $entry->created_at->format('d/m/Y H:i') }}</time></div>
+                <div class="px-4 py-3 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="font-body text-sm text-on-surface block">{{ $entry->displayName() }}</span>
+                        @if ($entry->event === 'notificacion.recibida' && !empty($entry->metadata['message']))
+                            <span class="font-body text-xs text-on-surface-variant dark:text-[#CBD5E1] block mt-0.5">{{ $entry->metadata['message'] }}</span>
+                        @endif
+                    </div>
+                    <time class="font-mono text-[10px] text-outline shrink-0">{{ $entry->created_at->format('d/m/Y H:i') }}</time>
+                </div>
             @empty
                 <p class="p-4 font-body text-sm text-outline">Tu actividad aparecerá aquí.</p>
             @endforelse
         </div>
     </section>
 </div>
+
+<script>
+    document.querySelectorAll('[data-dismiss-rejected-alert]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const alertBox = document.getElementById('rejected-loans-alert');
+            const formData = new FormData(form);
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+            if (alertBox) {
+                alertBox.remove();
+            }
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                credentials: 'same-origin',
+            }).catch(() => {});
+        });
+    });
+</script>
 @endsection

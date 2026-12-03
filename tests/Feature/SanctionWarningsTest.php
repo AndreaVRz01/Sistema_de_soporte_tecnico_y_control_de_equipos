@@ -1,9 +1,13 @@
 <?php
 
+use App\Models\ActivityLog;
 use App\Models\Category;
 use App\Models\Equipment;
+use App\Models\Loan;
 use App\Models\Sanction;
 use App\Models\User;
+use App\Notifications\LoanApprovalRequired;
+use App\Notifications\SanctionRemoved;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -354,6 +358,131 @@ it('marca las notificaciones como vistas automáticamente al abrirlas o descarta
         ->assertOk()
         ->assertDontSee('id="notifications-unread-badge"', false)
         ->assertSee('Sin notificaciones pendientes.');
+
+    // Sin embargo, la notificación quedó registrada permanentemente en su bitácora personal
+    expect(ActivityLog::query()
+        ->where('user_id', $student->id)
+        ->where('event', 'notificacion.recibida')
+        ->exists())->toBeTrue();
+
+    $this->actingAs($student)
+        ->get(route('portal.activity', ['tipo' => 'notificaciones']))
+        ->assertOk()
+        ->assertSee('Notificación recibida')
+        ->assertSee('Notificación de advertencia de prueba');
+
+    Carbon::setTestNow();
+});
+
+it('permite cerrar de forma persistente la alerta fija de préstamo no aceptado sin que reaparezca al recargar', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 12, 3, 10, 0, 0, config('app.timezone')));
+
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    $rejectedLoan = Loan::create([
+        'folio' => 'PR-2026-DISMISS1',
+        'user_id' => $student->id,
+        'purpose' => 'Práctica de laboratorio',
+        'expected_return_date' => now()->addDay(),
+        'status' => 'rechazado',
+        'rejection_reason' => 'Equipo en mantenimiento preventivo.',
+    ]);
+
+    // Antes de cerrar: la alerta fija aparece con su botón de cierre
+    $this->actingAs($student)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('id="rejected-loans-alert"', false)
+        ->assertSee('Tienes una solicitud de préstamo no aceptada');
+
+    // Al cerrar la alerta, se guarda el estado persistente en BD
+    $this->actingAs($student)
+        ->postJson(route('alerts.rejected-loans.dismiss'), [
+            'loan_ids' => [$rejectedLoan->id],
+        ])
+        ->assertOk()
+        ->assertJson([
+            'success' => true,
+            'dismissed_count' => 1,
+        ]);
+
+    expect($rejectedLoan->fresh()->rejection_alert_dismissed_at)->not->toBeNull();
+
+    // Al recargar el dashboard: la alerta fija ya no vuelve a aparecer
+    $this->actingAs($student)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertDontSee('id="rejected-loans-alert"', false)
+        ->assertSee('PR-2026-DISMISS1');
+
+    Carbon::setTestNow();
+});
+
+it('registra automáticamente las notificaciones recibidas en la bitácora personal de cualquier rol y envía notificación al retirar una amonestación', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 12, 3, 10, 0, 0, config('app.timezone')));
+
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $supervisor = User::factory()->create(['role' => User::ROLE_SUPERVISOR]);
+    $loanManager = User::factory()->create(['role' => User::ROLE_ENCARGADO_PRESTAMOS]);
+    $student = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    // 1. Notificación enviada a un Supervisor queda registrada en su propia bitácora
+    $loan = Loan::create([
+        'folio' => 'PR-2026-SUP01',
+        'user_id' => $student->id,
+        'purpose' => 'Evento masivo',
+        'expected_return_date' => now()->addDay(),
+        'status' => 'solicitado',
+        'requires_supervisor_approval' => true,
+    ]);
+    $supervisor->notify(new LoanApprovalRequired($loan));
+
+    expect(ActivityLog::query()
+        ->where('user_id', $supervisor->id)
+        ->where('event', 'notificacion.recibida')
+        ->exists())->toBeTrue();
+
+    $this->actingAs($supervisor)
+        ->get(route('portal.activity', ['tipo' => 'notificaciones']))
+        ->assertOk()
+        ->assertSee('Un préstamo de más de 10 equipos requiere revisión y aprobación.');
+
+    // 2. Retirar una advertencia individual envía notificación automática SanctionRemoved y la guarda en bitácora
+    $this->actingAs($admin)->post(route('sanctions.store'), [
+        'user_id' => $student->id,
+        'sanction_type' => Sanction::TYPE_WARNING,
+        'reason' => 'Retraso menor de entrega',
+        'start_date' => '2026-12-03',
+    ])->assertRedirect(route('sanctions.index'));
+
+    $warning = $student->sanctions()->latest('id')->first();
+
+    $this->actingAs($loanManager)->post(route('sanctions.resolve', $warning), [
+        'status' => 'cancelada',
+        'resolution_notes' => 'Retiro por justificante médico válido.',
+    ])->assertRedirect(route('sanctions.index'));
+
+    expect($student->notifications()->where('type', SanctionRemoved::class)->exists())->toBeTrue()
+        ->and(ActivityLog::query()
+            ->where('user_id', $student->id)
+            ->where('event', 'notificacion.recibida')
+            ->get()
+            ->contains(fn (ActivityLog $log) => str_contains((string) ($log->metadata['message'] ?? ''), 'Se retiró una amonestación')))
+        ->toBeTrue();
+
+    $this->actingAs($student)
+        ->get(route('portal.activity', ['tipo' => 'notificaciones']))
+        ->assertOk()
+        ->assertSee('Se retiró una amonestación')
+        ->assertSee('Retiro por justificante médico válido.');
 
     Carbon::setTestNow();
 });

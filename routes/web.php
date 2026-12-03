@@ -55,6 +55,10 @@ Route::middleware('auth')->group(function () {
         ->name('notifications.read-all');
     Route::post('/notificaciones/{notification}/leer', [NotificationController::class, 'markAsRead'])
         ->name('notifications.read');
+    Route::post('/alertas/prestamos-rechazados/descartar', [NotificationController::class, 'dismissRejectedLoanAlerts'])
+        ->name('alerts.rejected-loans.dismiss');
+    Route::get('/mi/bitacora', [UserPortalController::class, 'activity'])
+        ->name('portal.activity');
 
     Route::post('/catalogo/solicitar', [PublicCatalogController::class, 'requestLoan'])
         ->middleware('role:usuario')->name('public.catalog.request');
@@ -76,7 +80,6 @@ Route::middleware('auth')->group(function () {
     Route::prefix('mi')->name('portal.')->middleware('role:usuario')->group(function () {
         Route::get('/catalogo', [PublicCatalogController::class, 'index'])->name('catalog');
         Route::post('/catalogo/solicitar', [PublicCatalogController::class, 'requestLoan'])->name('catalog.request');
-        Route::get('/bitacora', [UserPortalController::class, 'activity'])->name('activity');
         Route::get('/reportes/crear', [UserPortalController::class, 'createReport'])->name('reports.create');
         Route::post('/reportes', [UserPortalController::class, 'storeReport'])->name('reports.store');
     });

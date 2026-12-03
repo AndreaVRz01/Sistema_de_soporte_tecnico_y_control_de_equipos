@@ -360,6 +360,7 @@
                         ['label' => 'Solicitudes de registro', 'route' => 'users.registrations.index', 'active' => 'users.registrations.*', 'icon' => 'person_check'],
                         ['label' => 'Bitácora', 'route' => 'audit.index', 'active' => 'audit.*', 'icon' => 'verified_user'],
                         ['label' => 'Sanciones', 'route' => 'sanctions.index', 'active' => 'sanctions.*', 'icon' => 'gavel'],
+                        ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.activity', 'icon' => 'history'],
                     ],
                     'supervisor' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
@@ -369,12 +370,14 @@
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
                         ['label' => 'Bitácora', 'route' => 'audit.index', 'active' => 'audit.*', 'icon' => 'verified_user'],
                         ['label' => 'Sanciones', 'route' => 'sanctions.index', 'active' => 'sanctions.*', 'icon' => 'gavel'],
+                        ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.activity', 'icon' => 'history'],
                     ],
                     'encargado_activos' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
                         ['label' => 'Activos', 'route' => 'equipment.index', 'active' => 'equipment.*', 'icon' => 'inventory_2'],
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
                         ['label' => 'Sanciones', 'route' => 'sanctions.index', 'active' => 'sanctions.*', 'icon' => 'gavel'],
+                        ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.activity', 'icon' => 'history'],
                     ],
                     'encargado_prestamos' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
@@ -382,9 +385,11 @@
                         ['label' => 'Consultar inventario', 'route' => 'equipment.availability', 'active' => 'equipment.availability', 'icon' => 'inventory_2'],
                         ['label' => 'Solicitudes de registro', 'route' => 'users.registrations.index', 'active' => 'users.registrations.*', 'icon' => 'person_check'],
                         ['label' => 'Sanciones', 'route' => 'sanctions.index', 'active' => 'sanctions.*', 'icon' => 'gavel'],
+                        ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.activity', 'icon' => 'history'],
                     ],
                     'tecnico' => [
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
+                        ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.activity', 'icon' => 'history'],
                     ],
                     'usuario' => [
                         ['label' => 'Mi panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
@@ -449,6 +454,12 @@
                                 <p data-notifications-empty class="font-body text-xs text-outline py-2 text-center">Sin notificaciones pendientes.</p>
                             @endforelse
                         </div>
+                        <div class="pt-2 border-t border-outline-variant/20">
+                            <a href="{{ route('portal.activity', ['tipo' => 'notificaciones']) }}" class="flex items-center justify-center gap-1.5 font-mono text-[10px] font-bold uppercase text-secondary hover:underline">
+                                <span class="material-symbols-outlined text-sm">history</span>
+                                <span>Ver historial en mi bitácora</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -469,6 +480,10 @@
                             <p class="font-headline text-xs font-bold text-primary dark:text-surface">{{ Auth::user()->name ?? 'Administrador General' }}</p>
                             <p class="font-mono text-[11px] text-outline truncate">{{ Auth::user()->email ?? 'admin@institucion.edu' }}</p>
                         </div>
+                        <a href="{{ route('portal.activity', ['tipo' => 'notificaciones']) }}" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-body text-xs text-on-surface-variant dark:text-surface hover:bg-surface-container dark:hover:bg-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-base text-secondary">history</span>
+                            <span>Mi bitácora y notificaciones</span>
+                        </a>
                         <a href="{{ url('/') }}" target="_blank" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-body text-xs text-on-surface-variant dark:text-surface hover:bg-surface-container dark:hover:bg-primary-container transition-colors">
                             <span class="material-symbols-outlined text-base text-secondary">public</span>
                             <span>Ver Portal Público</span>
@@ -548,24 +563,39 @@
 
             <!-- Notificaciones Flash del Sistema (Alertas) -->
             @if (session('success'))
-                <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 siga-alert-green neu-raised flex items-center gap-3 shadow-xs">
-                    <span class="material-symbols-outlined text-emerald-600 siga-alert-icon text-xl">check_circle</span>
-                    <p class="font-body text-sm font-medium">{{ session('success') }}</p>
+                <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 siga-alert-green neu-raised flex items-start justify-between gap-3 shadow-xs">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="material-symbols-outlined text-emerald-600 siga-alert-icon text-xl shrink-0">check_circle</span>
+                        <p class="font-body text-sm font-medium">{{ session('success') }}</p>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" aria-label="Cerrar alerta" class="rounded-lg p-1 text-emerald-700 dark:text-[#CBD5E1] hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer shrink-0">
+                        <span class="material-symbols-outlined text-base">close</span>
+                    </button>
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="mb-6 p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised flex items-center gap-3 shadow-xs">
-                    <span class="material-symbols-outlined text-error siga-alert-icon text-xl">error</span>
-                    <p class="font-body text-sm font-medium">{{ session('error') }}</p>
+                <div class="mb-6 p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised flex items-start justify-between gap-3 shadow-xs">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="material-symbols-outlined text-error siga-alert-icon text-xl shrink-0">error</span>
+                        <p class="font-body text-sm font-medium">{{ session('error') }}</p>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" aria-label="Cerrar alerta" class="rounded-lg p-1 text-on-error-container dark:text-[#CBD5E1] hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer shrink-0">
+                        <span class="material-symbols-outlined text-base">close</span>
+                    </button>
                 </div>
             @endif
 
             @if ($errors->any())
                 <div class="mb-6 p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised shadow-xs">
-                    <div class="flex items-center gap-2 font-bold mb-1">
-                        <span class="material-symbols-outlined text-error siga-alert-icon text-xl">warning</span>
-                        <span class="font-body text-sm siga-alert-title">Por favor verifique los siguientes errores:</span>
+                    <div class="flex items-start justify-between gap-2 font-bold mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-error siga-alert-icon text-xl">warning</span>
+                            <span class="font-body text-sm siga-alert-title">Por favor verifique los siguientes errores:</span>
+                        </div>
+                        <button type="button" onclick="this.parentElement.parentElement.remove()" aria-label="Cerrar alerta" class="rounded-lg p-1 text-on-error-container dark:text-[#CBD5E1] hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer shrink-0">
+                            <span class="material-symbols-outlined text-base">close</span>
+                        </button>
                     </div>
                     <ul class="list-disc list-inside text-xs font-body space-y-1 ml-6">
                         @foreach ($errors->all() as $error)

@@ -29,6 +29,7 @@ class Loan extends Model
         'supervisor_approved_by_id',
         'supervisor_approved_at',
         'rejection_reason',
+        'rejection_alert_dismissed_at',
         'observations',
     ];
 
@@ -40,6 +41,7 @@ class Loan extends Model
             'expected_return_date' => 'datetime',
             'actual_return_date' => 'datetime',
             'supervisor_approved_at' => 'datetime',
+            'rejection_alert_dismissed_at' => 'datetime',
             'requires_supervisor_approval' => 'boolean',
         ];
     }

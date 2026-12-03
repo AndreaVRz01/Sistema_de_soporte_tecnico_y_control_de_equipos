@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Sanction;
 use App\Models\User;
 use App\Notifications\SanctionApplied;
+use App\Notifications\SanctionRemoved;
 use App\Rules\ValidOperativeDate;
 use App\Services\ActivityLogService;
 use App\Services\AuditService;
@@ -214,6 +215,7 @@ class SanctionController extends Controller
         DB::beginTransaction();
         try {
             $user = User::query()->lockForUpdate()->findOrFail($sanction->user_id);
+            $wasBlocked = $user->status === 'sancionado';
 
             if (!$actor->canUnlockSanctions() && ($sanction->isDirectBlock() || $user->isBlockedBySanctions(fresh: true))) {
                 DB::rollBack();
@@ -231,6 +233,10 @@ class SanctionController extends Controller
                 $user->syncSanctionStatus();
             }
 
+            $user->refresh();
+            $remainingWarningsCount = $user->activeWarningsCount(fresh: true);
+            $accountUnlocked = $wasBlocked && $user->status === 'activo';
+
             DB::commit();
 
             AuditService::log(
@@ -247,6 +253,16 @@ class SanctionController extends Controller
                 'status' => $validated['status'],
                 'resolution_notes' => $validated['resolution_notes'],
             ]);
+
+            if (Schema::hasTable('notifications')) {
+                $user->notify(new SanctionRemoved(
+                    $sanction,
+                    Auth::user()?->name,
+                    $validated['resolution_notes'],
+                    $remainingWarningsCount,
+                    $accountUnlocked
+                ));
+            }
 
             return redirect()->route('sanctions.index')->with('success', 'Sanción actualizada con éxito.');
         } catch (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
@@ -316,6 +332,17 @@ class SanctionController extends Controller
                 'resolved_sanctions_count' => $resolvedCount,
                 'resolution_notes' => $notes,
             ]);
+
+            if (Schema::hasTable('notifications')) {
+                $lockedUser->notify(new SanctionRemoved(
+                    null,
+                    Auth::user()?->name,
+                    $notes,
+                    0,
+                    true,
+                    $resolvedCount
+                ));
+            }
 
             $message = "La cuenta de {$lockedUser->name} fue desbloqueada. Sus advertencias activas se reiniciaron a 0/" . Sanction::MAX_WARNINGS . ' conservando el historial.';
 
