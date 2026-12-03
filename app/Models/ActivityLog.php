@@ -53,6 +53,7 @@ class ActivityLog extends Model
             'sancion.aplicada' => 'Sanción / advertencia aplicada',
             'sancion.levantada' => 'Sanción levantada',
             'sancion.usuario_desbloqueado' => 'Cuenta desbloqueada y advertencias reiniciadas',
+            'notificacion.recibida' => 'Notificación recibida',
             default => Str::headline(str_replace(['.', '_'], ' ', $this->event)),
         };
     }
