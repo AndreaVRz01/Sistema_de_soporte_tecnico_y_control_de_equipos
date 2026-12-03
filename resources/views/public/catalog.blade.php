@@ -6,12 +6,12 @@
 <!-- Notificaciones Flash -->
 @if (session('success'))
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 neu-raised flex items-center justify-between shadow-xs">
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 siga-alert-green neu-raised flex items-center justify-between shadow-xs">
             <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-emerald-600 text-xl">check_circle</span>
+                <span class="material-symbols-outlined text-emerald-600 siga-alert-icon text-xl">check_circle</span>
                 <p class="font-body text-sm font-medium">{{ session('success') }}</p>
             </div>
-            <button onclick="this.parentElement.parentElement.remove()" class="text-emerald-700 hover:text-emerald-900 cursor-pointer">
+            <button onclick="this.parentElement.parentElement.remove()" class="text-emerald-700 dark:text-[#CBD5E1] hover:opacity-80 cursor-pointer">
                 <span class="material-symbols-outlined text-base">close</span>
             </button>
         </div>
@@ -20,12 +20,12 @@
 
 @if (session('error'))
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div class="p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container neu-raised flex items-center justify-between shadow-xs">
+        <div class="p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised flex items-center justify-between shadow-xs">
             <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-error text-xl">error</span>
+                <span class="material-symbols-outlined text-error siga-alert-icon text-xl">error</span>
                 <p class="font-body text-sm font-medium">{{ session('error') }}</p>
             </div>
-            <button onclick="this.parentElement.parentElement.remove()" class="text-on-error-container hover:opacity-80 cursor-pointer">
+            <button onclick="this.parentElement.parentElement.remove()" class="text-on-error-container dark:text-[#CBD5E1] hover:opacity-80 cursor-pointer">
                 <span class="material-symbols-outlined text-base">close</span>
             </button>
         </div>
@@ -34,13 +34,13 @@
 
 @if ($errors->any())
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div class="p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container neu-raised shadow-xs">
+        <div class="p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised shadow-xs">
             <div class="flex items-center justify-between gap-2 font-bold mb-1">
                 <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-error text-xl">warning</span>
-                    <span class="font-body text-sm">Por favor verifique los siguientes datos:</span>
+                    <span class="material-symbols-outlined text-error siga-alert-icon text-xl">warning</span>
+                    <span class="font-body text-sm siga-alert-title">Por favor verifique los siguientes datos:</span>
                 </div>
-                <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-on-error-container hover:opacity-80 cursor-pointer">
+                <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-on-error-container dark:text-[#CBD5E1] hover:opacity-80 cursor-pointer">
                     <span class="material-symbols-outlined text-base">close</span>
                 </button>
             </div>
@@ -63,11 +63,11 @@
         @endphp
         @if (!$catalogCanBorrow)
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                <div class="p-4 rounded-xl bg-error-container border border-error/35 text-on-error-container neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div class="p-4 rounded-xl bg-error-container border border-error/35 text-on-error-container siga-alert-red neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
                     <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-error text-xl mt-0.5">gavel</span>
+                        <span class="material-symbols-outlined text-error siga-alert-icon text-xl mt-0.5">gavel</span>
                         <div class="space-y-0.5">
-                            <p class="font-headline text-sm font-bold">
+                            <p class="font-headline text-sm font-bold siga-alert-title">
                                 @if ($catalogHasDirectBlock)
                                     Tu cuenta tiene un bloqueo directo activo y no puedes solicitar préstamos en este momento.
                                 @elseif ($catalogWarningsCount >= \App\Models\Sanction::MAX_WARNINGS)
@@ -77,33 +77,40 @@
                                 @endif
                             </p>
                             @if ($userActiveSanction)
-                                <p class="font-body text-xs">
+                                <p class="font-body text-xs siga-alert-body">
                                     <strong>Motivo reciente:</strong> {{ $userActiveSanction->reason }}
                                     ({{ $userActiveSanction->start_date?->format('d/m/Y') }})
                                 </p>
                             @endif
                         </div>
                     </div>
-                    <a href="{{ route('dashboard') }}" class="rounded-xl bg-error px-3.5 py-2 font-mono text-[11px] font-bold uppercase text-on-error hover:brightness-95">
+                    <a href="{{ route('dashboard') }}" class="rounded-xl siga-badge-red px-3.5 py-2 font-mono text-[11px] font-bold uppercase hover:brightness-95">
                         Ver mis advertencias
                     </a>
                 </div>
             </div>
         @elseif ($catalogWarningsCount > 0)
+            @php
+                $catalogWarnAlertClass = $catalogWarningsCount >= 2
+                    ? 'bg-orange-50 border-orange-300 text-orange-950 siga-alert-orange'
+                    : 'bg-yellow-50 border-yellow-300 text-yellow-950 siga-alert-yellow';
+                $catalogWarnIconClass = $catalogWarningsCount >= 2 ? 'text-orange-600' : 'text-yellow-700';
+                $catalogWarnBtnClass = $catalogWarningsCount >= 2 ? 'siga-badge-orange' : 'siga-badge-yellow';
+            @endphp
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div class="p-4 rounded-xl border {{ $catalogWarnAlertClass }} neu-raised flex flex-wrap items-center justify-between gap-3 shadow-xs">
                     <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-amber-700 text-xl mt-0.5">warning</span>
+                        <span class="material-symbols-outlined {{ $catalogWarnIconClass }} siga-alert-icon text-xl mt-0.5">warning</span>
                         <div class="space-y-0.5">
-                            <p class="font-headline text-sm font-bold">
+                            <p class="font-headline text-sm font-bold siga-alert-title">
                                 Llevas {{ $catalogWarningsCount }} de {{ \App\Models\Sanction::MAX_WARNINGS }} advertencias activas.
                             </p>
-                            <p class="font-body text-xs">
+                            <p class="font-body text-xs siga-alert-body">
                                 Aún puedes solicitar préstamos, pero al llegar a {{ \App\Models\Sanction::MAX_WARNINGS }} advertencias tu cuenta se bloqueará automáticamente.
                             </p>
                         </div>
                     </div>
-                    <a href="{{ route('dashboard') }}" class="rounded-xl bg-amber-600 px-3.5 py-2 font-mono text-[11px] font-bold uppercase text-white hover:brightness-95">
+                    <a href="{{ route('dashboard') }}" class="rounded-xl {{ $catalogWarnBtnClass }} px-3.5 py-2 font-mono text-[11px] font-bold uppercase hover:brightness-95">
                         Ver detalle ({{ $catalogWarningsCount }}/{{ \App\Models\Sanction::MAX_WARNINGS }})
                     </a>
                 </div>
@@ -295,10 +302,10 @@
                     'PER'  => ['icon' => 'keyboard',     'color' => 'text-rose-500'],
                 ];
                 $conditionLabels = [
-                    'excelente' => ['label' => 'Excelente estado',  'class' => 'bg-emerald-100 text-emerald-800 border-emerald-300'],
-                    'bueno'     => ['label' => 'Buen estado',       'class' => 'bg-blue-100 text-blue-800 border-blue-300'],
-                    'regular'   => ['label' => 'Estado regular',    'class' => 'bg-amber-100 text-amber-800 border-amber-300'],
-                    'malo'      => ['label' => 'Requiere revisión', 'class' => 'bg-red-100 text-red-800 border-red-300'],
+                    'excelente' => ['label' => 'Excelente estado',  'class' => 'siga-badge-green'],
+                    'bueno'     => ['label' => 'Buen estado',       'class' => 'siga-badge-green'],
+                    'regular'   => ['label' => 'Estado regular',    'class' => 'siga-badge-yellow'],
+                    'malo'      => ['label' => 'Requiere revisión', 'class' => 'siga-badge-red'],
                 ];
             @endphp
 
@@ -308,7 +315,7 @@
                         $code = $item->category?->code ?? '';
                         $placeholderBg   = $catPlaceholderBg[$code] ?? 'bg-surface-container-low';
                         $placeholderMeta = $catPlaceholderIcon[$code] ?? ['icon' => 'devices', 'color' => 'text-primary/50'];
-                        $condInfo        = $conditionLabels[$item->physical_condition] ?? ['label' => ucfirst($item->physical_condition), 'class' => 'bg-gray-100 text-gray-700 border-gray-300'];
+                        $condInfo        = $conditionLabels[$item->physical_condition] ?? ['label' => ucfirst($item->physical_condition), 'class' => 'siga-badge-gray'];
                         $friendlyCategory = $friendlyNames[$code] ?? ($item->category->name ?? 'Equipo institucional');
                     @endphp
                     <article class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:bg-primary-container">
@@ -400,7 +407,7 @@
                                             </button>
                                         @else
                                             <a href="{{ route('dashboard') }}"
-                                               class="w-full rounded-xl bg-error-container border border-error/40 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-error-container transition hover:brightness-95 flex items-center justify-center gap-2">
+                                               class="w-full rounded-xl siga-badge-red px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide transition hover:brightness-95 flex items-center justify-center gap-2">
                                                 <span class="material-symbols-outlined text-base">gavel</span>
                                                 <span>Bloqueado por sanción</span>
                                             </a>

@@ -121,11 +121,21 @@
                     @forelse ($users as $user)
                         @php
                             $warningBadge = $user->warningStatusBadge();
-                            $warningBadgeClasses = match ($warningBadge['tone']) {
-                                'danger' => 'bg-error-container text-on-error-container border border-error/40',
-                                'orange' => 'bg-orange-100 text-orange-900 border border-orange-300',
-                                'amber' => 'bg-amber-100 text-amber-900 border border-amber-300',
-                                default => 'bg-surface-container text-on-surface-variant border border-outline-variant/40',
+                            if ($warningBadge['blocked'] || $warningBadge['count'] >= 4) {
+                                $warningBadgeClasses = 'siga-badge-red';
+                            } elseif ($warningBadge['count'] >= 2) {
+                                $warningBadgeClasses = 'siga-badge-orange';
+                            } elseif ($warningBadge['count'] === 1) {
+                                $warningBadgeClasses = 'siga-badge-yellow';
+                            } else {
+                                $warningBadgeClasses = 'siga-badge-gray';
+                            }
+                            $roleBadgeClasses = match ($user->role) {
+                                'admin' => 'siga-badge-red',
+                                'supervisor' => 'siga-badge-orange',
+                                'encargado_prestamos' => 'siga-badge-yellow',
+                                'encargado_activos' => 'siga-badge-green',
+                                default => 'siga-badge-gray',
                             };
                         @endphp
                         <tr class="hover:bg-surface-container/50 dark:hover:bg-primary/40 transition-colors">
@@ -150,12 +160,7 @@
 
                             <!-- Rol -->
                             <td class="p-3.5">
-                                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase
-                                    @if ($user->role === 'admin') bg-purple-100 text-purple-900 border border-purple-300
-                                    @elseif ($user->role === 'tecnico') bg-blue-100 text-blue-900 border border-blue-300
-                                    @elseif ($user->role === 'encargado_prestamos') bg-amber-100 text-amber-900 border border-amber-300
-                                    @elseif ($user->role === 'encargado_activos') bg-emerald-100 text-emerald-900 border border-emerald-300
-                                    @else bg-surface-container text-primary @endif">
+                                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase {{ $roleBadgeClasses }}">
                                     {{ str_replace('_', ' ', $user->role) }}
                                 </span>
                             </td>
@@ -170,8 +175,10 @@
                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold {{ $warningBadgeClasses }}">
                                     @if ($warningBadge['blocked'])
                                         <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
-                                    @elseif ($warningBadge['count'] > 0)
-                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                    @elseif ($warningBadge['count'] >= 2)
+                                        <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
+                                    @elseif ($warningBadge['count'] === 1)
+                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-600"></span>
                                     @endif
                                     {{ $warningBadge['label'] }}
                                 </span>
@@ -180,15 +187,15 @@
                             <!-- Estado -->
                             <td class="p-3.5">
                                 @if ($user->status === 'activo')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-green font-mono text-[10px] font-bold">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-live-dot"></span> Activo
                                     </span>
                                 @elseif ($user->status === 'sancionado')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/40 font-mono text-[10px] font-bold">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-red font-mono text-[10px] font-bold">
                                         <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Bloqueado
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[10px] font-bold">
                                         Inactivo
                                     </span>
                                 @endif
@@ -393,7 +400,7 @@
         <form id="unlockUserFromUsersForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-3 text-xs text-emerald-950 space-y-1">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-300 siga-alert-green p-3 text-xs text-emerald-950 space-y-1">
                 <p><strong>Usuario:</strong> <span id="unlockUserFromUsersName"></span></p>
                 <p><strong>Situación actual:</strong> <span id="unlockUserFromUsersBadge" class="font-mono font-bold"></span></p>
                 <p class="pt-1">Sus advertencias y bloqueos activos se marcarán como <strong>Resueltas / Inactivas</strong> (reiniciando a <strong>0/4</strong>) sin borrar el historial en base de datos.</p>

@@ -172,26 +172,26 @@
                             <!-- Estatus -->
                             <td class="p-3.5">
                                 @if ($item->status === 'disponible')
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono text-[11px] font-semibold">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full siga-badge-green font-mono text-[11px] font-semibold">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-live-dot"></span>
                                         Disponible
                                     </span>
                                 @elseif ($item->status === 'prestado')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-mono text-[11px] font-semibold">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-yellow font-mono text-[11px] font-semibold">
                                         <span class="material-symbols-outlined text-xs">schedule</span>
                                         En Préstamo
                                     </span>
                                 @elseif ($item->status === 'en_mantenimiento')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/30 font-mono text-[11px] font-semibold">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-yellow font-mono text-[11px] font-semibold">
                                         <span class="material-symbols-outlined text-xs">build</span>
-                                        En Taller
+                                        En mantenimiento
                                     </span>
                                 @elseif ($item->status === 'baja')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-300 font-mono text-[11px] font-semibold">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[11px] font-semibold">
                                         Baja Lógica
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-outline font-mono text-[11px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-yellow font-mono text-[11px] font-semibold">
                                         {{ ucfirst($item->status) }}
                                     </span>
                                 @endif
@@ -385,7 +385,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <p id="editAssetError" role="alert" class="mb-4 hidden rounded-xl border border-error/30 bg-error-container px-3 py-2 text-sm text-on-error-container"></p>
+        <p id="editAssetError" role="alert" class="mb-4 hidden rounded-xl border border-error/30 bg-error-container siga-alert-red px-3 py-2 text-sm text-on-error-container"></p>
         <form id="editAssetForm" method="POST" class="space-y-4">
             @csrf
             @method('PUT')
@@ -478,7 +478,7 @@
             </button>
         </div>
         <p id="assetDetailsLoading" class="py-8 text-center text-sm text-on-surface-variant dark:text-inverse-primary">Cargando información del activo…</p>
-        <p id="assetDetailsError" role="alert" class="hidden rounded-xl border border-error/30 bg-error-container px-3 py-2 text-sm text-on-error-container"></p>
+        <p id="assetDetailsError" role="alert" class="hidden rounded-xl border border-error/30 bg-error-container siga-alert-red px-3 py-2 text-sm text-on-error-container"></p>
         <dl id="assetDetailsContent" class="hidden grid-cols-1 gap-4 sm:grid-cols-2">
             @foreach ([
                 'inventory_code' => 'Código de inventario',

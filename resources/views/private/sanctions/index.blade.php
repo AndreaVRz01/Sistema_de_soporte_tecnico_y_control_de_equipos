@@ -29,37 +29,37 @@
             <span class="font-mono text-[10px] text-outline uppercase font-semibold">Total Historial</span>
             <span class="font-headline text-xl font-bold text-primary dark:text-surface mt-1">{{ $counts['total'] }}</span>
         </a>
-        <a href="{{ route('sanctions.index', ['status' => 'activa', 'sanction_type' => 'advertencias']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('sanction_type') === 'advertencias' ? 'border-2 border-amber-500' : '' }}">
-            <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 uppercase font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Advertencias Activas
+        <a href="{{ route('sanctions.index', ['status' => 'activa', 'sanction_type' => 'advertencias']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('sanction_type') === 'advertencias' ? 'border-2 border-[#FACC15]' : '' }}">
+            <span class="font-mono text-[10px] text-amber-700 siga-text-yellow uppercase font-semibold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span> Advertencias Activas
             </span>
-            <span class="font-headline text-xl font-bold text-amber-700 dark:text-amber-400 mt-1">{{ $counts['advertencias_activas'] }}</span>
+            <span class="font-headline text-xl font-bold text-amber-700 siga-text-yellow mt-1">{{ $counts['advertencias_activas'] }}</span>
         </a>
-        <a href="{{ route('sanctions.index', ['status' => 'activa']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'activa' && !request('sanction_type') ? 'border-2 border-error' : '' }}">
-            <span class="font-mono text-[10px] text-error uppercase font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-error animate-live-dot"></span> Usuarios Bloqueados
+        <a href="{{ route('sanctions.index', ['status' => 'activa']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'activa' && !request('sanction_type') ? 'border-2 border-[#F87171]' : '' }}">
+            <span class="font-mono text-[10px] text-error siga-text-red uppercase font-semibold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F87171] animate-live-dot"></span> Usuarios Bloqueados
             </span>
-            <span class="font-headline text-xl font-bold text-error mt-1">{{ $counts['usuarios_bloqueados'] }}</span>
+            <span class="font-headline text-xl font-bold text-error siga-text-red mt-1">{{ $counts['usuarios_bloqueados'] }}</span>
         </a>
-        <a href="{{ route('sanctions.index', ['status' => 'cumplida']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'cumplida' ? 'border-2 border-emerald-500' : '' }}">
-            <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 uppercase font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Resueltas / Levantadas
+        <a href="{{ route('sanctions.index', ['status' => 'cumplida']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'cumplida' ? 'border-2 border-[#4ADE80]' : '' }}">
+            <span class="font-mono text-[10px] text-emerald-700 siga-text-green uppercase font-semibold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80]"></span> Resueltas / Levantadas
             </span>
-            <span class="font-headline text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">{{ $counts['cumplidas'] }}</span>
+            <span class="font-headline text-xl font-bold text-emerald-700 siga-text-green mt-1">{{ $counts['cumplidas'] }}</span>
         </a>
     </div>
 
     <!-- Panel de Usuarios Bloqueados (Desbloqueo Manual) -->
     @if (Auth::user()->canUnlockSanctions() && $blockedUsers->isNotEmpty())
-        <section id="usuarios-bloqueados" class="neu-raised rounded-2xl p-4 sm:p-5 border border-error/35 space-y-3">
+        <section id="usuarios-bloqueados" class="neu-raised rounded-2xl p-4 sm:p-5 border border-error/35 siga-alert-red space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-outline-variant/30">
                 <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-error text-xl">lock</span>
+                    <span class="material-symbols-outlined text-error siga-alert-icon text-xl">lock</span>
                     <div>
-                        <h2 class="font-headline text-sm sm:text-base font-bold text-primary dark:text-surface">
+                        <h2 class="font-headline text-sm sm:text-base font-bold text-primary dark:text-[#F8FAFC] siga-alert-title">
                             Usuarios bloqueados ({{ $blockedUsers->count() }})
                         </h2>
-                        <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">
+                        <p class="font-body text-xs text-on-surface-variant dark:text-[#CBD5E1] siga-alert-body">
                             Al desbloquear a un usuario se reinicia su contador de advertencias activas a 0/4 conservando el historial en base de datos.
                         </p>
                     </div>
@@ -73,15 +73,15 @@
                     @endphp
                     <div class="rounded-xl neu-inset p-3 flex flex-wrap items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="font-headline font-bold text-xs text-primary dark:text-surface truncate">{{ $blockedUser->name }}</p>
-                            <p class="font-mono text-[10px] text-outline">{{ $blockedUser->institutional_id }} • {{ $blockedUser->email }}</p>
-                            <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/40 font-mono text-[10px] font-bold">
+                            <p class="font-headline font-bold text-xs text-primary dark:text-[#F8FAFC] truncate">{{ $blockedUser->name }}</p>
+                            <p class="font-mono text-[10px] text-outline dark:text-[#CBD5E1]">{{ $blockedUser->institutional_id }} • {{ $blockedUser->email }}</p>
+                            <span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full siga-badge-red font-mono text-[10px] font-bold">
                                 <span class="w-1.5 h-1.5 rounded-full bg-error"></span> {{ $badge['label'] }}
                             </span>
                         </div>
                         <button type="button"
                             onclick="openUnlockUserModal({{ $blockedUser->id }}, @js($blockedUser->name), @js($badge['label']))"
-                            class="neu-btn-secondary px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer">
+                            class="neu-btn-secondary px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold text-emerald-700 siga-text-green hover:opacity-90 inline-flex items-center gap-1 cursor-pointer">
                             <span class="material-symbols-outlined text-base">lock_open</span>
                             <span>Desbloquear (0/4)</span>
                         </button>
@@ -110,12 +110,19 @@
                     @forelse ($sanctions as $sanc)
                         @php
                             $userBadge = $sanc->user ? $sanc->user->warningStatusBadge() : null;
-                            $badgeStyle = match ($userBadge['tone'] ?? 'clean') {
-                                'danger' => 'bg-error-container text-on-error-container border border-error/40',
-                                'orange' => 'bg-orange-100 text-orange-900 border border-orange-300',
-                                'amber' => 'bg-amber-100 text-amber-900 border border-amber-300',
-                                default => 'bg-emerald-50 text-emerald-800 border border-emerald-300',
-                            };
+                            $badgeStyle = 'siga-badge-gray';
+                            if ($userBadge) {
+                                if ($userBadge['blocked'] || $userBadge['count'] >= 4) {
+                                    $badgeStyle = 'siga-badge-red';
+                                } elseif ($userBadge['count'] >= 2) {
+                                    $badgeStyle = 'siga-badge-orange';
+                                } elseif ($userBadge['count'] === 1) {
+                                    $badgeStyle = 'siga-badge-yellow';
+                                }
+                            }
+                            $typeBadgeStyle = $sanc->isDirectBlock()
+                                ? 'siga-badge-red'
+                                : ($sanc->sanction_type === 'cobro_reparacion' ? 'siga-badge-orange' : 'siga-badge-yellow');
                         @endphp
                         <tr class="hover:bg-surface-container/50 dark:hover:bg-primary/40 transition-colors">
                             <!-- Usuario y contador -->
@@ -131,11 +138,7 @@
 
                             <!-- Tipo de Medida -->
                             <td class="p-3.5">
-                                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase
-                                    @if ($sanc->isDirectBlock()) bg-error-container text-on-error-container border border-error/40
-                                    @elseif ($sanc->sanction_type === 'advertencia') bg-amber-100 text-amber-900 border border-amber-300
-                                    @elseif ($sanc->sanction_type === 'cobro_reparacion') bg-purple-100 text-purple-900
-                                    @else bg-surface-container text-primary @endif">
+                                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase {{ $typeBadgeStyle }}">
                                     {{ $sanc->typeLabel() }}
                                 </span>
                             </td>
@@ -144,7 +147,7 @@
                             <td class="p-3.5 max-w-xs">
                                 <p class="text-on-surface line-clamp-2">{{ $sanc->reason }}</p>
                                 @if ($sanc->resolution_notes)
-                                    <p class="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400 line-clamp-1">
+                                    <p class="mt-1 text-[11px] text-emerald-700 siga-text-green line-clamp-1">
                                         <strong>Resolución:</strong> {{ $sanc->resolution_notes }}
                                     </p>
                                 @endif
@@ -162,7 +165,7 @@
                             <td class="p-3.5 font-mono text-xs">
                                 @if ($sanc->amount_to_pay > 0)
                                     <span class="font-bold text-primary">${{ number_format($sanc->amount_to_pay, 2) }}</span>
-                                    <span class="block text-[10px] {{ $sanc->is_paid ? 'text-emerald-700 font-bold' : 'text-error' }}">
+                                    <span class="block text-[10px] {{ $sanc->is_paid ? 'text-emerald-700 siga-text-green font-bold' : 'text-error siga-text-red' }}">
                                         {{ $sanc->is_paid ? 'Pagado' : 'Pendiente de Pago' }}
                                     </span>
                                 @else
@@ -173,15 +176,20 @@
                             <!-- Estatus -->
                             <td class="p-3.5">
                                 @if ($sanc->status === 'activa')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full {{ $sanc->isDirectBlock() ? 'bg-error-container text-on-error-container' : 'bg-amber-100 text-amber-900' }} font-mono text-[10px] font-bold uppercase">
+                                    @php
+                                        $activeStatusClass = ($sanc->isDirectBlock() || ($userBadge && $userBadge['blocked']))
+                                            ? 'siga-badge-red'
+                                            : (($userBadge && $userBadge['count'] >= 2) ? 'siga-badge-orange' : 'siga-badge-yellow');
+                                    @endphp
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full {{ $activeStatusClass }} font-mono text-[10px] font-bold uppercase">
                                         <span class="w-1.5 h-1.5 rounded-full {{ $sanc->isDirectBlock() ? 'bg-error' : 'bg-amber-600' }}"></span> Activa
                                     </span>
                                 @elseif ($sanc->status === 'cumplida')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-green font-mono text-[10px] font-bold">
                                         Resuelta / Inactiva
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[10px] font-bold">
                                         Cancelada
                                     </span>
                                 @endif
@@ -192,11 +200,11 @@
                                 <div class="flex items-center justify-end gap-1.5 flex-wrap">
                                     @if ($sanc->status === 'activa')
                                         @if (Auth::user()->canResolveSanction($sanc))
-                                            <button type="button" onclick="openResolveSanctionModal({{ $sanc->id }}, @js($sanc->user->name ?? 'Usuario'), {{ $sanc->amount_to_pay ?? 0 }})" class="neu-btn-secondary px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold text-emerald-700 hover:text-emerald-900 transition-colors cursor-pointer">
+                                            <button type="button" onclick="openResolveSanctionModal({{ $sanc->id }}, @js($sanc->user->name ?? 'Usuario'), {{ $sanc->amount_to_pay ?? 0 }})" class="neu-btn-secondary px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold text-emerald-700 siga-text-green hover:opacity-90 transition-colors cursor-pointer">
                                                 Resolver
                                             </button>
                                         @else
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-outline font-mono text-[10px] font-semibold cursor-not-allowed" title="Solo el Administrador o Supervisor puede quitar sanciones graves o de cuentas bloqueadas">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg siga-badge-gray font-mono text-[10px] font-semibold cursor-not-allowed" title="Solo el Administrador o Supervisor puede quitar sanciones graves o de cuentas bloqueadas">
                                                 <span class="material-symbols-outlined text-xs">lock</span>
                                                 <span>Solo Admin / Supervisor</span>
                                             </span>
@@ -206,7 +214,7 @@
                                     @endif
 
                                     @if (Auth::user()->canUnlockSanctions() && $sanc->user && $sanc->user->isBlockedBySanctions())
-                                        <button type="button" onclick="openUnlockUserModal({{ $sanc->user->id }}, @js($sanc->user->name), @js($userBadge['label'] ?? 'Bloqueado'))" class="neu-btn-secondary px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold text-primary hover:text-emerald-800 transition-colors cursor-pointer" title="Desbloquear cuenta y reiniciar advertencias a 0/4">
+                                        <button type="button" onclick="openUnlockUserModal({{ $sanc->user->id }}, @js($sanc->user->name), @js($userBadge['label'] ?? 'Bloqueado'))" class="neu-btn-secondary px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold text-primary dark:text-[#4ADE80] hover:opacity-90 transition-colors cursor-pointer" title="Desbloquear cuenta y reiniciar advertencias a 0/4">
                                             Desbloquear
                                         </button>
                                     @endif
@@ -278,7 +286,7 @@
                 </div>
             </div>
 
-            <div id="sanctionTypeHint" class="rounded-xl px-3 py-2.5 text-xs font-body bg-amber-50 border border-amber-300 text-amber-950">
+            <div id="sanctionTypeHint" class="rounded-xl px-3 py-2.5 text-xs font-body bg-yellow-50 border border-yellow-300 text-yellow-950 siga-alert-yellow">
                 <strong>Modo Advertencia:</strong> Suma +1 al contador de advertencias activas del usuario. No bloquea la cuenta hasta que acumule <strong>4/4 advertencias</strong>.
             </div>
 
@@ -397,7 +405,7 @@
         <form id="unlockUserForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-3 text-xs text-emerald-950 space-y-1">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-300 siga-alert-green p-3 text-xs text-emerald-950 space-y-1">
                 <p><strong>Usuario:</strong> <span id="unlockUserName"></span></p>
                 <p><strong>Estado actual:</strong> <span id="unlockUserStatus" class="font-mono font-bold"></span></p>
                 <p class="pt-1">Al desbloquear, todas sus advertencias y bloqueos activos pasarán a <strong>Resueltas / Inactivas</strong>, su contador volverá a <strong>0/4</strong> y conservará el historial en base de datos.</p>
@@ -438,10 +446,10 @@
         if (!select || !hint) return;
 
         if (select.value === 'bloqueo_directo') {
-            hint.className = 'rounded-xl px-3 py-2.5 text-xs font-body bg-error-container border border-error/40 text-on-error-container';
-            hint.innerHTML = '<strong>Modo Bloqueo Directo:</strong> Para faltas graves. Bloquea la cuenta del usuario de inmediato e impide solicitar préstamos hasta que un administrador la desbloquee.';
+            hint.className = 'rounded-xl px-3 py-2.5 text-xs font-body bg-error-container border border-error/40 text-on-error-container siga-alert-red';
+            hint.innerHTML = '<strong>Modo Bloqueo Directo:</strong> Para faltas graves. Bloquea la cuenta del usuario de inmediato e impide solicitar préstamos hasta que un administrador o supervisor la desbloquee.';
         } else {
-            hint.className = 'rounded-xl px-3 py-2.5 text-xs font-body bg-amber-50 border border-amber-300 text-amber-950';
+            hint.className = 'rounded-xl px-3 py-2.5 text-xs font-body bg-yellow-50 border border-yellow-300 text-yellow-950 siga-alert-yellow';
             hint.innerHTML = '<strong>Modo Advertencia:</strong> Suma +1 al contador de advertencias activas del usuario. No bloquea la cuenta hasta que acumule <strong>4/4 advertencias</strong>.';
         }
     }

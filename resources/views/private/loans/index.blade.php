@@ -180,34 +180,34 @@
                             <!-- Estado -->
                             <td class="p-3.5">
                                 @if ($loan->status === 'solicitado')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary border border-secondary/40 font-mono text-[10px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-yellow font-mono text-[10px] font-bold">
                                         Solicitado
                                     </span>
                                 @elseif ($loan->status === 'aprobado')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-300 font-mono text-[10px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-green font-mono text-[10px] font-bold">
                                         Aprobado
                                     </span>
                                 @elseif ($loan->status === 'entregado')
                                     @if ($isOverdue)
-                                        <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-error/40 font-mono text-[10px] font-bold animate-pulse">
+                                        <span class="px-2.5 py-0.5 rounded-full siga-badge-red font-mono text-[10px] font-bold animate-pulse">
                                             Activo (Vencido)
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold">
+                                        <span class="px-2.5 py-0.5 rounded-full siga-badge-green font-mono text-[10px] font-bold">
                                             Entregado / Activo
                                         </span>
                                     @endif
                                 @elseif ($loan->status === 'devuelto')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-300 font-mono text-[10px]">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-gray font-mono text-[10px] font-bold">
                                         Devuelto Conforme
                                     </span>
                                 @elseif ($loan->status === 'devuelto_con_observacion')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-mono text-[10px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-orange font-mono text-[10px] font-bold">
                                         Devuelto con Obs.
                                     </span>
                                 @elseif ($loan->status === 'rechazado')
-                                    <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-[10px]">
-                                        Rechazado
+                                    <span class="px-2.5 py-0.5 rounded-full siga-badge-red font-mono text-[10px] font-bold">
+                                        No aceptado
                                     </span>
                                 @endif
                             </td>

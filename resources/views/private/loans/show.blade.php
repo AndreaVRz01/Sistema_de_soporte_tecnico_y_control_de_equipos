@@ -15,11 +15,11 @@
         <h1 class="font-headline text-xl sm:text-2xl font-bold text-primary dark:text-surface tracking-tight flex items-center gap-2">
             <span>Folio: {{ $loan->folio }}</span>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold
-                @if ($loan->status === 'entregado') bg-emerald-100 text-emerald-800
-                @elseif ($loan->status === 'solicitado') bg-amber-100 text-amber-800
-                @elseif ($loan->status === 'rechazado') bg-error-container text-on-error-container
-                @elseif ($loan->status === 'devuelto') bg-gray-100 text-gray-800
-                @else bg-surface-container text-primary @endif">
+                @if (in_array($loan->status, ['entregado', 'aprobado'], true)) siga-badge-green
+                @elseif ($loan->status === 'solicitado') siga-badge-yellow
+                @elseif ($loan->status === 'devuelto_con_observacion') siga-badge-orange
+                @elseif (in_array($loan->status, ['rechazado', 'vencido'], true)) siga-badge-red
+                @else siga-badge-gray @endif">
                 {{ strtoupper(str_replace('_', ' ', $loan->status)) }}
             </span>
         </h1>
@@ -50,15 +50,15 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
     @if ($loan->status === 'rechazado')
-        <div class="p-4 rounded-2xl bg-error-container border border-error/40 text-on-error-container neu-raised flex items-start gap-3">
-            <span class="material-symbols-outlined text-error text-2xl shrink-0">cancel</span>
+        <div class="p-4 rounded-2xl bg-error-container border border-error/40 text-on-error-container siga-alert-red neu-raised flex items-start gap-3">
+            <span class="material-symbols-outlined text-error siga-alert-icon text-2xl shrink-0">cancel</span>
             <div class="space-y-1">
-                <h2 class="font-headline text-sm font-bold">Solicitud de préstamo no aceptada (Rechazada)</h2>
-                <p class="font-body text-xs">
+                <h2 class="font-headline text-sm font-bold siga-alert-title">Solicitud de préstamo no aceptada (Rechazada)</h2>
+                <p class="font-body text-xs siga-alert-body">
                     <strong>Motivo registrado:</strong> {{ $loan->rejection_reason ?: 'No especificado.' }}
                 </p>
                 @if ($loan->authorizedBy)
-                    <p class="font-mono text-[11px] opacity-80">Revisado por: {{ $loan->authorizedBy->name }}</p>
+                    <p class="font-mono text-[11px] opacity-80 siga-alert-body">Revisado por: {{ $loan->authorizedBy->name }}</p>
                 @endif
             </div>
         </div>

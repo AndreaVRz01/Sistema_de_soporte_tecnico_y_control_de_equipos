@@ -192,3 +192,216 @@
 .dark ::-webkit-scrollbar-thumb {
   background: #003049;
 }
+
+/* ==========================================================================
+   SISTEMA SEMÁNTICO UNIFICADO (5 COLORES FIJOS + CONTRASTE MODO OSCURO)
+   ========================================================================== */
+
+/* 1. Badges / Etiquetas Semánticas (5 colores fijos) */
+.siga-badge-green {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+.dark .siga-badge-green {
+  background-color: rgba(74, 222, 128, 0.15) !important;
+  color: #4ADE80 !important;
+  border: 1px solid rgba(74, 222, 128, 0.30) !important;
+}
+.dark .siga-badge-green > span.rounded-full {
+  background-color: #4ADE80 !important;
+}
+
+.siga-badge-yellow {
+  background-color: #fefce8;
+  color: #854d0e;
+  border: 1px solid #fde047;
+}
+.dark .siga-badge-yellow {
+  background-color: rgba(250, 204, 21, 0.15) !important;
+  color: #FACC15 !important;
+  border: 1px solid rgba(250, 204, 21, 0.30) !important;
+}
+.dark .siga-badge-yellow > span.rounded-full {
+  background-color: #FACC15 !important;
+}
+
+.siga-badge-orange {
+  background-color: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+.dark .siga-badge-orange {
+  background-color: rgba(249, 115, 22, 0.15) !important;
+  color: #F97316 !important;
+  border: 1px solid rgba(249, 115, 22, 0.30) !important;
+}
+.dark .siga-badge-orange > span.rounded-full {
+  background-color: #F97316 !important;
+}
+
+.siga-badge-red {
+  background-color: #ffdad6;
+  color: #93000a;
+  border: 1px solid rgba(186, 26, 26, 0.35);
+}
+.dark .siga-badge-red {
+  background-color: rgba(248, 113, 113, 0.15) !important;
+  color: #F87171 !important;
+  border: 1px solid rgba(248, 113, 113, 0.30) !important;
+}
+.dark .siga-badge-red > span.rounded-full {
+  background-color: #F87171 !important;
+}
+
+.siga-badge-gray {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+.dark .siga-badge-gray {
+  background-color: rgba(148, 163, 184, 0.15) !important;
+  color: #94A3B8 !important;
+  border: 1px solid rgba(148, 163, 184, 0.30) !important;
+}
+.dark .siga-badge-gray > span.rounded-full {
+  background-color: #94A3B8 !important;
+}
+
+/* 2. Tarjetas de Alerta / Advertencia en Modo Oscuro
+      (solo ícono y borde en color vivo; texto en #F8FAFC / #CBD5E1) */
+.dark .siga-alert-red {
+  background-color: rgba(248, 113, 113, 0.12) !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-red h1,
+.dark .siga-alert-red h2,
+.dark .siga-alert-red h3,
+.dark .siga-alert-red strong,
+.dark .siga-alert-red .siga-alert-title {
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-red p,
+.dark .siga-alert-red li,
+.dark .siga-alert-red .siga-alert-body {
+  color: #CBD5E1 !important;
+}
+.dark .siga-alert-red .siga-alert-icon {
+  color: #F87171 !important;
+}
+
+.dark .siga-alert-orange {
+  background-color: rgba(249, 115, 22, 0.12) !important;
+  border-color: rgba(249, 115, 22, 0.35) !important;
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-orange h1,
+.dark .siga-alert-orange h2,
+.dark .siga-alert-orange h3,
+.dark .siga-alert-orange strong,
+.dark .siga-alert-orange .siga-alert-title {
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-orange p,
+.dark .siga-alert-orange li,
+.dark .siga-alert-orange .siga-alert-body {
+  color: #CBD5E1 !important;
+}
+.dark .siga-alert-orange .siga-alert-icon {
+  color: #F97316 !important;
+}
+
+.dark .siga-alert-yellow {
+  background-color: rgba(250, 204, 21, 0.12) !important;
+  border-color: rgba(250, 204, 21, 0.35) !important;
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-yellow h1,
+.dark .siga-alert-yellow h2,
+.dark .siga-alert-yellow h3,
+.dark .siga-alert-yellow strong,
+.dark .siga-alert-yellow .siga-alert-title {
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-yellow p,
+.dark .siga-alert-yellow li,
+.dark .siga-alert-yellow .siga-alert-body {
+  color: #CBD5E1 !important;
+}
+.dark .siga-alert-yellow .siga-alert-icon {
+  color: #FACC15 !important;
+}
+
+.dark .siga-alert-green {
+  background-color: rgba(74, 222, 128, 0.12) !important;
+  border-color: rgba(74, 222, 128, 0.35) !important;
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-green h1,
+.dark .siga-alert-green h2,
+.dark .siga-alert-green h3,
+.dark .siga-alert-green strong {
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-green p,
+.dark .siga-alert-green li {
+  color: #CBD5E1 !important;
+}
+.dark .siga-alert-green .siga-alert-icon {
+  color: #4ADE80 !important;
+}
+
+.dark .siga-alert-item {
+  background-color: rgba(0, 26, 43, 0.80) !important;
+  border-color: rgba(248, 113, 113, 0.30) !important;
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-orange .siga-alert-item {
+  border-color: rgba(249, 115, 22, 0.30) !important;
+}
+.dark .siga-alert-yellow .siga-alert-item {
+  border-color: rgba(250, 204, 21, 0.30) !important;
+}
+.dark .siga-alert-item p {
+  color: #F8FAFC !important;
+}
+.dark .siga-alert-item .siga-alert-meta {
+  color: #CBD5E1 !important;
+}
+
+/* Caja de Motivo de Rechazo: solo borde/ícono rojo y texto blanco en modo oscuro */
+.dark .siga-rejection-box {
+  background-color: rgba(248, 113, 113, 0.12) !important;
+  border: 1px solid rgba(248, 113, 113, 0.40) !important;
+  color: #F8FAFC !important;
+}
+.dark .siga-rejection-box strong,
+.dark .siga-rejection-box span:not(.siga-alert-icon) {
+  color: #F8FAFC !important;
+}
+.dark .siga-rejection-box .siga-alert-icon {
+  color: #F87171 !important;
+}
+
+/* 3. Textos y contadores semánticos en modo oscuro */
+.dark .siga-text-green,
+.dark .text-emerald-700,
+.dark .text-emerald-600,
+.dark .text-emerald-800,
+.dark .dark\:text-emerald-400 {
+  color: #4ADE80 !important;
+}
+.dark .siga-text-yellow {
+  color: #FACC15 !important;
+}
+.dark .siga-text-orange {
+  color: #F97316 !important;
+}
+.dark .siga-text-red,
+.dark .text-error {
+  color: #F87171 !important;
+}
+.dark .siga-text-gray {
+  color: #94A3B8 !important;
+}

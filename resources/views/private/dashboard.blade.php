@@ -174,12 +174,12 @@
                         </td>
                         <td class="py-3.5 px-3">
                             @if ($isLate)
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[#FCE8E6] text-[#9E2A2B] border border-[#EA4335]">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold siga-badge-red">
                                     <span class="material-symbols-outlined text-xs">error</span>
                                     Vencido
                                 </span>
                             @else
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[#FFF8E1] text-[#B06000] border border-[#E09F3E]">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold siga-badge-yellow">
                                     <span class="material-symbols-outlined text-xs">schedule</span>
                                     Vence Hoy
                                 </span>
@@ -271,10 +271,10 @@
                         <p class="text-primary dark:text-surface text-[11px] line-clamp-1">{{ $log->description }}</p>
                         <span class="font-mono text-[10px] text-outline">Operador: {{ $log->user->name ?? 'Sistema' }}</span>
                     </div>
-                    <span class="px-2 py-0.5 rounded font-mono text-[9px] font-bold uppercase shrink-0
-                        @if ($log->risk_level === 'critico') bg-error-container text-on-error-container
-                        @elseif ($log->risk_level === 'advertencia') bg-amber-100 text-amber-900
-                        @else bg-surface-container text-primary @endif">
+                    <span class="px-2 py-0.5 rounded-full font-mono text-[9px] font-bold uppercase shrink-0
+                        @if ($log->risk_level === 'critico') siga-badge-red
+                        @elseif ($log->risk_level === 'advertencia') siga-badge-yellow
+                        @else siga-badge-green @endif">
                         {{ $log->risk_level }}
                     </span>
                 </div>

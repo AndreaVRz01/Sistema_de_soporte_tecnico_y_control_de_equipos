@@ -130,6 +130,22 @@
         input[type="password"]::-ms-clear {
             display: none;
         }
+        .dark .siga-alert-red {
+            background-color: rgba(248, 113, 113, 0.12) !important;
+            border-color: rgba(248, 113, 113, 0.35) !important;
+            color: #F8FAFC !important;
+        }
+        .dark .siga-alert-red p, .dark .siga-alert-red li { color: #CBD5E1 !important; }
+        .dark .siga-alert-red .siga-alert-title, .dark .siga-alert-red strong { color: #F8FAFC !important; }
+        .dark .siga-alert-red .siga-alert-icon { color: #F87171 !important; }
+        .dark .siga-alert-green {
+            background-color: rgba(74, 222, 128, 0.12) !important;
+            border-color: rgba(74, 222, 128, 0.35) !important;
+            color: #F8FAFC !important;
+        }
+        .dark .siga-alert-green p { color: #CBD5E1 !important; }
+        .dark .siga-alert-green .siga-alert-icon { color: #4ADE80 !important; }
+        .dark .text-error { color: #F87171 !important; }
     </style>
 </head>
 <body class="bg-surface dark:bg-primary text-on-surface dark:text-surface antialiased min-h-screen flex flex-col justify-between selection:bg-secondary-container transition-colors duration-200 font-body">
@@ -167,32 +183,32 @@
 
         <!-- Notificaciones Flash -->
         @if (session('success'))
-            <div class="mb-6 max-w-4xl mx-auto w-full p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 neu-raised flex items-center justify-between gap-3 shadow-xs">
+            <div class="mb-6 max-w-4xl mx-auto w-full p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 siga-alert-green neu-raised flex items-center justify-between gap-3 shadow-xs">
                 <div class="flex items-center gap-3">
-                    <span class="material-symbols-outlined text-emerald-600 text-xl">check_circle</span>
+                    <span class="material-symbols-outlined text-emerald-600 siga-alert-icon text-xl">check_circle</span>
                     <p class="font-body text-sm font-medium">{{ session('success') }}</p>
                 </div>
-                <button onclick="this.parentElement.remove()" class="text-emerald-700 hover:text-emerald-900 cursor-pointer">
+                <button onclick="this.parentElement.remove()" class="text-emerald-700 dark:text-[#CBD5E1] hover:opacity-80 cursor-pointer">
                     <span class="material-symbols-outlined text-base">close</span>
                 </button>
             </div>
         @endif
 
         @if (session('error'))
-            <div class="mb-6 max-w-4xl mx-auto w-full p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container neu-raised flex items-center justify-between gap-3 shadow-xs">
+            <div class="mb-6 max-w-4xl mx-auto w-full p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised flex items-center justify-between gap-3 shadow-xs">
                 <div class="flex items-center gap-3">
-                    <span class="material-symbols-outlined text-error text-xl">error</span>
+                    <span class="material-symbols-outlined text-error siga-alert-icon text-xl">error</span>
                     <p class="font-body text-sm font-medium">{{ session('error') }}</p>
                 </div>
-                <button onclick="this.parentElement.remove()" class="text-on-error-container hover:opacity-80 cursor-pointer">
+                <button onclick="this.parentElement.remove()" class="text-on-error-container dark:text-[#CBD5E1] hover:opacity-80 cursor-pointer">
                     <span class="material-symbols-outlined text-base">close</span>
                 </button>
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="mb-6 max-w-4xl mx-auto w-full p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container neu-raised shadow-xs">
-                <p class="font-headline font-bold text-xs uppercase mb-1">Por favor revise los siguientes errores:</p>
+            <div class="mb-6 max-w-4xl mx-auto w-full p-4 rounded-xl bg-error-container border border-error/30 text-on-error-container siga-alert-red neu-raised shadow-xs">
+                <p class="font-headline font-bold text-xs uppercase mb-1 siga-alert-title">Por favor revise los siguientes errores:</p>
                 <ul class="list-disc pl-5 font-body text-xs space-y-1">
                     @foreach ($errors->all() as $err)
                         <li>{{ $err }}</li>
