@@ -53,13 +53,13 @@
                 </div>
 
                 <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
-                    <form method="POST" action="{{ route('users.registrations.approve', $registration) }}" onsubmit="return confirm('¿Aprobar esta cuenta? La persona podrá iniciar sesión después de la aprobación.')">
+                    <form method="POST" action="{{ route('users.registrations.approve', $registration) }}" data-confirm-title="Aprobar solicitud" data-confirm-message="La persona podrá iniciar sesión después de aprobar su cuenta." data-confirm-label="Aprobar">
                         @csrf
                         <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-emerald-800 sm:w-auto">
                             <span class="material-symbols-outlined text-base">check</span>Aprobar
                         </button>
                     </form>
-                    <form method="POST" action="{{ route('users.registrations.reject', $registration) }}" onsubmit="return confirm('¿Rechazar esta solicitud? La cuenta no podrá iniciar sesión.')">
+                    <form method="POST" action="{{ route('users.registrations.reject', $registration) }}" data-confirm-title="Rechazar solicitud" data-confirm-message="La cuenta no podrá iniciar sesión después de rechazar esta solicitud." data-confirm-label="Rechazar" data-confirm-variant="danger">
                         @csrf
                         <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl siga-badge-red px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide transition hover:brightness-95 sm:w-auto cursor-pointer">
                             <span class="material-symbols-outlined text-base">close</span>Rechazar

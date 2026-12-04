@@ -27,7 +27,7 @@
 
     <div class="flex items-center gap-2 print:hidden">
         @if ($loan->status === 'solicitado' && in_array(Auth::user()->role, ['admin', 'supervisor', 'encargado_prestamos'], true))
-            <form method="POST" action="{{ route('loans.approve', $loan) }}" class="inline">
+            <form method="POST" action="{{ route('loans.approve', $loan) }}" class="inline" data-confirm-title="Autorizar préstamo" data-confirm-message="Confirma que deseas aprobar esta solicitud de préstamo." data-confirm-label="Autorizar">
                 @csrf
                 <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                     <span class="material-symbols-outlined text-base">check_circle</span>
@@ -169,27 +169,28 @@
 </div>
 
 @if ($loan->status === 'solicitado' && in_array(Auth::user()->role, ['admin', 'supervisor', 'encargado_prestamos'], true))
-    <div id="modalRejectLoanShow" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4 print:hidden">
+    <div id="modalRejectLoanShow" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4 print:hidden" role="dialog" aria-modal="true" aria-labelledby="rejectLoanShowModalTitle" aria-describedby="rejectLoanShowModalDescription">
         <div class="neu-raised rounded-2xl w-full max-w-md p-6 border border-outline-variant/40 shadow-xl">
             <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-error text-xl">cancel</span>
-                    <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">
+                    <h3 id="rejectLoanShowModalTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
                         Negar Préstamo: <span class="font-mono text-error">{{ $loan->folio }}</span>
                     </h3>
                 </div>
-                <button type="button" onclick="document.getElementById('modalRejectLoanShow').classList.add('hidden')" class="text-outline hover:text-primary cursor-pointer">
+                <button type="button" data-modal-close onclick="document.getElementById('modalRejectLoanShow').classList.add('hidden')" aria-label="Cerrar diálogo" class="text-outline hover:text-primary cursor-pointer">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
             <form method="POST" action="{{ route('loans.reject', $loan) }}" class="space-y-4">
                 @csrf
+                <p id="rejectLoanShowModalDescription" class="font-body text-xs text-on-surface-variant">Indica el motivo de la negativa y confirma el rechazo de esta solicitud.</p>
                 <div class="space-y-1">
                     <label for="rejectReasonShow" class="block font-mono text-xs font-bold text-primary dark:text-surface">Motivo de la Negativa / Observación *</label>
                     <textarea id="rejectReasonShow" name="rejection_reason" required maxlength="500" rows="3" placeholder="Indique el motivo por el cual no se acepta la solicitud..." class="neu-inset w-full px-3 py-2 rounded-xl text-xs"></textarea>
                 </div>
                 <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modalRejectLoanShow').classList.add('hidden')" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">Cancelar</button>
+                    <button type="button" data-modal-close onclick="document.getElementById('modalRejectLoanShow').classList.add('hidden')" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">Cancelar</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-error text-on-error hover:brightness-95 font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
                         <span class="material-symbols-outlined text-base">close</span>
                         <span>Negar Préstamo</span>

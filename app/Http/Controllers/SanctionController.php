@@ -29,7 +29,10 @@ class SanctionController extends Controller
             'sanctions as active_direct_blocks_count' => fn ($q) => $q->activeDirectBlocks(),
         ];
 
-        $query = Sanction::with([
+        $eligibleSanctions = Sanction::query()
+            ->whereHas('user', fn ($userQuery) => $userQuery->eligibleForSanctions());
+
+        $query = (clone $eligibleSanctions)->with([
             'user' => fn ($uq) => $uq->withCount($userCountsCallback),
             'appliedBy',
             'loan',
@@ -58,22 +61,24 @@ class SanctionController extends Controller
         }
 
         $counts = [
-            'total' => Sanction::count(),
-            'activas' => Sanction::where('status', 'activa')->count(),
-            'advertencias_activas' => Sanction::activeWarnings()->count(),
-            'usuarios_bloqueados' => User::where('status', 'sancionado')->count(),
-            'cumplidas' => Sanction::where('status', 'cumplida')->count(),
+            'total' => (clone $eligibleSanctions)->count(),
+            'activas' => (clone $eligibleSanctions)->where('status', 'activa')->count(),
+            'advertencias_activas' => (clone $eligibleSanctions)->activeWarnings()->count(),
+            'usuarios_bloqueados' => User::eligibleForSanctions()->where('status', 'sancionado')->count(),
+            'cumplidas' => (clone $eligibleSanctions)->where('status', 'cumplida')->count(),
         ];
 
         $sanctions = $query->latest('start_date')->latest('id')->paginate(10)->withQueryString();
 
-        $users = User::where('status', '!=', 'inactivo')
+        $users = User::eligibleForSanctions()
+            ->where('status', '!=', 'inactivo')
             ->where('id', '!=', Auth::id())
             ->withCount($userCountsCallback)
             ->orderBy('name')
             ->get();
 
-        $blockedUsers = User::where('status', 'sancionado')
+        $blockedUsers = User::eligibleForSanctions()
+            ->where('status', 'sancionado')
             ->withCount($userCountsCallback)
             ->orderBy('name')
             ->get();
@@ -100,7 +105,16 @@ class SanctionController extends Controller
         }
 
         $validated = $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
+            'user_id' => [
+                'bail',
+                'required',
+                'exists:users,id',
+                function ($attribute, $value, $fail): void {
+                    if (!User::eligibleForSanctions()->whereKey($value)->exists()) {
+                        $fail('Solo los alumnos y docentes pueden recibir sanciones.');
+                    }
+                },
+            ],
             'sanction_type' => [
                 'required',
                 'in:advertencia,bloqueo_directo,suspension_temporal,cobro_reparacion,amonestacion_escrita,bloqueo_definitivo',
@@ -118,6 +132,20 @@ class SanctionController extends Controller
         DB::beginTransaction();
         try {
             $user = User::query()->lockForUpdate()->findOrFail($validated['user_id']);
+            if (!$user->canReceiveSanctions()) {
+                DB::rollBack();
+
+                $message = 'Solo los alumnos y docentes pueden recibir sanciones.';
+                if ($request->wantsJson() || $request->expectsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => $message,
+                        'errors' => ['user_id' => [$message]],
+                    ], 422);
+                }
+
+                return back()->withInput()->withErrors(['user_id' => $message]);
+            }
 
             $validated['applied_by_id'] = Auth::id();
             $validated['status'] = 'activa';

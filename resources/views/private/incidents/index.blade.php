@@ -353,16 +353,16 @@
 <!-- ========================================================================= -->
 <!-- MODAL: RESOLVER / CERRAR TICKET DE MANTENIMIENTO                          -->
 <!-- ========================================================================= -->
-<div id="modalResolveTicket" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalResolveTicket" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resolveTicketModalTitle" aria-describedby="resolveTicketModalDescription">
     <div class="neu-raised rounded-2xl w-full max-w-lg p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-emerald-600 text-xl">done_all</span>
-                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">
+                <h3 id="resolveTicketModalTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
                     Dictaminar Solución: <span id="resolveModalCode" class="font-mono text-secondary"></span>
                 </h3>
             </div>
-            <button type="button" onclick="closeResolveModal()" class="text-outline hover:text-primary">
+            <button type="button" data-modal-close onclick="closeResolveModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
@@ -370,7 +370,8 @@
         <form id="resolveForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <p class="font-body text-xs text-on-surface-variant" id="resolveModalEquip"></p>
+            <p class="font-body text-xs text-on-surface-variant"><span id="resolveModalEquip"></span> Confirma la solución técnica y el destino del activo antes de cerrar la orden.</p>
+            <span id="resolveTicketModalDescription" class="sr-only">Confirma la solución técnica y el destino del activo antes de cerrar la orden.</span>
 
             <div class="space-y-1">
                 <label class="block font-mono text-xs font-bold text-primary">Diagnóstico Técnico Efectuado *</label>
@@ -407,7 +408,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeResolveModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline">
+                <button type="button" data-modal-close onclick="closeResolveModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline">
                     Cancelar
                 </button>
                 <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">

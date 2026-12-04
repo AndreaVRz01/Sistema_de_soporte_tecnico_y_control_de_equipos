@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -110,6 +111,18 @@ class User extends Authenticatable
         return $this->role === self::ROLE_USUARIO;
     }
 
+    public function canReceiveSanctions(): bool
+    {
+        return $this->role === self::ROLE_USUARIO
+            && in_array($this->user_type, [self::TYPE_ALUMNO, self::TYPE_DOCENTE], true);
+    }
+
+    public function scopeEligibleForSanctions(Builder $query): Builder
+    {
+        return $query->where('role', self::ROLE_USUARIO)
+            ->whereIn('user_type', [self::TYPE_ALUMNO, self::TYPE_DOCENTE]);
+    }
+
     public function canManageSanctions(): bool
     {
         return in_array($this->role, [
@@ -199,7 +212,7 @@ class User extends Authenticatable
      */
     public function syncSanctionStatus(): void
     {
-        if ($this->status === 'inactivo') {
+        if (!$this->canReceiveSanctions() || $this->status === 'inactivo') {
             return;
         }
 

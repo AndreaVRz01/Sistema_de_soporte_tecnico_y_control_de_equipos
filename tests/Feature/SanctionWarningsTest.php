@@ -33,6 +33,105 @@ function warningTestEquipment(string $code = 'WRN-001'): Equipment
     ]);
 }
 
+it('allows sanctions only for students and teachers and filters staff from sanction controls', function (): void {
+    Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
+
+    $operator = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = User::factory()->create([
+        'name' => 'Eligible student',
+        'role' => User::ROLE_USUARIO,
+        'user_type' => User::TYPE_ALUMNO,
+    ]);
+    $teacher = User::factory()->create([
+        'name' => 'Eligible teacher',
+        'role' => User::ROLE_USUARIO,
+        'user_type' => User::TYPE_DOCENTE,
+    ]);
+
+    $staffTargets = collect([
+        User::ROLE_ADMIN,
+        User::ROLE_SUPERVISOR,
+        User::ROLE_ENCARGADO_PRESTAMOS,
+        User::ROLE_ENCARGADO_ACTIVOS,
+        User::ROLE_TECNICO,
+    ])->map(fn (string $role): User => User::factory()->create([
+        'name' => "Ineligible staff {$role}",
+        'role' => $role,
+        'user_type' => User::TYPE_ADMINISTRATIVO,
+    ]));
+    $staffWithAcademicType = User::factory()->create([
+        'name' => 'Ineligible staff with teacher type',
+        'role' => User::ROLE_TECNICO,
+        'user_type' => User::TYPE_DOCENTE,
+    ]);
+    $administrativeUser = User::factory()->create([
+        'name' => 'Ineligible administrative user',
+        'role' => User::ROLE_USUARIO,
+        'user_type' => User::TYPE_ADMINISTRATIVO,
+    ]);
+
+    $legacyStaffSanction = $staffTargets->first();
+    $legacyStaffSanction->update(['status' => 'sancionado']);
+    Sanction::create([
+        'user_id' => $legacyStaffSanction->id,
+        'applied_by_id' => $operator->id,
+        'sanction_type' => Sanction::TYPE_WARNING,
+        'reason' => 'Registro histórico de una cuenta interna',
+        'start_date' => '2026-11-30',
+        'status' => 'activa',
+    ]);
+
+    $this->actingAs($operator)
+        ->get(route('sanctions.index'))
+        ->assertOk()
+        ->assertSee('Eligible student')
+        ->assertSee('Eligible teacher')
+        ->assertDontSee('Ineligible staff')
+        ->assertDontSee('Ineligible administrative user');
+
+    $targets = $staffTargets
+        ->push($staffWithAcademicType, $administrativeUser);
+
+    foreach ($targets as $target) {
+        $sanctionCount = $target->sanctions()->count();
+        $this->actingAs($operator)
+            ->post(route('sanctions.store'), [
+                'user_id' => $target->id,
+                'sanction_type' => Sanction::TYPE_WARNING,
+                'reason' => 'Intento de sanción a personal interno',
+                'start_date' => '2026-11-30',
+            ])
+            ->assertSessionHasErrors('user_id');
+
+        expect($target->sanctions()->count())->toBe($sanctionCount);
+    }
+
+    $this->actingAs($operator)
+        ->postJson(route('sanctions.store'), [
+            'user_id' => $staffTargets->first()->id,
+            'sanction_type' => Sanction::TYPE_WARNING,
+            'reason' => 'Intento por API a personal interno',
+            'start_date' => '2026-11-30',
+        ])
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.user_id.0', 'Solo los alumnos y docentes pueden recibir sanciones.');
+
+    foreach ([$student, $teacher] as $eligibleUser) {
+        $this->actingAs($operator)
+            ->post(route('sanctions.store'), [
+                'user_id' => $eligibleUser->id,
+                'sanction_type' => Sanction::TYPE_WARNING,
+                'reason' => 'Sanción válida de prueba',
+                'start_date' => '2026-11-30',
+            ])
+            ->assertRedirect(route('sanctions.index'));
+
+        expect($eligibleUser->sanctions()->exists())->toBeTrue();
+    }
+
+    Carbon::setTestNow();
+});
+
 it('acumula advertencias de 1/4 a 3/4 sin bloquear y bloquea automáticamente al llegar a 4/4', function (): void {
     Carbon::setTestNow(Carbon::create(2026, 11, 30, 10, 0, 0, config('app.timezone')));
 

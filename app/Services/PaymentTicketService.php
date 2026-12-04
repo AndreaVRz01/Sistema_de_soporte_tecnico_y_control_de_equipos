@@ -89,8 +89,9 @@ class PaymentTicketService
                 ->where('loan_id', $lockedLoan->id)
                 ->where('sanction_type', 'bloqueo_definitivo')
                 ->exists();
+            $loanUser = User::query()->lockForUpdate()->find($lockedLoan->user_id);
 
-            if (!$hasPermanentSanction) {
+            if (!$hasPermanentSanction && $loanUser?->canReceiveSanctions()) {
                 Sanction::create([
                     'user_id' => $lockedLoan->user_id,
                     'loan_id' => $lockedLoan->id,
@@ -101,7 +102,7 @@ class PaymentTicketService
                     'status' => 'activa',
                 ]);
 
-                $lockedLoan->user?->syncSanctionStatus();
+                $loanUser->syncSanctionStatus();
             }
 
             $this->activityLog->record($actor, 'prestamo.no_devolucion_reportada', $ticket, [

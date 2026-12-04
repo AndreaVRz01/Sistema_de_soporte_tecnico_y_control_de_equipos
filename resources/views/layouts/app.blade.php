@@ -286,6 +286,16 @@
         .dark .siga-alert-yellow p, .dark .siga-alert-yellow li, .dark .siga-alert-yellow .siga-alert-body { color: #CBD5E1 !important; }
         .dark .siga-alert-yellow .siga-alert-icon { color: #FACC15 !important; }
 
+        #action-confirmation-dialog::backdrop {
+            background: rgba(0, 26, 43, 0.62);
+            backdrop-filter: blur(4px);
+        }
+        .siga-confirm-danger {
+            background-color: #ba1a1a !important;
+            border-color: rgba(147, 0, 10, 0.4) !important;
+            color: #ffffff !important;
+        }
+
         .dark .siga-alert-green {
             background-color: rgba(74, 222, 128, 0.12) !important;
             border-color: rgba(74, 222, 128, 0.35) !important;
@@ -609,6 +619,26 @@
             @yield('content')
     </main>
 
+    <dialog id="action-confirmation-dialog" role="alertdialog" aria-modal="true" class="fixed inset-0 m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md rounded-2xl border border-outline-variant/50 bg-surface p-0 text-on-surface shadow-2xl dark:border-primary dark:bg-primary-container dark:text-surface" aria-labelledby="action-confirmation-title" aria-describedby="action-confirmation-description">
+        <div class="p-6">
+            <div class="mb-4 flex items-start gap-3">
+                <span class="material-symbols-outlined mt-0.5 text-2xl text-secondary" aria-hidden="true">warning</span>
+                <div>
+                    <h2 id="action-confirmation-title" class="font-headline text-lg font-bold text-primary dark:text-surface"></h2>
+                    <p id="action-confirmation-description" class="mt-2 font-body text-sm text-on-surface-variant dark:text-inverse-primary"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 border-t border-outline-variant/30 pt-4">
+                <button id="action-confirmation-cancel" type="button" class="neu-btn-secondary rounded-xl px-4 py-2 font-mono text-xs font-bold text-outline">
+                    Cancelar
+                </button>
+                <button id="action-confirmation-submit" type="button" class="neu-btn-primary rounded-xl px-4 py-2 font-mono text-xs font-bold">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </dialog>
+
     <!-- Modales Globales -->
     @yield('modals')
 
@@ -616,6 +646,81 @@
     <!-- SCRIPTS BASE: TEMA Y PERFIL                                              -->
     <!-- ========================================================================= -->
     <script>
+        const actionConfirmationDialog = document.getElementById('action-confirmation-dialog');
+        const actionConfirmationTitle = document.getElementById('action-confirmation-title');
+        const actionConfirmationDescription = document.getElementById('action-confirmation-description');
+        const actionConfirmationCancel = document.getElementById('action-confirmation-cancel');
+        const actionConfirmationSubmit = document.getElementById('action-confirmation-submit');
+        let pendingConfirmationForm = null;
+        let pendingConfirmationSubmitter = null;
+
+        document.addEventListener('submit', (event) => {
+            const form = event.target;
+            if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-confirm-title')) return;
+
+            if (form.dataset.confirmationApproved === 'true') {
+                delete form.dataset.confirmationApproved;
+                return;
+            }
+
+            event.preventDefault();
+            pendingConfirmationForm = form;
+            pendingConfirmationSubmitter = event.submitter;
+            actionConfirmationTitle.textContent = form.dataset.confirmTitle;
+            actionConfirmationDescription.textContent = form.dataset.confirmMessage || 'Confirma que deseas continuar con esta acción.';
+            actionConfirmationSubmit.textContent = form.dataset.confirmLabel || 'Confirmar';
+            actionConfirmationSubmit.classList.toggle('siga-confirm-danger', form.dataset.confirmVariant === 'danger');
+            actionConfirmationDialog.showModal();
+            actionConfirmationCancel.focus();
+        });
+
+        const clearPendingConfirmation = () => {
+            pendingConfirmationForm = null;
+            pendingConfirmationSubmitter = null;
+        };
+        actionConfirmationCancel.addEventListener('click', () => {
+            clearPendingConfirmation();
+            actionConfirmationDialog.close('cancel');
+        });
+        actionConfirmationDialog.addEventListener('cancel', () => {
+            clearPendingConfirmation();
+        });
+        actionConfirmationDialog.addEventListener('close', clearPendingConfirmation);
+        actionConfirmationDialog.addEventListener('click', (event) => {
+            if (event.target === actionConfirmationDialog) actionConfirmationCancel.click();
+        });
+        actionConfirmationSubmit.addEventListener('click', () => {
+            if (!pendingConfirmationForm) return;
+
+            const form = pendingConfirmationForm;
+            const submitter = pendingConfirmationSubmitter;
+            pendingConfirmationForm = null;
+            pendingConfirmationSubmitter = null;
+            form.dataset.confirmationApproved = 'true';
+            actionConfirmationDialog.close('confirm');
+            form.requestSubmit(submitter || undefined);
+        });
+
+        const dismissBackdropModal = (modal) => {
+            modal.querySelector('[data-modal-close]')?.click();
+        };
+        document.addEventListener('click', (event) => {
+            const modal = event.target instanceof Element ? event.target.closest('[data-dismissible-modal]') : null;
+            if (modal && event.target === modal) dismissBackdropModal(modal);
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || actionConfirmationDialog.open) return;
+
+            const openModals = Array.from(document.querySelectorAll('[data-dismissible-modal]'))
+                .filter((modal) => !modal.classList.contains('hidden'));
+            const modal = openModals[openModals.length - 1];
+            if (modal) {
+                event.preventDefault();
+                event.stopPropagation();
+                dismissBackdropModal(modal);
+            }
+        });
+
         // Manejo de Tema Claro/Oscuro
         const privateThemeToggle = document.getElementById('private-theme-toggle');
         const privateThemeIcon = document.getElementById('private-theme-icon');

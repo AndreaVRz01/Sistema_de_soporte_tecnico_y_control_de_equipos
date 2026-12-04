@@ -227,7 +227,7 @@
                                         @endif
 
                                         <!-- Alternar Estatus -->
-                                        <form method="POST" action="{{ route('users.toggle-status', $user) }}" class="inline">
+                                        <form method="POST" action="{{ route('users.toggle-status', $user) }}" class="inline" data-confirm-title="{{ $user->status === 'activo' ? 'Suspender acceso' : 'Reactivar acceso' }}" data-confirm-message="{{ $user->status === 'activo' ? 'La persona perderá temporalmente el acceso al sistema.' : 'La persona podrá volver a iniciar sesión en el sistema.' }}" data-confirm-label="{{ $user->status === 'activo' ? 'Suspender' : 'Reactivar' }}" data-confirm-variant="{{ $user->status === 'activo' ? 'danger' : 'primary' }}">
                                             @csrf
                                             <button type="submit" class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors cursor-pointer" title="{{ $user->status === 'activo' ? 'Suspender acceso' : 'Reactivar acceso' }}">
                                                 <span class="material-symbols-outlined text-base">{{ $user->status === 'activo' ? 'toggle_on' : 'toggle_off' }}</span>
@@ -235,7 +235,7 @@
                                         </form>
 
                                         <!-- Reset provisional -->
-                                        <form method="POST" action="{{ route('users.reset-credentials', $user) }}" class="inline" onsubmit="return confirm('¿Emitir credencial provisional temporal para este usuario?')">
+                                        <form method="POST" action="{{ route('users.reset-credentials', $user) }}" class="inline" data-confirm-title="Emitir credencial provisional" data-confirm-message="Se generará una contraseña temporal para esta cuenta." data-confirm-label="Emitir credencial" data-confirm-variant="danger">
                                             @csrf
                                             <button type="submit" class="p-1 rounded-lg hover:bg-amber-50 text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" title="Generar clave temporal">
                                                 <span class="material-symbols-outlined text-base">password</span>
@@ -398,14 +398,14 @@
 <!-- ========================================================================= -->
 <!-- MODAL: DESBLOQUEAR USUARIO (REINICIO 0/4 SIN BORRAR HISTORIAL)            -->
 <!-- ========================================================================= -->
-<div id="modalUnlockUserFromUsers" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalUnlockUserFromUsers" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="unlockUserFromUsersTitle" aria-describedby="unlockUserFromUsersDescription">
     <div class="neu-raised rounded-2xl w-full max-w-md p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-emerald-700 text-xl">lock_open</span>
-                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">Desbloquear Cuenta</h3>
+                <h3 id="unlockUserFromUsersTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">Desbloquear Cuenta</h3>
             </div>
-            <button type="button" onclick="closeUnlockUserFromUsersModal()" class="text-outline hover:text-primary cursor-pointer">
+            <button type="button" data-modal-close onclick="closeUnlockUserFromUsersModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary cursor-pointer">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
@@ -413,7 +413,7 @@
         <form id="unlockUserFromUsersForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <div class="rounded-xl bg-emerald-50 border border-emerald-300 siga-alert-green p-3 text-xs text-emerald-950 space-y-1">
+            <div id="unlockUserFromUsersDescription" class="rounded-xl bg-emerald-50 border border-emerald-300 siga-alert-green p-3 text-xs text-emerald-950 space-y-1">
                 <p><strong>Usuario:</strong> <span id="unlockUserFromUsersName"></span></p>
                 <p><strong>Situación actual:</strong> <span id="unlockUserFromUsersBadge" class="font-mono font-bold"></span></p>
                 <p class="pt-1">Sus advertencias y bloqueos activos se marcarán como <strong>Resueltas / Inactivas</strong> (reiniciando a <strong>0/4</strong>) sin borrar el historial en base de datos.</p>
@@ -425,7 +425,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeUnlockUserFromUsersModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                <button type="button" data-modal-close onclick="closeUnlockUserFromUsersModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
                     Cancelar
                 </button>
                 <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">

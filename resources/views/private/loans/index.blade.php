@@ -222,7 +222,7 @@
 
                                     <!-- Si está solicitado: Aprobar o Rechazar -->
                                     @if ($loan->status === 'solicitado')
-                                        <form method="POST" action="{{ route('loans.approve', $loan) }}" class="inline">
+                                        <form method="POST" action="{{ route('loans.approve', $loan) }}" class="inline" data-confirm-title="Autorizar préstamo" data-confirm-message="Confirma que deseas aprobar esta solicitud de préstamo." data-confirm-label="Autorizar">
                                             @csrf
                                             <button type="submit" class="p-1 rounded-lg hover:bg-emerald-50 text-emerald-700 transition-colors cursor-pointer" title="Autorizar préstamo" aria-label="Autorizar préstamo">
                                                 <span class="material-symbols-outlined text-base">check_circle</span>
@@ -241,7 +241,7 @@
 
                                     <!-- Si está aprobado: Despachar / Entregar -->
                                     @if (in_array($loan->status, ['solicitado', 'aprobado']))
-                                        <form method="POST" action="{{ route('loans.dispatch', $loan) }}" class="inline">
+                                        <form method="POST" action="{{ route('loans.dispatch', $loan) }}" class="inline" data-confirm-title="Entregar préstamo" data-confirm-message="Confirma que los activos de este préstamo se entregarán físicamente." data-confirm-label="Entregar">
                                             @csrf
                                             <button type="submit" class="p-1 rounded-lg hover:bg-blue-50 text-blue-700 transition-colors" title="Entregar activos físicamente">
                                                 <span class="material-symbols-outlined text-base">handshake</span>
@@ -378,16 +378,16 @@
 <!-- ========================================================================= -->
 <!-- MODAL: RECEPCIÓN Y DEVOLUCIÓN DE ACTIVOS                                  -->
 <!-- ========================================================================= -->
-<div id="modalReturnLoan" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalReturnLoan" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="returnLoanModalTitle" aria-describedby="returnLoanModalDescription">
     <div class="neu-raised rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-secondary text-xl">assignment_return</span>
-                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">
+                <h3 id="returnLoanModalTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
                     Recepción Física de Préstamo: <span id="returnModalFolio" class="font-mono text-secondary"></span>
                 </h3>
             </div>
-            <button type="button" onclick="closeReturnModal()" class="text-outline hover:text-primary">
+            <button type="button" data-modal-close onclick="closeReturnModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
@@ -395,7 +395,7 @@
         <form id="returnForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <p class="font-body text-xs text-on-surface-variant">
+            <p id="returnLoanModalDescription" class="font-body text-xs text-on-surface-variant">
                 Evalúe las condiciones físicas y estéticas con las que retorna cada activo entregado en el acta:
             </p>
 
@@ -404,7 +404,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeReturnModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline">
+                <button type="button" data-modal-close onclick="closeReturnModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline">
                     Cancelar
                 </button>
                 <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
@@ -419,16 +419,16 @@
 <!-- ========================================================================= -->
 <!-- MODAL: NEGAR / RECHAZAR SOLICITUD DE PRÉSTAMO                             -->
 <!-- ========================================================================= -->
-<div id="modalRejectLoan" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalRejectLoan" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="rejectLoanModalTitle" aria-describedby="rejectLoanModalDescription">
     <div class="neu-raised rounded-2xl w-full max-w-md p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-error text-xl">cancel</span>
-                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">
+                <h3 id="rejectLoanModalTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
                     Negar Préstamo: <span id="rejectModalFolio" class="font-mono text-error"></span>
                 </h3>
             </div>
-            <button type="button" onclick="closeRejectLoanModal()" class="text-outline hover:text-primary cursor-pointer">
+            <button type="button" data-modal-close onclick="closeRejectLoanModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary cursor-pointer">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
@@ -439,7 +439,7 @@
             <div class="p-3 rounded-xl neu-inset bg-surface-container-low space-y-1">
                 <p class="font-mono text-[10px] text-outline uppercase font-bold">Solicitante</p>
                 <p id="rejectModalBorrower" class="font-headline text-sm font-bold text-primary dark:text-surface"></p>
-                <p class="font-body text-xs text-on-surface-variant">
+                <p id="rejectLoanModalDescription" class="font-body text-xs text-on-surface-variant">
                     El solicitante verá que su préstamo no fue aceptado junto con el motivo indicado.
                 </p>
             </div>
@@ -458,7 +458,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeRejectLoanModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                <button type="button" data-modal-close onclick="closeRejectLoanModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
                     Cancelar
                 </button>
                 <button type="submit" class="px-5 py-2 rounded-xl bg-error text-on-error hover:brightness-95 font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">

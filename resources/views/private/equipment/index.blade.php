@@ -217,7 +217,7 @@
                                             <span class="material-symbols-outlined text-base">edit</span>
                                         </button>
                                         @if ($item->status === 'baja')
-                                            <form method="POST" action="{{ route('equipment.reactivate', $item) }}" onsubmit="return confirm('¿Confirma reactivar este activo?')">
+                                            <form method="POST" action="{{ route('equipment.reactivate', $item) }}" data-confirm-title="Reactivar activo" data-confirm-message="Confirma que deseas reactivar este activo." data-confirm-label="Reactivar">
                                                 @csrf
                                                 @method('PATCH')
                                                 <button type="submit" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-[10px] font-bold text-emerald-700 transition-colors hover:bg-emerald-50 hover:text-emerald-900 dark:text-emerald-400" title="Reactivar activo" aria-label="Reactivar {{ $item->name }}">
@@ -226,7 +226,7 @@
                                                 </button>
                                             </form>
                                         @else
-                                            <form method="POST" action="{{ route('equipment.deactivate', $item) }}" onsubmit="return confirm('¿Confirma desactivar este activo? Se conservará en el inventario y en la bitácora.')">
+                                            <form method="POST" action="{{ route('equipment.deactivate', $item) }}" data-confirm-title="Desactivar activo" data-confirm-message="El activo se conservará en el inventario y en la bitácora." data-confirm-label="Desactivar" data-confirm-variant="danger">
                                                 @csrf
                                                 @method('PATCH')
                                                 <button type="submit" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-[10px] font-bold text-on-surface-variant transition-colors hover:bg-error-container/40 hover:text-error" title="Desactivar activo" aria-label="Desactivar {{ $item->name }}">

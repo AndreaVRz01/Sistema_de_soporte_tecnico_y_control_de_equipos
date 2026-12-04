@@ -349,6 +349,11 @@ class LoanService
             ]);
         }
 
+        $user = User::query()->lockForUpdate()->find($loan->user_id);
+        if (!$user?->canReceiveSanctions()) {
+            return null;
+        }
+
         $exists = Sanction::query()
             ->where('loan_id', $loan->id)
             ->where('sanction_type', $type)
@@ -373,7 +378,7 @@ class LoanService
             'status' => 'activa',
         ]);
 
-        $loan->user?->syncSanctionStatus();
+        $user->syncSanctionStatus();
 
         return $sanction;
     }

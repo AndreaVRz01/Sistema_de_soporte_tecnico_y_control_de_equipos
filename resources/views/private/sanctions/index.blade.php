@@ -251,12 +251,12 @@
 <!-- ========================================================================= -->
 <!-- MODAL: REGISTRAR NUEVA ADVERTENCIA O BLOQUEO DIRECTO                      -->
 <!-- ========================================================================= -->
-<div id="modalCreateSanction" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalCreateSanction" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="createSanctionTitle">
     <div class="neu-raised rounded-2xl w-full max-w-lg p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-error text-xl">gavel</span>
-                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">Imponer Advertencia o Bloqueo</h3>
+                <h3 id="createSanctionTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">Imponer Advertencia o Bloqueo</h3>
             </div>
             <button type="button" onclick="closeCreateSanctionModal()" class="text-outline hover:text-primary cursor-pointer">
                 <span class="material-symbols-outlined">close</span>
@@ -325,7 +325,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeCreateSanctionModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                <button type="button" data-modal-close onclick="closeCreateSanctionModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
                     Cancelar
                 </button>
                 <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
@@ -340,13 +340,13 @@
 <!-- ========================================================================= -->
 <!-- MODAL: RESOLVER / LEVANTAR SANCIÓN INDIVIDUAL                             -->
 <!-- ========================================================================= -->
-<div id="modalResolveSanction" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalResolveSanction" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resolveSanctionTitle" aria-describedby="resolveSanctionDescription">
     <div class="neu-raised rounded-2xl w-full max-w-md p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
-            <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">
+            <h3 id="resolveSanctionTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
                 Resolver Sanción / Advertencia
             </h3>
-            <button type="button" onclick="closeResolveSanctionModal()" class="text-outline hover:text-primary cursor-pointer">
+            <button type="button" data-modal-close onclick="closeResolveSanctionModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary cursor-pointer">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
@@ -354,8 +354,9 @@
         <form id="resolveSanctionForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <p class="font-body text-xs text-on-surface-variant">
+            <p id="resolveSanctionDescription" class="font-body text-xs text-on-surface-variant">
                 Usuario: <strong id="resolveSanctionUserName" class="text-primary"></strong>
+                <span>Confirma la resolución seleccionada para actualizar el estado de esta sanción.</span>
             </p>
 
             <div class="space-y-1">
@@ -379,7 +380,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeResolveSanctionModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                <button type="button" data-modal-close onclick="closeResolveSanctionModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
                     Cancelar
                 </button>
                 <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
@@ -395,16 +396,16 @@
 <!-- MODAL: DESBLOQUEO MANUAL DE USUARIO (REINICIO 0/4 SIN BORRAR HISTORIAL)   -->
 <!-- ========================================================================= -->
 @if (Auth::user()->canUnlockSanctions())
-<div id="modalUnlockUser" class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+<div id="modalUnlockUser" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="unlockSanctionUserTitle" aria-describedby="unlockSanctionUserDescription">
     <div class="neu-raised rounded-2xl w-full max-w-md p-6 border border-outline-variant/40 shadow-xl">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-emerald-700 text-xl">lock_open</span>
-                <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">
+                <h3 id="unlockSanctionUserTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
                     Desbloquear Cuenta de Usuario
                 </h3>
             </div>
-            <button type="button" onclick="closeUnlockUserModal()" class="text-outline hover:text-primary cursor-pointer">
+            <button type="button" data-modal-close onclick="closeUnlockUserModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary cursor-pointer">
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
@@ -412,7 +413,7 @@
         <form id="unlockUserForm" method="POST" action="" class="space-y-4">
             @csrf
 
-            <div class="rounded-xl bg-emerald-50 border border-emerald-300 siga-alert-green p-3 text-xs text-emerald-950 space-y-1">
+            <div id="unlockSanctionUserDescription" class="rounded-xl bg-emerald-50 border border-emerald-300 siga-alert-green p-3 text-xs text-emerald-950 space-y-1">
                 <p><strong>Usuario:</strong> <span id="unlockUserName"></span></p>
                 <p><strong>Estado actual:</strong> <span id="unlockUserStatus" class="font-mono font-bold"></span></p>
                 <p class="pt-1">Al desbloquear, todas sus advertencias y bloqueos activos pasarán a <strong>Resueltas / Inactivas</strong>, su contador volverá a <strong>0/4</strong> y conservará el historial en base de datos.</p>
@@ -424,7 +425,7 @@
             </div>
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
-                <button type="button" onclick="closeUnlockUserModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                <button type="button" data-modal-close onclick="closeUnlockUserModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
                     Cancelar
                 </button>
                 <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
