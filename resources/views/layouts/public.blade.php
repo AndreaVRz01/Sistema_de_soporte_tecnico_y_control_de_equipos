@@ -313,15 +313,15 @@
                             <span class="material-symbols-outlined text-base">person_add</span>
                             <span>Crear cuenta</span>
                         </a>
-                        <a href="{{ route('login') }}" class="inline-flex items-center gap-2 neu-btn-primary px-4 py-2 rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-all">
-                            <span class="material-symbols-outlined text-base">lock_open</span>
-                            <span>Iniciar sesión</span>
+                        <a href="{{ route('login') }}" aria-label="Iniciar sesión" title="Iniciar sesión" class="inline-flex items-center justify-center gap-2 neu-btn-primary px-2.5 py-2 sm:px-4 rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-all">
+                            <span class="material-symbols-outlined text-base">person</span>
+                            <span class="hidden sm:inline">Iniciar sesión</span>
                         </a>
                     @endauth
                 @else
-                    <a href="{{ url('/login') }}" class="inline-flex items-center gap-2 neu-btn-primary px-4 py-2 rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-all">
-                        <span class="material-symbols-outlined text-base">lock_open</span>
-                        <span>Acceso Personal</span>
+                    <a href="{{ url('/login') }}" aria-label="Iniciar sesión" title="Iniciar sesión" class="inline-flex items-center justify-center gap-2 neu-btn-primary px-2.5 py-2 sm:px-4 rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-all">
+                        <span class="material-symbols-outlined text-base">person</span>
+                        <span class="hidden sm:inline">Acceso Personal</span>
                     </a>
                 @endif
             </div>
@@ -414,12 +414,12 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                 <!-- Columna 1: Identidad -->
                 <div class="md:col-span-2 space-y-3">
-                    <div class="flex items-center gap-2.5">
+                    <a href="{{ route('public.home') }}" class="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
                         <div class="w-8 h-8 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center neu-raised">
                             <span class="material-symbols-outlined text-xl">inventory_2</span>
                         </div>
                         <span class="font-headline text-lg font-bold text-primary dark:text-surface">SIGA Enterprise</span>
-                    </div>
+                    </a>
                     <p class="font-body text-sm text-on-surface-variant dark:text-inverse-primary max-w-md">
                         Sistema Institucional de Gestión de Activos, Control de Préstamos y Trazabilidad Operativa para Laboratorios y Departamentos Técnicos.
                     </p>
@@ -456,7 +456,7 @@
                         </li>
                         <li class="flex items-center gap-2">
                             <span class="material-symbols-outlined text-sm text-secondary">mail</span>
-                            <span>soporte.activos@institucion.edu</span>
+                            <a href="mailto:prestamo.siga@gmail.com" class="font-mono text-xs font-semibold text-primary underline decoration-transparent underline-offset-2 transition-colors hover:text-secondary hover:decoration-current focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary dark:text-surface">prestamo.siga@gmail.com</a>
                         </li>
                     </ul>
                 </div>

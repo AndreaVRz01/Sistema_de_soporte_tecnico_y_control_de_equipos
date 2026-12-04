@@ -159,7 +159,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight">SIGA Enterprise</span>
+                        <a href="{{ route('public.catalog') }}" class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">SIGA Enterprise</a>
                         <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-mono text-[10px] font-bold uppercase"></span>
                     </div>
                     <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary hidden sm:block">Consola de Operaciones & Control Relacional</p>
