@@ -53,6 +53,7 @@ class User extends Authenticatable
         'registration_status',
         'registration_reviewed_by_id',
         'registration_reviewed_at',
+        'registration_rejection_reason',
     ];
 
     /**

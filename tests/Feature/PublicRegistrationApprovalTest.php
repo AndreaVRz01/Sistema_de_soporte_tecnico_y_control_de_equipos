@@ -1,7 +1,10 @@
 <?php
 
+use App\Models\ActivityLog;
 use App\Models\User;
+use App\Notifications\RegistrationStatusNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 
 uses(RefreshDatabase::class);
 
@@ -15,6 +18,16 @@ function registrationPayload(array $overrides = []): array
         'password' => 'ClaveSegura123!',
         'password_confirmation' => 'ClaveSegura123!',
     ], $overrides);
+}
+
+function pendingRegistration(array $overrides = []): User
+{
+    return User::factory()->create(array_merge([
+        'role' => User::ROLE_USUARIO,
+        'user_type' => User::TYPE_ALUMNO,
+        'status' => 'inactivo',
+        'registration_status' => User::REGISTRATION_PENDING,
+    ], $overrides));
 }
 
 it('requires a student enrollment number and stores public registrations as pending', function (): void {
@@ -117,7 +130,9 @@ it('activates approved accounts and blocks rejected accounts from login', functi
     $rejected = User::where('email', 'rejected@example.test')->firstOrFail();
 
     $this->actingAs($loanManager)
-        ->post(route('users.registrations.reject', $rejected))
+        ->post(route('users.registrations.reject', $rejected), [
+            'rejection_reason' => 'No fue posible validar los datos registrados.',
+        ])
         ->assertRedirect()
         ->assertSessionHas('success');
 
@@ -130,6 +145,174 @@ it('activates approved accounts and blocks rejected accounts from login', functi
     ])->assertSessionHas('error', 'Tu solicitud de registro no fue aprobada. Contacta al área de préstamos para más información.');
 
     $this->assertGuest();
+});
+
+it('filters registration requests and explains the scope of bulk actions', function (): void {
+    $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    pendingRegistration(['name' => 'Ana Alumna']);
+    pendingRegistration(['name' => 'Bruno Docente', 'user_type' => User::TYPE_DOCENTE]);
+
+    $this->actingAs($reviewer)
+        ->get(route('users.registrations.index', ['user_type' => User::TYPE_ALUMNO, 'search' => 'Ana']))
+        ->assertOk()
+        ->assertSee('Ana Alumna')
+        ->assertDontSee('Bruno Docente')
+        ->assertSee('Aprobar todas (1)')
+        ->assertSee('que coincidan con los filtros');
+});
+
+it('approves every pending registration matching the active filters and notifies the applicants', function (): void {
+    Notification::fake();
+    $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $matchingStudent = pendingRegistration(['name' => 'Ana Alumna']);
+    $otherStudent = pendingRegistration(['name' => 'Beatriz Alumna']);
+    $teacher = pendingRegistration([
+        'name' => 'Ana Docente',
+        'user_type' => User::TYPE_DOCENTE,
+    ]);
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.approve-all'), [
+            'user_type' => User::TYPE_ALUMNO,
+            'search' => 'Ana',
+            'expected_count' => 1,
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('success', '1 solicitud aprobada. Se envió la notificación por correo.');
+
+    expect($matchingStudent->fresh()->registration_status)->toBe(User::REGISTRATION_APPROVED)
+        ->and($matchingStudent->fresh()->status)->toBe('activo')
+        ->and($matchingStudent->fresh()->registration_reviewed_by_id)->toBe($reviewer->id)
+        ->and($otherStudent->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING)
+        ->and($teacher->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING);
+
+    expect(ActivityLog::query()
+        ->where('user_id', $reviewer->id)
+        ->where('event', 'usuario.registro_aprobado')
+        ->where('subject_id', $matchingStudent->id)
+        ->exists())->toBeTrue();
+    Notification::assertSentTo($matchingStudent, RegistrationStatusNotification::class);
+    Notification::assertNotSentTo($otherStudent, RegistrationStatusNotification::class);
+});
+
+it('does not execute a bulk approval when the pending count changed after the list loaded', function (): void {
+    Notification::fake();
+    $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = pendingRegistration();
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.approve-all'), ['expected_count' => 0])
+        ->assertRedirect()
+        ->assertSessionHas('error', 'La cantidad de solicitudes cambió. Actualiza la lista y confirma nuevamente.');
+
+    expect($student->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING);
+    Notification::assertNothingSent();
+});
+
+it('rejects selected requests with a stored reason and leaves unselected requests pending', function (): void {
+    Notification::fake();
+    $reviewer = User::factory()->create(['role' => User::ROLE_SUPERVISOR]);
+    $selected = pendingRegistration(['name' => 'Solicitante seleccionado']);
+    $unselected = pendingRegistration(['name' => 'Solicitante no seleccionado']);
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.reject-selected'), [
+            'registration_ids' => [$selected->id],
+            'rejection_reason' => 'La matrícula no coincide con el registro institucional.',
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('success', '1 solicitud rechazada. Se envió la notificación por correo.');
+
+    expect($selected->fresh()->registration_status)->toBe(User::REGISTRATION_REJECTED)
+        ->and($selected->fresh()->registration_rejection_reason)->toBe('La matrícula no coincide con el registro institucional.')
+        ->and($selected->fresh()->status)->toBe('inactivo')
+        ->and($unselected->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING);
+
+    Notification::assertSentTo($selected, RegistrationStatusNotification::class);
+});
+
+it('rejects a selected batch atomically when an id falls outside the active filters', function (): void {
+    Notification::fake();
+    $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = pendingRegistration(['user_type' => User::TYPE_ALUMNO]);
+    $teacher = pendingRegistration(['user_type' => User::TYPE_DOCENTE]);
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.reject-selected'), [
+            'registration_ids' => [$student->id, $teacher->id],
+            'user_type' => User::TYPE_ALUMNO,
+            'rejection_reason' => 'No se pudieron validar los datos.',
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('error');
+
+    expect($student->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING)
+        ->and($teacher->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING);
+    Notification::assertNothingSent();
+});
+
+it('rejects all matching requests with a reason and notifies the applicants', function (): void {
+    Notification::fake();
+    $reviewer = User::factory()->create(['role' => User::ROLE_ENCARGADO_PRESTAMOS]);
+    $student = pendingRegistration(['name' => 'Carlos Alumno']);
+    $teacher = pendingRegistration([
+        'name' => 'Diana Docente',
+        'user_type' => User::TYPE_DOCENTE,
+    ]);
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.reject-all'), [
+            'user_type' => User::TYPE_DOCENTE,
+            'rejection_reason' => 'Falta la información de la facultad.',
+            'expected_count' => 1,
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('success', '1 solicitud rechazada. Se envió la notificación por correo.');
+
+    expect($teacher->fresh()->registration_status)->toBe(User::REGISTRATION_REJECTED)
+        ->and($teacher->fresh()->registration_rejection_reason)->toBe('Falta la información de la facultad.')
+        ->and($student->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING);
+
+    Notification::assertSentTo($teacher, RegistrationStatusNotification::class);
+    Notification::assertNotSentTo($student, RegistrationStatusNotification::class);
+});
+
+it('requires a rejection reason and prevents unauthorized bulk review', function (): void {
+    $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = pendingRegistration();
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.reject', $student))
+        ->assertSessionHasErrors('rejection_reason');
+
+    $requester = User::factory()->create(['role' => User::ROLE_USUARIO]);
+    $this->actingAs($requester)
+        ->post(route('users.registrations.approve-all'))
+        ->assertForbidden();
+
+    expect($student->fresh()->registration_status)->toBe(User::REGISTRATION_PENDING);
+});
+
+it('resends registration instructions to eligible pending users only', function (): void {
+    Notification::fake();
+    $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $student = pendingRegistration();
+    $staff = pendingRegistration([
+        'role' => User::ROLE_ADMIN,
+        'user_type' => User::TYPE_ADMINISTRATIVO,
+    ]);
+
+    $this->actingAs($reviewer)
+        ->post(route('users.registrations.resend-link', $student))
+        ->assertRedirect()
+        ->assertSessionHas('success');
+
+    $this->post(route('users.registrations.resend-link', $staff))
+        ->assertRedirect()
+        ->assertSessionHas('error');
+
+    Notification::assertSentTo($student, RegistrationStatusNotification::class);
+    Notification::assertNotSentTo($staff, RegistrationStatusNotification::class);
 });
 
 it('requires an approved requester account to place a public loan request', function (): void {

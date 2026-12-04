@@ -82,6 +82,30 @@
   border: 1px solid rgba(0, 0, 0, 0.6);
 }
 
+.registration-type-filter {
+  color-scheme: light;
+}
+
+.registration-type-filter option {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.dark .registration-type-filter {
+  color-scheme: dark;
+}
+
+.dark .registration-type-filter option {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.dark .registration-type-filter option:checked,
+.dark .registration-type-filter option:hover {
+  background-color: var(--color-secondary-container);
+  color: var(--color-primary);
+}
+
 /* Botón Mecánico Táctil Base */
 .neu-btn {
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);

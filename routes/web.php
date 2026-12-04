@@ -69,6 +69,10 @@ Route::middleware('auth')->group(function () {
     Route::prefix('solicitudes-cuenta')->name('users.registrations.')
         ->middleware('role:admin,supervisor,encargado_prestamos')->group(function () {
             Route::get('/', [UserController::class, 'registrations'])->name('index');
+            Route::post('/aprobar-todos', [UserController::class, 'approveAllRegistrations'])->name('approve-all');
+            Route::post('/rechazar-seleccionados', [UserController::class, 'rejectSelectedRegistrations'])->name('reject-selected');
+            Route::post('/rechazar-todos', [UserController::class, 'rejectAllRegistrations'])->name('reject-all');
+            Route::post('/{user}/reenviar-enlace', [UserController::class, 'resendRegistrationLink'])->name('resend-link');
             Route::post('/{user}/aprobar', [UserController::class, 'approveRegistration'])->name('approve');
             Route::post('/{user}/rechazar', [UserController::class, 'rejectRegistration'])->name('reject');
         });

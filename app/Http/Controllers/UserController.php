@@ -3,15 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\RegistrationStatusNotification;
 use App\Services\AuditService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class UserController extends Controller
 {
@@ -77,15 +81,181 @@ class UserController extends Controller
         return view('private.users.index', compact('users', 'counts', 'permissionsMatrix'));
     }
 
-    public function registrations(): View
+    public function registrations(Request $request): View
     {
-        $pendingRegistrations = User::query()
-            ->where('registration_status', User::REGISTRATION_PENDING)
-            ->where('role', User::ROLE_USUARIO)
-            ->oldest()
+        $filters = $this->validateRegistrationFilters($request);
+        $query = $this->pendingRegistrationsQuery($filters);
+        $filteredCount = (clone $query)->count();
+        $pendingRegistrations = $query
+            ->oldest('created_at')
             ->paginate(15);
 
-        return view('private.users.registrations', compact('pendingRegistrations'));
+        return view('private.users.registrations', compact('pendingRegistrations', 'filteredCount'));
+    }
+
+    public function approveAllRegistrations(Request $request): RedirectResponse
+    {
+        $filters = $this->validateRegistrationFilters($request);
+        $validated = $request->validate([
+            'expected_count' => ['required', 'integer', 'min:0'],
+        ]);
+        $registrations = DB::transaction(function () use ($request, $filters, $validated) {
+            $registrations = $this->pendingRegistrationsQuery($filters)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+
+            if ($registrations->count() !== (int) $validated['expected_count']) {
+                return null;
+            }
+
+            foreach ($registrations as $registration) {
+                $this->applyRegistrationDecision($request->user(), $registration, User::REGISTRATION_APPROVED);
+            }
+
+            return $registrations;
+        });
+
+        if ($registrations === null) {
+            return back()->with('error', 'La cantidad de solicitudes cambió. Actualiza la lista y confirma nuevamente.');
+        }
+
+        if ($registrations->isEmpty()) {
+            return back()->with('error', 'No hay solicitudes pendientes que coincidan con los filtros actuales.');
+        }
+
+        $failedEmails = $this->notifyRegistrationChanges($registrations, User::REGISTRATION_APPROVED);
+
+        return $this->registrationReviewRedirectResponse(
+            $registrations->count(),
+            User::REGISTRATION_APPROVED,
+            $failedEmails
+        );
+    }
+
+    public function rejectSelectedRegistrations(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'registration_ids' => ['required', 'array', 'min:1', 'max:100'],
+            'registration_ids.*' => ['required', 'integer', 'distinct'],
+            'rejection_reason' => ['required', 'string', 'max:1000'],
+            'user_type' => ['nullable', Rule::in([User::TYPE_ALUMNO, User::TYPE_DOCENTE])],
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
+        $filters = $this->registrationFilters($validated);
+        $registrationIds = array_map('intval', $validated['registration_ids']);
+        $reason = trim($validated['rejection_reason']);
+
+        $registrations = DB::transaction(function () use ($request, $filters, $registrationIds, $reason) {
+            $registrations = $this->pendingRegistrationsQuery($filters)
+                ->whereIn('id', $registrationIds)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+
+            if ($registrations->count() !== count($registrationIds)) {
+                return null;
+            }
+
+            foreach ($registrations as $registration) {
+                $this->applyRegistrationDecision(
+                    $request->user(),
+                    $registration,
+                    User::REGISTRATION_REJECTED,
+                    $reason
+                );
+            }
+
+            return $registrations;
+        });
+
+        if ($registrations === null) {
+            return back()->with('error', 'Una o más solicitudes seleccionadas ya no están pendientes o no coinciden con los filtros.');
+        }
+
+        $failedEmails = $this->notifyRegistrationChanges($registrations, User::REGISTRATION_REJECTED, $reason);
+
+        return $this->registrationReviewRedirectResponse(
+            $registrations->count(),
+            User::REGISTRATION_REJECTED,
+            $failedEmails
+        );
+    }
+
+    public function rejectAllRegistrations(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'rejection_reason' => ['required', 'string', 'max:1000'],
+            'expected_count' => ['required', 'integer', 'min:0'],
+            'user_type' => ['nullable', Rule::in([User::TYPE_ALUMNO, User::TYPE_DOCENTE])],
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
+        $filters = $this->registrationFilters($validated);
+        $reason = trim($validated['rejection_reason']);
+
+        $registrations = DB::transaction(function () use ($request, $filters, $reason, $validated) {
+            $registrations = $this->pendingRegistrationsQuery($filters)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+
+            if ($registrations->count() !== (int) $validated['expected_count']) {
+                return null;
+            }
+
+            foreach ($registrations as $registration) {
+                $this->applyRegistrationDecision(
+                    $request->user(),
+                    $registration,
+                    User::REGISTRATION_REJECTED,
+                    $reason
+                );
+            }
+
+            return $registrations;
+        });
+
+        if ($registrations === null) {
+            return back()->with('error', 'La cantidad de solicitudes cambió. Actualiza la lista y confirma nuevamente.');
+        }
+
+        if ($registrations->isEmpty()) {
+            return back()->with('error', 'No hay solicitudes pendientes que coincidan con los filtros actuales.');
+        }
+
+        $failedEmails = $this->notifyRegistrationChanges($registrations, User::REGISTRATION_REJECTED, $reason);
+
+        return $this->registrationReviewRedirectResponse(
+            $registrations->count(),
+            User::REGISTRATION_REJECTED,
+            $failedEmails
+        );
+    }
+
+    public function resendRegistrationLink(Request $request, User $user): RedirectResponse
+    {
+        if (!$this->isReviewableRegistration($user) || $user->registration_status !== User::REGISTRATION_PENDING) {
+            return back()->with('error', 'Solo se pueden reenviar instrucciones a solicitudes pendientes de alumnos o docentes.');
+        }
+
+        if (!$this->sendRegistrationStatusNotification($user, User::REGISTRATION_PENDING)) {
+            return back()->with('error', 'No se pudo enviar el correo. Verifica la configuración de correo e inténtalo de nuevo.');
+        }
+
+        app(\App\Services\ActivityLogService::class)->record(
+            $request->user(),
+            'usuario.registro_correo_reenviado',
+            $user
+        );
+        AuditService::log(
+            'User',
+            $user->id,
+            'REGISTRO_CORREO_REENVIADO',
+            "Se reenviaron instrucciones de registro a {$user->email}",
+            ['reviewer_id' => $request->user()->id]
+        );
+
+        return back()->with('success', "Se reenviaron las instrucciones a {$user->email}.");
     }
 
     public function approveRegistration(Request $request, User $user): RedirectResponse
@@ -95,61 +265,180 @@ class UserController extends Controller
 
     public function rejectRegistration(Request $request, User $user): RedirectResponse
     {
-        return $this->reviewRegistration($request, $user, User::REGISTRATION_REJECTED);
+        $validated = $request->validate([
+            'rejection_reason' => ['required', 'string', 'max:1000'],
+        ]);
+
+        return $this->reviewRegistration(
+            $request,
+            $user,
+            User::REGISTRATION_REJECTED,
+            trim($validated['rejection_reason'])
+        );
     }
 
-    private function reviewRegistration(Request $request, User $user, string $decision): RedirectResponse
+    private function reviewRegistration(
+        Request $request,
+        User $user,
+        string $decision,
+        ?string $reason = null
+    ): RedirectResponse
     {
-        $reviewed = DB::transaction(function () use ($request, $user, $decision): bool {
+        $registration = DB::transaction(function () use ($request, $user, $decision, $reason): ?User {
             $registration = User::query()->lockForUpdate()->findOrFail($user->id);
 
-            if (
-                $registration->role !== User::ROLE_USUARIO
-                || $registration->registration_status !== User::REGISTRATION_PENDING
-            ) {
-                return false;
+            if (!$this->isReviewableRegistration($registration)
+                || $registration->registration_status !== User::REGISTRATION_PENDING) {
+                return null;
             }
 
-            $registration->update([
-                'registration_status' => $decision,
-                'status' => $decision === User::REGISTRATION_APPROVED ? 'activo' : 'inactivo',
-                'registration_reviewed_by_id' => $request->user()->id,
-                'registration_reviewed_at' => now(),
-            ]);
+            $this->applyRegistrationDecision($request->user(), $registration, $decision, $reason);
 
-            $event = $decision === User::REGISTRATION_APPROVED
-                ? 'usuario.registro_aprobado'
-                : 'usuario.registro_rechazado';
-            $action = $decision === User::REGISTRATION_APPROVED
-                ? 'REGISTRO_APROBADO'
-                : 'REGISTRO_RECHAZADO';
-
-            app(\App\Services\ActivityLogService::class)->record(
-                $request->user(),
-                $event,
-                $registration,
-                ['decision' => $decision]
-            );
-            AuditService::log(
-                'User',
-                $registration->id,
-                $action,
-                "Registro {$decision} para {$registration->name} por {$request->user()->name}",
-                ['decision' => $decision, 'reviewer_id' => $request->user()->id]
-            );
-
-            return true;
+            return $registration;
         });
 
-        if (!$reviewed) {
+        if ($registration === null) {
             return back()->with('error', 'Esta solicitud ya fue atendida o no corresponde a una cuenta solicitante.');
         }
 
-        $message = $decision === User::REGISTRATION_APPROVED
-            ? 'La cuenta fue aprobada y ya puede iniciar sesión.'
-            : 'La solicitud fue rechazada; la cuenta no podrá iniciar sesión.';
+        $failedEmails = $this->notifyRegistrationChanges(collect([$registration]), $decision, $reason);
 
-        return back()->with('success', $message);
+        return $this->registrationReviewRedirectResponse(1, $decision, $failedEmails);
+    }
+
+    private function validateRegistrationFilters(Request $request): array
+    {
+        return $this->registrationFilters($request->validate([
+            'user_type' => ['nullable', Rule::in([User::TYPE_ALUMNO, User::TYPE_DOCENTE])],
+            'search' => ['nullable', 'string', 'max:100'],
+        ]));
+    }
+
+    private function registrationFilters(array $values): array
+    {
+        return [
+            'user_type' => $values['user_type'] ?? null,
+            'search' => trim((string) ($values['search'] ?? '')),
+        ];
+    }
+
+    private function pendingRegistrationsQuery(array $filters): Builder
+    {
+        $query = User::query()
+            ->where('registration_status', User::REGISTRATION_PENDING)
+            ->where('role', User::ROLE_USUARIO)
+            ->whereIn('user_type', [User::TYPE_ALUMNO, User::TYPE_DOCENTE]);
+
+        if ($filters['user_type']) {
+            $query->where('user_type', $filters['user_type']);
+        }
+
+        if ($filters['search'] !== '') {
+            $search = $filters['search'];
+            $query->where(function (Builder $query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('institutional_id', 'like', "%{$search}%")
+                    ->orWhere('career_or_department', 'like', "%{$search}%");
+            });
+        }
+
+        return $query;
+    }
+
+    private function isReviewableRegistration(User $user): bool
+    {
+        return $user->role === User::ROLE_USUARIO
+            && in_array($user->user_type, [User::TYPE_ALUMNO, User::TYPE_DOCENTE], true);
+    }
+
+    private function applyRegistrationDecision(
+        User $reviewer,
+        User $registration,
+        string $decision,
+        ?string $reason = null
+    ): void {
+        $registration->update([
+            'registration_status' => $decision,
+            'status' => $decision === User::REGISTRATION_APPROVED ? 'activo' : 'inactivo',
+            'registration_reviewed_by_id' => $reviewer->id,
+            'registration_reviewed_at' => now(),
+            'registration_rejection_reason' => $decision === User::REGISTRATION_REJECTED ? $reason : null,
+        ]);
+
+        $event = $decision === User::REGISTRATION_APPROVED
+            ? 'usuario.registro_aprobado'
+            : 'usuario.registro_rechazado';
+        $action = $decision === User::REGISTRATION_APPROVED
+            ? 'REGISTRO_APROBADO'
+            : 'REGISTRO_RECHAZADO';
+        $metadata = array_filter([
+            'decision' => $decision,
+            'reviewer_id' => $reviewer->id,
+            'rejection_reason' => $decision === User::REGISTRATION_REJECTED ? $reason : null,
+        ], fn ($value) => $value !== null);
+
+        app(\App\Services\ActivityLogService::class)->record(
+            $reviewer,
+            $event,
+            $registration,
+            $metadata
+        );
+        AuditService::log(
+            'User',
+            $registration->id,
+            $action,
+            "Registro {$decision} para {$registration->name} por {$reviewer->name}",
+            $metadata
+        );
+    }
+
+    private function notifyRegistrationChanges(iterable $registrations, string $decision, ?string $reason = null): int
+    {
+        $failedEmails = 0;
+        foreach ($registrations as $registration) {
+            if (!$this->sendRegistrationStatusNotification($registration, $decision, $reason)) {
+                $failedEmails++;
+            }
+        }
+
+        return $failedEmails;
+    }
+
+    private function sendRegistrationStatusNotification(
+        User $registration,
+        string $decision,
+        ?string $reason = null
+    ): bool {
+        try {
+            $registration->notify(new RegistrationStatusNotification($decision, $reason));
+        } catch (TransportExceptionInterface $exception) {
+            Log::error('No se pudo enviar una notificación de registro.', [
+                'registration_id' => $registration->id,
+                'exception' => $exception->getMessage(),
+            ]);
+
+            return false;
+        }
+
+        return true;
+    }
+
+    private function registrationReviewRedirectResponse(int $count, string $decision, int $failedEmails): RedirectResponse
+    {
+        $statusLabel = $decision === User::REGISTRATION_APPROVED
+            ? ($count === 1 ? 'aprobada' : 'aprobadas')
+            : ($count === 1 ? 'rechazada' : 'rechazadas');
+        $message = "{$count} " . ($count === 1 ? 'solicitud' : 'solicitudes') . " {$statusLabel}.";
+
+        if ($failedEmails > 0) {
+            $message .= " No se pudo enviar el correo de notificación a {$failedEmails} " .
+                ($failedEmails === 1 ? 'persona' : 'personas') . '. La decisión quedó guardada; revisa el registro de correo.';
+        } else {
+            $message .= ' Se envió la notificación por correo.';
+        }
+
+        return back()->with($failedEmails > 0 ? 'error' : 'success', $message);
     }
 
     /**
