@@ -13,10 +13,10 @@
     </div>
 
     <div class="flex items-center gap-2">
-        <a href="#matriz-permisos" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5 hover:text-primary transition-all">
+        <button type="button" aria-haspopup="dialog" aria-controls="permissionsMatrixModal" aria-expanded="false" onclick="openPermissionsMatrixModal()" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5 hover:text-primary transition-all cursor-pointer">
             <span class="material-symbols-outlined text-base">vpn_key</span>
-            <span>Matriz de Privilegios</span>
-        </a>
+            <span>Matriz de Privilegios RBAC</span>
+        </button>
         <button type="button" onclick="openCreateUserModal()" class="neu-btn-primary px-4 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
             <span class="material-symbols-outlined text-base">person_add</span>
             <span>+ Registrar Personal Operativo</span>
@@ -55,21 +55,22 @@
 
     <!-- Filtros de Búsqueda de Usuarios -->
     <div class="neu-raised rounded-2xl p-4">
-        <form method="GET" action="{{ route('users.index') }}" data-ajax-filter data-filter-target="#filter-results" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <form method="GET" action="{{ route('users.index') }}" data-ajax-filter data-filter-target="#filter-results" class="grid grid-cols-1 gap-3 items-center sm:grid-cols-2 xl:grid-cols-12">
             
-            <div class="sm:col-span-5 neu-inset rounded-xl flex items-center px-3 py-1.5">
+            <div class="sm:col-span-2 xl:col-span-4 neu-inset rounded-xl flex items-center px-3 py-1.5">
                 <span class="material-symbols-outlined text-secondary mr-2 text-lg">search</span>
                 <input 
                     type="text" 
                     name="search" 
                     value="{{ request('search') }}" 
                     placeholder="Nombre, correo, matrícula/empleado..." 
+                    aria-label="Buscar usuarios"
                     class="w-full bg-transparent border-0 font-body text-xs text-on-surface focus:outline-none focus:ring-0 placeholder:text-outline p-0"
                 />
             </div>
 
-            <div class="sm:col-span-3">
-                <select name="role" class="neu-inset w-full px-3 py-1.5 rounded-xl font-body text-xs text-on-surface border-0 focus:ring-1 focus:ring-secondary">
+            <div class="sm:col-span-1 xl:col-span-2">
+                <select name="role" aria-label="Filtrar por rol" class="neu-inset w-full px-3 py-1.5 rounded-xl font-body text-xs text-on-surface border-0 focus:ring-1 focus:ring-secondary">
                     <option value="">Todos los Roles</option>
                     <option value="admin" {{ request('role') === 'admin' ? 'selected' : '' }}>Administrador</option>
                     <option value="supervisor" {{ request('role') === 'supervisor' ? 'selected' : '' }}>Supervisor</option>
@@ -80,8 +81,17 @@
                 </select>
             </div>
 
-            <div class="sm:col-span-2">
-                <select name="status" class="neu-inset w-full px-3 py-1.5 rounded-xl font-body text-xs text-on-surface border-0 focus:ring-1 focus:ring-secondary">
+            <div class="sm:col-span-1 xl:col-span-2">
+                <select name="user_type" aria-label="Filtrar por tipo de usuario" class="neu-inset w-full px-3 py-1.5 rounded-xl font-body text-xs text-on-surface border-0 focus:ring-1 focus:ring-secondary">
+                    <option value="">Todos los tipos</option>
+                    <option value="alumno" {{ request('user_type') === 'alumno' ? 'selected' : '' }}>Alumnos</option>
+                    <option value="docente" {{ request('user_type') === 'docente' ? 'selected' : '' }}>Docentes</option>
+                    <option value="administrativo" {{ request('user_type') === 'administrativo' ? 'selected' : '' }}>Personal administrativo</option>
+                </select>
+            </div>
+
+            <div class="sm:col-span-1 xl:col-span-2">
+                <select name="status" aria-label="Filtrar por estado" class="neu-inset w-full px-3 py-1.5 rounded-xl font-body text-xs text-on-surface border-0 focus:ring-1 focus:ring-secondary">
                     <option value="">Cualquier Estado</option>
                     <option value="activo" {{ request('status') === 'activo' ? 'selected' : '' }}>Activo</option>
                     <option value="inactivo" {{ request('status') === 'inactivo' ? 'selected' : '' }}>Inactivo</option>
@@ -89,7 +99,7 @@
                 </select>
             </div>
 
-            <div class="sm:col-span-2 flex items-center gap-2">
+            <div class="sm:col-span-1 xl:col-span-2 flex items-center gap-2">
                 <button type="submit" class="w-full neu-btn-primary py-1.5 px-3 rounded-xl font-headline text-xs font-semibold">
                     Filtrar
                 </button>
@@ -112,7 +122,7 @@
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">No. Identificación</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Rol Asignado</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Carrera / Área</th>
-                        <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Advertencias</th>
+                        <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Advertencias · Comunidad</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Estado Operativo</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase text-right">Acciones</th>
                     </tr>
@@ -121,12 +131,24 @@
                     @forelse ($users as $user)
                         @php
                             $isCurrentUser = (int) $user->id === (int) Auth::id();
-                            $warningBadge = $user->warningStatusBadge();
-                            if ($warningBadge['blocked'] || $warningBadge['count'] >= 4) {
+                            $isSanctionEligible = $user->canReceiveSanctions();
+                            $warningBadge = $isSanctionEligible ? $user->warningStatusBadge() : null;
+                            $userTypeLabel = match ($user->user_type) {
+                                \App\Models\User::TYPE_ALUMNO => 'Alumno',
+                                \App\Models\User::TYPE_DOCENTE => 'Docente',
+                                \App\Models\User::TYPE_ADMINISTRATIVO => 'Administrativo',
+                                default => ucfirst((string) $user->user_type),
+                            };
+                            $userTypeBadgeClasses = match ($user->user_type) {
+                                \App\Models\User::TYPE_ALUMNO => 'siga-badge-yellow',
+                                \App\Models\User::TYPE_DOCENTE => 'siga-badge-green',
+                                default => 'siga-badge-gray',
+                            };
+                            if ($warningBadge && ($warningBadge['blocked'] || $warningBadge['count'] >= 4)) {
                                 $warningBadgeClasses = 'siga-badge-red';
-                            } elseif ($warningBadge['count'] >= 2) {
+                            } elseif ($warningBadge && $warningBadge['count'] >= 2) {
                                 $warningBadgeClasses = 'siga-badge-orange';
-                            } elseif ($warningBadge['count'] === 1) {
+                            } elseif ($warningBadge && $warningBadge['count'] === 1) {
                                 $warningBadgeClasses = 'siga-badge-yellow';
                             } else {
                                 $warningBadgeClasses = 'siga-badge-gray';
@@ -161,7 +183,7 @@
                             <!-- Identificación -->
                             <td class="p-3.5">
                                 <span class="font-mono font-bold text-primary dark:text-surface block">{{ $user->institutional_id }}</span>
-                                <span class="font-mono text-[10px] text-outline capitalize">{{ $user->user_type }}</span>
+                                <span class="mt-1 inline-flex rounded-full px-2 py-0.5 font-mono text-[9px] font-bold uppercase {{ $userTypeBadgeClasses }}">{{ $userTypeLabel }}</span>
                             </td>
 
                             <!-- Rol -->
@@ -178,16 +200,20 @@
 
                             <!-- Advertencias -->
                             <td class="p-3.5">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold {{ $warningBadgeClasses }}">
-                                    @if ($warningBadge['blocked'])
-                                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
-                                    @elseif ($warningBadge['count'] >= 2)
-                                        <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
-                                    @elseif ($warningBadge['count'] === 1)
-                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-600"></span>
-                                    @endif
-                                    {{ $warningBadge['label'] }}
-                                </span>
+                                @if ($warningBadge)
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold {{ $warningBadgeClasses }}">
+                                        @if ($warningBadge['blocked'])
+                                            <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        @elseif ($warningBadge['count'] >= 2)
+                                            <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
+                                        @elseif ($warningBadge['count'] === 1)
+                                            <span class="w-1.5 h-1.5 rounded-full bg-yellow-600"></span>
+                                        @endif
+                                        {{ $warningBadge['label'] }}
+                                    </span>
+                                @else
+                                    <span class="text-outline" title="No aplica al personal administrativo" aria-label="No aplica">—</span>
+                                @endif
                             </td>
 
                             <!-- Estado -->
@@ -216,7 +242,7 @@
                                             <span>Tu cuenta</span>
                                         </span>
                                     @else
-                                        @if ($warningBadge['blocked'])
+                                        @if ($isSanctionEligible && $warningBadge['blocked'])
                                             <button type="button"
                                                 onclick="openUnlockUserFromUsersModal({{ $user->id }}, @js($user->name), @js($warningBadge['label']))"
                                                 class="neu-btn-secondary px-2 py-1 rounded-lg font-mono text-[10px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer"
@@ -264,45 +290,65 @@
         @endif
     </div>
 
-    <!-- Matriz de Privilegios por Rol (RBAC) -->
-    <div id="matriz-permisos" class="neu-raised rounded-2xl p-6 space-y-4">
-        <div class="flex items-center gap-2 pb-3 border-b border-outline-variant/30">
-            <span class="material-symbols-outlined text-secondary text-xl">security</span>
-            <h3 class="font-headline text-base font-bold text-primary dark:text-surface">
-                Matriz Institucional de Privilegios por Rol (RBAC)
-            </h3>
+</div>
+
+<!-- Modal: Matriz Institucional de Privilegios por Rol -->
+<div id="permissionsMatrixModal" data-dismissible-modal class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-primary/60 p-3 backdrop-blur-xs sm:p-6" role="dialog" aria-modal="true" aria-labelledby="permissionsMatrixTitle" aria-describedby="permissionsMatrixDescription">
+    <div class="neu-raised flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-outline-variant/40 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 border-b border-outline-variant/30 p-4 sm:p-6">
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined mt-0.5 text-secondary text-2xl" aria-hidden="true">security</span>
+                <div>
+                    <h2 id="permissionsMatrixTitle" class="font-headline text-base font-bold text-primary dark:text-surface sm:text-lg">
+                        Matriz Institucional de Privilegios por Rol (RBAC)
+                    </h2>
+                    <p id="permissionsMatrixDescription" class="mt-1 font-body text-xs text-on-surface-variant dark:text-inverse-primary">
+                        Permisos de acceso por rol operativo. Desliza horizontalmente para consultar todas las capacidades.
+                    </p>
+                </div>
+            </div>
+            <button type="button" data-modal-close onclick="closePermissionsMatrixModal()" aria-label="Cerrar matriz de privilegios" class="neu-btn-secondary flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-outline hover:text-primary">
+                <span class="material-symbols-outlined">close</span>
+            </button>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-center font-mono text-xs border-collapse">
-                <thead>
-                    <tr class="bg-surface-container-low border-b border-outline-variant/30">
-                        <th class="p-2.5 text-left text-secondary font-bold">Rol Operativo</th>
-                        <th class="p-2.5 text-secondary">Dashboard</th>
-                        <th class="p-2.5 text-secondary">Activos CRUD</th>
-                        <th class="p-2.5 text-secondary">Préstamos</th>
-                        <th class="p-2.5 text-secondary">Tickets</th>
-                        <th class="p-2.5 text-secondary">Baja Lógica</th>
-                        <th class="p-2.5 text-secondary">Bitácora Forense</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-outline-variant/20">
-                    @foreach ($permissionsMatrix as $rKey => $pms)
-                        <tr>
-                            <td class="p-2.5 text-left font-bold text-primary capitalize">{{ str_replace('_', ' ', $rKey) }}</td>
-                            <td class="p-2.5">{!! $pms['dashboard'] ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-outline">✗</span>' !!}</td>
-                            <td class="p-2.5">{!! $pms['activos'] ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-outline">✗</span>' !!}</td>
-                            <td class="p-2.5">{!! $pms['prestamos'] ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-outline">✗</span>' !!}</td>
-                            <td class="p-2.5">{!! $pms['tickets'] ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-outline">✗</span>' !!}</td>
-                            <td class="p-2.5">{!! $pms['baja'] ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-outline">✗</span>' !!}</td>
-                            <td class="p-2.5">{!! $pms['bitacora'] ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-outline">✗</span>' !!}</td>
+        <div class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+            <div class="overflow-x-auto rounded-xl border border-outline-variant/30">
+                <table class="w-full min-w-[760px] border-collapse text-center font-mono text-xs">
+                    <thead>
+                        <tr class="border-b border-outline-variant/30 bg-surface-container-low dark:bg-primary/60">
+                            <th scope="col" class="p-3 text-left font-bold text-secondary dark:text-secondary-fixed">Rol Operativo</th>
+                            <th scope="col" class="p-3 font-bold text-secondary dark:text-secondary-fixed">Dashboard</th>
+                            <th scope="col" class="p-3 font-bold text-secondary dark:text-secondary-fixed">Activos CRUD</th>
+                            <th scope="col" class="p-3 font-bold text-secondary dark:text-secondary-fixed">Préstamos</th>
+                            <th scope="col" class="p-3 font-bold text-secondary dark:text-secondary-fixed">Tickets</th>
+                            <th scope="col" class="p-3 font-bold text-secondary dark:text-secondary-fixed">Baja Lógica</th>
+                            <th scope="col" class="p-3 font-bold text-secondary dark:text-secondary-fixed">Bitácora Forense</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/20">
+                        @foreach ($permissionsMatrix as $rKey => $pms)
+                            <tr class="hover:bg-surface-container-low/70 dark:hover:bg-primary/50">
+                                <th scope="row" class="whitespace-nowrap p-3 text-left font-bold text-primary dark:text-surface capitalize">{{ str_replace('_', ' ', $rKey) }}</th>
+                                <td class="p-3">{!! $pms['dashboard'] ? '<span role="img" class="font-bold text-emerald-700 dark:text-emerald-400" aria-label="Con acceso">✓</span>' : '<span role="img" class="text-outline" aria-label="Sin acceso">—</span>' !!}</td>
+                                <td class="p-3">{!! $pms['activos'] ? '<span role="img" class="font-bold text-emerald-700 dark:text-emerald-400" aria-label="Con acceso">✓</span>' : '<span role="img" class="text-outline" aria-label="Sin acceso">—</span>' !!}</td>
+                                <td class="p-3">{!! $pms['prestamos'] ? '<span role="img" class="font-bold text-emerald-700 dark:text-emerald-400" aria-label="Con acceso">✓</span>' : '<span role="img" class="text-outline" aria-label="Sin acceso">—</span>' !!}</td>
+                                <td class="p-3">{!! $pms['tickets'] ? '<span role="img" class="font-bold text-emerald-700 dark:text-emerald-400" aria-label="Con acceso">✓</span>' : '<span role="img" class="text-outline" aria-label="Sin acceso">—</span>' !!}</td>
+                                <td class="p-3">{!! $pms['baja'] ? '<span role="img" class="font-bold text-emerald-700 dark:text-emerald-400" aria-label="Con acceso">✓</span>' : '<span role="img" class="text-outline" aria-label="Sin acceso">—</span>' !!}</td>
+                                <td class="p-3">{!! $pms['bitacora'] ? '<span role="img" class="font-bold text-emerald-700 dark:text-emerald-400" aria-label="Con acceso">✓</span>' : '<span role="img" class="text-outline" aria-label="Sin acceso">—</span>' !!}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="flex justify-end border-t border-outline-variant/30 p-4 sm:px-6">
+            <button type="button" data-modal-close onclick="closePermissionsMatrixModal()" class="neu-btn-secondary rounded-xl px-4 py-2 font-mono text-xs font-bold text-outline">
+                Cerrar
+            </button>
         </div>
     </div>
-
 </div>
 
 <!-- ========================================================================= -->
@@ -438,6 +484,70 @@
 </div>
 
 <script>
+    let permissionsMatrixTrigger = null;
+    let permissionsMatrixScrollPosition = 0;
+    let permissionsMatrixMainScrollPosition = 0;
+    let permissionsMatrixBodyStyles = null;
+    let permissionsMatrixMainStyles = null;
+
+    function openPermissionsMatrixModal() {
+        const modal = document.getElementById('permissionsMatrixModal');
+        if (!modal || !modal.classList.contains('hidden')) return;
+
+        const body = document.body;
+        const main = document.getElementById('private-main');
+        permissionsMatrixTrigger = document.activeElement;
+        permissionsMatrixScrollPosition = window.scrollY;
+        permissionsMatrixMainScrollPosition = main?.scrollTop || 0;
+        permissionsMatrixBodyStyles = {
+            position: body.style.position,
+            top: body.style.top,
+            width: body.style.width,
+            overflow: body.style.overflow,
+        };
+        if (main) {
+            permissionsMatrixMainStyles = {
+                overflow: main.style.overflow,
+                overflowX: main.style.overflowX,
+                overflowY: main.style.overflowY,
+            };
+            main.style.overflow = 'hidden';
+        }
+        body.style.position = 'fixed';
+        body.style.top = `-${permissionsMatrixScrollPosition}px`;
+        body.style.width = '100%';
+        body.style.overflow = 'hidden';
+        modal.classList.remove('hidden');
+        permissionsMatrixTrigger?.setAttribute('aria-expanded', 'true');
+        modal.querySelector('[data-modal-close]')?.focus();
+    }
+
+    function closePermissionsMatrixModal() {
+        const modal = document.getElementById('permissionsMatrixModal');
+        if (!modal || modal.classList.contains('hidden')) return;
+
+        modal.classList.add('hidden');
+        if (permissionsMatrixBodyStyles) {
+            document.body.style.position = permissionsMatrixBodyStyles.position;
+            document.body.style.top = permissionsMatrixBodyStyles.top;
+            document.body.style.width = permissionsMatrixBodyStyles.width;
+            document.body.style.overflow = permissionsMatrixBodyStyles.overflow;
+        }
+        const main = document.getElementById('private-main');
+        if (main && permissionsMatrixMainStyles) {
+            main.style.overflow = permissionsMatrixMainStyles.overflow;
+            main.style.overflowX = permissionsMatrixMainStyles.overflowX;
+            main.style.overflowY = permissionsMatrixMainStyles.overflowY;
+            main.scrollTop = permissionsMatrixMainScrollPosition;
+        }
+        window.scrollTo(0, permissionsMatrixScrollPosition);
+        permissionsMatrixTrigger?.setAttribute('aria-expanded', 'false');
+        permissionsMatrixTrigger?.focus();
+        permissionsMatrixTrigger = null;
+        permissionsMatrixBodyStyles = null;
+        permissionsMatrixMainStyles = null;
+    }
+
     function openCreateUserModal() {
         document.getElementById('modalCreateUser').classList.remove('hidden');
     }
