@@ -283,9 +283,9 @@ La carpeta `docs/stitch_asset_loan_maintenance_system/` contiene la suite comple
 | `tactile_enterprise_asset_control/` | `DESIGN.md` | Especificación técnica original del sistema de diseño (Design Tokens YAML + Guía de Estilo). |
 | `dashboard_principal_neum_rfico/` | `code.html` | Panel principal con KPIs de inventario, equipos prestados, cola de mantenimiento y telemetría. |
 | `portal_p_blico_y_cat_logo_de_equipos/` | `code.html` | Portal web público con catálogo filtrable de equipos disponibles para préstamo estudiantil/docente. |
-| `control_de_activos_y_pr_stamos_crud/` | `code.html` | Gestión CRUD de activos: altas con seriales, códigos de barra, categorías y modales de edición. |
+| `control_de_activos_y_pr_stamos_crud/` | `code.html` | Gestión CRUD de activos y acceso al inventario privado de refacciones con existencias y movimientos. |
 | `control_detallado_de_pr_stamos_y_devoluciones/` | `code.html` | Registro de préstamos activos, fechas límite, checklist de condiciones de entrega y alertas de retraso. |
-| `tickets_y_servicios_de_mantenimiento/` | `code.html` | Sistema de tickets de servicio técnico: asignación a técnicos, diagnósticos, repuestos y prioridades. |
+| `tickets_y_servicios_de_mantenimiento/` | `code.html` | Sistema de tickets de servicio técnico: solicitudes de refacciones, autorización de surtido y descuento auditable de stock. |
 | `administraci_n_de_usuarios_roles_y_permisos/` | `code.html` | Gestión de usuarios, asignación de roles (Admin, Técnico, Solicitante) y permisos granulares. |
 | `bit_cora_y_auditor_a_de_movimientos_en_tiempo_real/` | `code.html` | Registro cronológico en vivo de acciones, préstamos y modificaciones vía WebSockets. |
 | `bit_cora_con_modal_de_exportaci_n_y_reporte_forense_avanzado/` | `code.html` | Auditoría avanzada con modal de exportación (CSV, PDF, JSON) y sellos de verificación criptográfica. |

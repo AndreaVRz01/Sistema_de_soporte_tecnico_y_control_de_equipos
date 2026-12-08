@@ -71,6 +71,11 @@ class Incident extends Model
         return $this->hasMany(IncidentComment::class);
     }
 
+    public function solicitudesRefacciones(): HasMany
+    {
+        return $this->hasMany(SolicitudRefaccion::class);
+    }
+
     public function sanctions(): HasMany
     {
         return $this->hasMany(Sanction::class);

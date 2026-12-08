@@ -34,6 +34,7 @@ it('allows authorized asset managers to view, edit, deactivate and reactivate as
     $this->actingAs($actor)
         ->get(route('equipment.index'))
         ->assertOk()
+        ->assertSee('Refacciones')
         ->assertSee('Registrar Activo')
         ->assertSee('Editar activo')
         ->assertSee('Desactivar activo')

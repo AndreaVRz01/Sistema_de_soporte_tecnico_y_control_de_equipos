@@ -1,17 +1,19 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuditController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\IncidentController;
+use App\Http\Controllers\IncidentSparePartController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicCatalogController;
+use App\Http\Controllers\RefaccionController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\SanctionController;
-use App\Http\Controllers\UserPortalController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserPortalController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -88,6 +90,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/reportes', [UserPortalController::class, 'storeReport'])->name('reports.store');
     });
 
+    Route::prefix('activos/refacciones')->name('refacciones.')->middleware('role:admin,supervisor,encargado_activos')->group(function () {
+        Route::get('/', [RefaccionController::class, 'index'])->name('index');
+        Route::post('/', [RefaccionController::class, 'store'])->name('store');
+        Route::put('/{refaccion}', [RefaccionController::class, 'update'])->name('update');
+        Route::post('/{refaccion}/stock', [RefaccionController::class, 'addStock'])->name('stock');
+    });
+
     Route::prefix('activos')->name('equipment.')->middleware('role:admin,supervisor,encargado_activos')->group(function () {
         Route::get('/', [EquipmentController::class, 'index'])->name('index');
         Route::get('/sugerencias', [EquipmentController::class, 'suggestions'])->name('suggestions');
@@ -121,6 +130,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/{incident}/asignar', [IncidentController::class, 'assignTechnician'])
             ->middleware('role:admin,supervisor,encargado_activos')->name('assign');
         Route::post('/{incident}/avance', [IncidentController::class, 'addProgressLog'])->name('log');
+        Route::post('/{incident}/refacciones', [IncidentSparePartController::class, 'storeRequest'])
+            ->middleware('role:tecnico')->name('refacciones.store');
+        Route::post('/{incident}/refacciones/{solicitudRefaccion}/atender', [IncidentSparePartController::class, 'review'])
+            ->middleware('role:admin,supervisor,encargado_activos')->name('refacciones.review');
         Route::post('/{incident}/resolver', [IncidentController::class, 'resolve'])->name('resolve');
     });
 

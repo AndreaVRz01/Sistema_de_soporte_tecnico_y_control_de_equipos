@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Equipment;
 use App\Models\Incident;
 use App\Models\IncidentLog;
+use App\Models\Refaccion;
 use App\Models\User;
 use App\Services\AuditService;
 use Illuminate\Http\JsonResponse;
@@ -196,19 +197,25 @@ class IncidentController extends Controller
             'technician',
             'reportedBy',
             'logs.technician',
-            'loanItem.loan.user'
+            'loanItem.loan.user',
+            'solicitudesRefacciones.refaccion',
+            'solicitudesRefacciones.solicitadaPor',
+            'solicitudesRefacciones.atendidaPor',
         ]);
 
         $technicians = User::where('role', User::ROLE_TECNICO)
             ->where('status', 'activo')
             ->orderBy('name')
             ->get();
+        $refaccionesDisponibles = Auth::user()->isTecnico()
+            ? Refaccion::disponibles()->orderBy('nombre')->get()
+            : collect();
 
         if (request()->wantsJson()) {
             return response()->json($incident);
         }
 
-        return view('private.incidents.show', compact('incident', 'technicians'));
+        return view('private.incidents.show', compact('incident', 'technicians', 'refaccionesDisponibles'));
     }
 
     /**

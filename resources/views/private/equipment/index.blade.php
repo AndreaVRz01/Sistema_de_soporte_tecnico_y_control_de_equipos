@@ -13,6 +13,13 @@
     </div>
 
     <div class="flex items-center gap-2">
+        <a href="{{ route('refacciones.index') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-2 hover:text-primary transition-all">
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3.75 3.75v9l-3.75 3.75h-9L3.75 16.5v-9L7.5 3.75Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9h6v6H9zM12 6.75v2.25m0 6v2.25m5.25-5.25H15m-6 0H6.75" />
+            </svg>
+            <span>Refacciones</span>
+        </a>
         <a href="{{ route('equipment.export') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5 hover:text-primary transition-all">
             <span class="material-symbols-outlined text-base">download</span>
             <span>Exportar CSV</span>

@@ -9,8 +9,11 @@ use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Loan;
 use App\Models\LoanItem;
+use App\Models\MovimientoRefaccion;
+use App\Models\Refaccion;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -381,5 +384,59 @@ class DatabaseSeeder extends Seeder
                 'created_at' => now()->subDay(),
             ]
         );
+
+        $refacciones = [
+            [
+                'nombre' => 'Unidad SSD NVMe 512 GB',
+                'codigo' => 'SSD-NVME-512',
+                'compatibilidad' => 'Laptops con ranura M.2 NVMe',
+                'descripcion' => 'Unidad de almacenamiento para reemplazo o ampliación.',
+                'stock' => 8,
+                'estado' => 'activa',
+            ],
+            [
+                'nombre' => 'Memoria SODIMM DDR4 16 GB',
+                'codigo' => 'RAM-SODIMM-16',
+                'compatibilidad' => 'Laptops con memoria DDR4 SODIMM',
+                'descripcion' => 'Módulo de memoria para reparación o actualización.',
+                'stock' => 10,
+                'estado' => 'activa',
+            ],
+            [
+                'nombre' => 'Ventilador para laptop',
+                'codigo' => 'FAN-LAPTOP-001',
+                'compatibilidad' => 'Dell Latitude y HP ProBook; verificar número de parte',
+                'descripcion' => 'Ventilador de reemplazo para mantenimiento térmico.',
+                'stock' => 4,
+                'estado' => 'activa',
+            ],
+            [
+                'nombre' => 'Pasta térmica 4 g',
+                'codigo' => 'PASTA-TERM-4G',
+                'compatibilidad' => 'Procesadores de laptops y equipos de escritorio',
+                'descripcion' => 'Compuesto térmico para mantenimiento preventivo y correctivo.',
+                'stock' => 12,
+                'estado' => 'activa',
+            ],
+        ];
+
+        DB::transaction(function () use ($admin, $refacciones): void {
+            foreach ($refacciones as $datos) {
+                $refaccion = Refaccion::firstOrCreate(
+                    ['codigo' => $datos['codigo']],
+                    $datos
+                );
+
+                if ($refaccion->wasRecentlyCreated && $refaccion->stock > 0) {
+                    MovimientoRefaccion::create([
+                        'refaccion_id' => $refaccion->id,
+                        'user_id' => $admin->id,
+                        'tipo' => 'entrada',
+                        'cantidad' => $refaccion->stock,
+                        'notas' => 'Existencia inicial de demostración',
+                    ]);
+                }
+            }
+        });
     }
 }

@@ -364,6 +364,7 @@
                     'admin' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
                         ['label' => 'Activos', 'route' => 'equipment.index', 'active' => 'equipment.*', 'icon' => 'inventory_2'],
+                        ['label' => 'Refacciones', 'route' => 'refacciones.index', 'active' => 'refacciones.*', 'icon' => 'build_circle'],
                         ['label' => 'Préstamos', 'route' => 'loans.index', 'active' => 'loans.*', 'icon' => 'handshake'],
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
                         ['label' => 'Usuarios', 'route' => 'users.index', 'active' => 'users.index', 'icon' => 'manage_accounts'],
@@ -375,6 +376,7 @@
                     'supervisor' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
                         ['label' => 'Activos', 'route' => 'equipment.index', 'active' => 'equipment.*', 'icon' => 'inventory_2'],
+                        ['label' => 'Refacciones', 'route' => 'refacciones.index', 'active' => 'refacciones.*', 'icon' => 'build_circle'],
                         ['label' => 'Préstamos', 'route' => 'loans.index', 'active' => 'loans.*', 'icon' => 'handshake'],
                         ['label' => 'Solicitudes de registro', 'route' => 'users.registrations.index', 'active' => 'users.registrations.*', 'icon' => 'person_check'],
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
@@ -385,6 +387,7 @@
                     'encargado_activos' => [
                         ['label' => 'Panel', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'dashboard'],
                         ['label' => 'Activos', 'route' => 'equipment.index', 'active' => 'equipment.*', 'icon' => 'inventory_2'],
+                        ['label' => 'Refacciones', 'route' => 'refacciones.index', 'active' => 'refacciones.*', 'icon' => 'build_circle'],
                         ['label' => 'Tickets', 'route' => 'incidents.index', 'active' => 'incidents.*', 'icon' => 'build'],
                         ['label' => 'Sanciones', 'route' => 'sanctions.index', 'active' => 'sanctions.*', 'icon' => 'gavel'],
                         ['label' => 'Mi bitácora', 'route' => 'portal.activity', 'active' => 'portal.activity', 'icon' => 'history'],

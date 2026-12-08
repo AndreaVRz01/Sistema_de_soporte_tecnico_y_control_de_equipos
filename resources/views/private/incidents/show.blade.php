@@ -156,6 +156,138 @@
 
     </div>
 
+    <!-- Solicitudes de refacciones vinculadas al ticket -->
+    <section class="neu-raised rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between gap-3 border-b border-outline-variant/30 pb-3">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-xl">build_circle</span>
+                <div>
+                    <h3 class="font-headline text-base font-bold text-primary dark:text-surface">Refacciones del ticket</h3>
+                    <p class="font-mono text-[10px] text-outline">Las existencias se descuentan al autorizar el surtido.</p>
+                </div>
+            </div>
+        </div>
+
+        @if (Auth::user()->isTecnico() && !in_array($incident->status, ['resuelto', 'baja_definitiva', 'cancelado']))
+            <form method="POST" action="{{ route('incidents.refacciones.store', $incident) }}" class="neu-inset rounded-xl p-4 space-y-3">
+                @csrf
+                <div class="flex items-center justify-between gap-3">
+                    <h4 class="font-headline text-sm font-bold text-primary dark:text-surface">Solicitar refacciones</h4>
+                    <button id="add-spare-part-row" type="button" class="neu-btn-secondary rounded-lg px-3 py-1.5 font-mono text-[10px] font-bold text-secondary">
+                        + Agregar pieza
+                    </button>
+                </div>
+                @if ($refaccionesDisponibles->isEmpty())
+                    <p class="rounded-lg bg-surface-container-low p-3 text-xs text-outline">No hay refacciones activas con existencia disponible.</p>
+                @else
+                    <div id="spare-part-rows" class="space-y-2"></div>
+                    <template id="spare-part-row-template">
+                        <div class="spare-part-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                            <select name="items[__INDEX__][refaccion_id]" required class="sm:col-span-9 neu-inset rounded-lg px-3 py-2 text-xs">
+                                <option value="">Selecciona una refacción disponible</option>
+                                @foreach ($refaccionesDisponibles as $refaccion)
+                                    <option value="{{ $refaccion->id }}">
+                                        {{ $refaccion->nombre }} ({{ $refaccion->codigo }}) — Stock {{ $refaccion->stock }}{{ $refaccion->compatibilidad ? ' · ' . $refaccion->compatibilidad : '' }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <input type="number" name="items[__INDEX__][cantidad]" required min="1" max="1000000" value="1" aria-label="Cantidad solicitada" class="sm:col-span-2 neu-inset rounded-lg px-3 py-2 text-xs" />
+                            <button type="button" class="remove-spare-part-row sm:col-span-1 neu-btn-secondary rounded-lg px-2 py-2 text-error" aria-label="Quitar refacción">
+                                <span class="material-symbols-outlined text-base">close</span>
+                            </button>
+                        </div>
+                    </template>
+                @endif
+                <label class="block space-y-1">
+                    <span class="font-mono text-[10px] font-bold uppercase text-outline">Justificación técnica</span>
+                    <textarea name="justificacion" required maxlength="500" rows="2" placeholder="Describe brevemente por qué se requiere la pieza para resolver el ticket." class="neu-inset w-full rounded-lg px-3 py-2 text-xs"></textarea>
+                </label>
+                <div class="flex justify-end">
+                    <button type="submit" @disabled($refaccionesDisponibles->isEmpty()) class="neu-btn-primary rounded-lg px-4 py-2 font-headline text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50">
+                        Enviar solicitud
+                    </button>
+                </div>
+            </form>
+            @if ($refaccionesDisponibles->isNotEmpty())
+                <script>
+                    (() => {
+                        const container = document.getElementById('spare-part-rows');
+                        const template = document.getElementById('spare-part-row-template');
+                        let nextIndex = 0;
+                        const addRow = () => {
+                            const row = template.content.cloneNode(true);
+                            row.querySelectorAll('[name]').forEach((field) => {
+                                field.name = field.name.replace('__INDEX__', String(nextIndex));
+                            });
+                            nextIndex += 1;
+                            container.appendChild(row);
+                        };
+                        document.getElementById('add-spare-part-row').addEventListener('click', addRow);
+                        container.addEventListener('click', (event) => {
+                            if (event.target.closest('.remove-spare-part-row')) {
+                                event.target.closest('.spare-part-row').remove();
+                            }
+                        });
+                        addRow();
+                    })();
+                </script>
+            @endif
+        @endif
+
+        <div class="space-y-3">
+            @forelse ($incident->solicitudesRefacciones->sortByDesc('created_at') as $solicitud)
+                @php
+                    $canReviewSparePart = Auth::user()->isAdmin() || Auth::user()->isSupervisor() || Auth::user()->isEncargadoActivos();
+                @endphp
+                <article class="rounded-xl neu-inset p-4 space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <p class="font-headline font-bold text-sm text-primary dark:text-surface">
+                                {{ $solicitud->refaccion->nombre }}
+                                <span class="font-mono text-[10px] text-outline">{{ $solicitud->refaccion->codigo }}</span>
+                            </p>
+                            <p class="mt-1 text-xs text-on-surface-variant dark:text-inverse-primary">
+                                {{ $solicitud->cantidad }} unidad(es) · Solicitó {{ $solicitud->solicitadaPor->name }}
+                            </p>
+                        </div>
+                        @php
+                            $requestStatusClass = match ($solicitud->estado) {
+                                'surtida' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300',
+                                'rechazada' => 'bg-error-container text-error dark:bg-red-900/30 dark:text-red-200',
+                                default => 'bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200',
+                            };
+                            $requestStatusLabel = match ($solicitud->estado) {
+                                'surtida' => 'Aprobada / Surtida',
+                                'rechazada' => 'Rechazada',
+                                default => 'Solicitada / Pendiente',
+                            };
+                        @endphp
+                        <span class="rounded-full px-3 py-1 font-mono text-[10px] font-bold {{ $requestStatusClass }}">{{ $requestStatusLabel }}</span>
+                    </div>
+                    <p class="text-xs text-on-surface-variant dark:text-inverse-primary">{{ $solicitud->justificacion }}</p>
+                    @if ($solicitud->atendidaPor)
+                        <p class="font-mono text-[10px] text-outline">
+                            Atendió {{ $solicitud->atendidaPor->name }} · {{ $solicitud->atendida_at?->format('d/m/Y H:i') }}
+                            @if ($solicitud->nota_revision) — {{ $solicitud->nota_revision }} @endif
+                        </p>
+                    @endif
+                    @if ($canReviewSparePart && $solicitud->estado === 'pendiente')
+                        <div class="flex flex-wrap gap-2 border-t border-outline-variant/30 pt-3">
+                            <form method="POST" action="{{ route('incidents.refacciones.review', [$incident, $solicitud]) }}" class="flex flex-1 flex-wrap gap-2">
+                                @csrf
+                                <input name="nota_revision" maxlength="500" placeholder="Nota de surtido (opcional)" class="neu-inset min-w-48 flex-1 rounded-lg px-3 py-1.5 text-xs" />
+                                <button name="decision" value="surtir" type="submit" class="neu-btn-primary rounded-lg px-3 py-1.5 font-mono text-[10px] font-bold">Aprobar y surtir</button>
+                                <button name="decision" value="rechazar" type="submit" class="neu-btn-secondary rounded-lg px-3 py-1.5 font-mono text-[10px] font-bold text-error">Rechazar</button>
+                            </form>
+                        </div>
+                    @endif
+                </article>
+            @empty
+                <p class="py-3 text-center text-xs text-outline">Este ticket aún no tiene solicitudes de refacciones.</p>
+            @endforelse
+        </div>
+    </section>
+
     <!-- Bitácora Cronológica de Intervenciones Técnicas (Logs) -->
     <div class="neu-raised rounded-2xl p-6 space-y-6">
         <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
