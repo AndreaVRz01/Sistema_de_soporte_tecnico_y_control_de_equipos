@@ -13,6 +13,10 @@
     </div>
 
     <div class="flex items-center gap-2">
+        <a href="{{ route('kits.index') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5 hover:text-primary transition-all">
+            <span class="material-symbols-outlined text-base">inventory_2</span>
+            <span>Kits</span>
+        </a>
         <a href="{{ route('refacciones.index') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-2 hover:text-primary transition-all">
             <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3.75 3.75v9l-3.75 3.75h-9L3.75 16.5v-9L7.5 3.75Z" />
@@ -40,13 +44,13 @@
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <a href="{{ route('equipment.index') }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ !request('status') ? 'border-2 border-secondary' : '' }}">
             <span class="font-mono text-[10px] text-outline uppercase font-semibold">Total Activos</span>
-            <span class="font-headline text-xl font-bold text-primary dark:text-surface mt-1">{{ $counts['total'] }}</span>
+            <span class="font-headline text-xl font-bold text-primary dark:text-surface mt-1">{{ $counts['total'] }} <span class="font-mono text-[10px] font-normal text-outline">({{ $counts['total_units'] }} u.)</span></span>
         </a>
         <a href="{{ route('equipment.index', ['status' => 'disponible']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'disponible' ? 'border-2 border-emerald-500' : '' }}">
             <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 uppercase font-semibold flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Disponibles
             </span>
-            <span class="font-headline text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">{{ $counts['disponible'] }}</span>
+            <span class="font-headline text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">{{ $counts['disponible'] }} <span class="font-mono text-[10px] font-normal text-outline">({{ $counts['available_units'] }} u.)</span></span>
         </a>
         <a href="{{ route('equipment.index', ['status' => 'prestado']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'prestado' ? 'border-2 border-amber-500' : '' }}">
             <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 uppercase font-semibold flex items-center gap-1">
@@ -142,6 +146,7 @@
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Activo / Modelo</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Categoría</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Ubicación Física</th>
+                        <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Stock</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Estatus</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase">Condición</th>
                         <th class="p-3.5 font-mono text-[11px] font-bold text-secondary uppercase text-right">Acciones</th>
@@ -174,6 +179,16 @@
                             <!-- Ubicación -->
                             <td class="p-3.5 font-mono text-[11px] text-on-surface-variant dark:text-inverse-primary">
                                 {{ $item->location }}
+                            </td>
+
+                            <!-- Stock -->
+                            <td class="p-3.5">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold {{ (int) $item->available_stock > 0 ? 'siga-badge-green' : 'siga-badge-red' }}">
+                                    {{ $item->available_stock }} / {{ $item->stock }}
+                                </span>
+                                @if ((int) $item->available_stock === 0)
+                                    <span class="block mt-0.5 font-mono text-[10px] font-bold text-error uppercase">Agotado</span>
+                                @endif
                             </td>
 
                             <!-- Estatus -->
@@ -248,7 +263,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="p-8 text-center text-on-surface-variant dark:text-inverse-primary">
+                            <td colspan="8" class="p-8 text-center text-on-surface-variant dark:text-inverse-primary">
                                 <span class="material-symbols-outlined text-3xl mb-1 block">inventory_2</span>
                                 <p class="font-headline font-semibold text-sm text-primary dark:text-surface">No se encontraron activos con los filtros indicados.</p>
                                 <p class="font-body text-xs mt-0.5">Intente con otros criterios o registre un nuevo activo.</p>
@@ -336,7 +351,11 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                    <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Stock Total *</label>
+                    <input type="number" name="stock" value="1" min="1" max="9999" required class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
                 <div class="space-y-1">
                     <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Condición Física *</label>
                     <select name="physical_condition" required class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
@@ -449,6 +468,14 @@
                     </select>
                 </label>
                 <label class="space-y-1">
+                    <span class="block font-mono text-xs font-bold text-primary dark:text-surface">Stock total *</span>
+                    <input type="number" name="stock" min="1" max="9999" required class="neu-inset w-full rounded-xl border-0 px-3 py-2 text-xs">
+                </label>
+                <label class="space-y-1">
+                    <span class="block font-mono text-xs font-bold text-primary dark:text-surface">Stock disponible *</span>
+                    <input type="number" name="available_stock" min="0" max="9999" required class="neu-inset w-full rounded-xl border-0 px-3 py-2 text-xs">
+                </label>
+                <label class="space-y-1">
                     <span class="block font-mono text-xs font-bold text-primary dark:text-surface">Fecha de adquisición</span>
                     <input type="date" name="acquisition_date" class="neu-inset w-full rounded-xl border-0 px-3 py-2 text-xs">
                 </label>
@@ -494,6 +521,7 @@
                 'brand' => 'Marca',
                 'model' => 'Modelo',
                 'category' => 'Categoría',
+                'stock' => 'Stock disponible / total',
                 'status' => 'Estado operativo',
                 'physical_condition' => 'Condición física',
                 'location' => 'Ubicación',
@@ -591,6 +619,7 @@
                 brand: data.brand,
                 model: data.model,
                 category: data.category?.name,
+                stock: `${data.available_stock ?? 0} / ${data.stock ?? 1} unidades`,
                 status: statusLabels[data.status] || data.status,
                 physical_condition: conditionLabels[data.physical_condition] || data.physical_condition,
                 location: data.location,
@@ -620,7 +649,7 @@
         openAssetModal('modalEditAsset');
 
         fetchAsset(assetId).then(data => {
-            ['category_id', 'inventory_code', 'serial_number', 'name', 'brand', 'model', 'location', 'physical_condition', 'status', 'acquisition_date', 'image_url', 'specifications', 'notes']
+            ['category_id', 'inventory_code', 'serial_number', 'name', 'brand', 'model', 'location', 'physical_condition', 'status', 'stock', 'available_stock', 'acquisition_date', 'image_url', 'specifications', 'notes']
                 .forEach(field => {
                     const input = form.elements.namedItem(field);
                     if (input) input.value = data[field] ?? '';

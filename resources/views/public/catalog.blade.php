@@ -124,7 +124,10 @@
         <div class="max-w-3xl">
             <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-secondary-container">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                Catálogo institucional · {{ $availableEquipmentCount }} equipos disponibles
+                Catálogo institucional · {{ $availableEquipmentCount }} unidades disponibles
+                @if ($totalKitsCount > 0)
+                    · {{ $availableKitsCount }}/{{ $totalKitsCount }} kits disponibles
+                @endif
             </span>
             <h1 class="mt-4 font-headline text-3xl font-bold tracking-tight sm:text-5xl">Encuentra el equipo que necesitas</h1>
             <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
@@ -209,7 +212,7 @@
             @endphp
             <nav class="space-y-1">
                 <a
-                    href="{{ route($catalogRoute, array_filter(['q' => request('q')])) }}"
+                    href="{{ route($catalogRoute, array_filter(['q' => request('q'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
                     @if (!request('category')) aria-current="page" @endif
                     class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition {{ !request('category') ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                 >
@@ -219,12 +222,26 @@
                     </span>
                     <span class="font-mono text-xs">{{ $availableEquipmentCount }}</span>
                 </a>
+                @if ($totalKitsCount > 0)
+                    <a
+                        href="{{ route($catalogRoute, array_filter(['category' => 'KITS', 'q' => request('q')])) }}"
+                        @if ($isKitsFilter) aria-current="page" @endif
+                        class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition {{ $isKitsFilter ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
+                    >
+                        <span class="flex items-center gap-2 min-w-0">
+                            <span class="material-symbols-outlined text-lg shrink-0">inventory_2</span>
+                            <span class="min-w-0 truncate">Kits de Préstamo</span>
+                        </span>
+                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
+                    </a>
+                @endif
                 @foreach ($categories as $cat)
                     @php
                         $cName = $friendlyNames[$cat->code] ?? $cat->name;
+                        $catStock = (int) ($cat->available_stock_sum ?? $cat->available_equipment_count);
                     @endphp
                     <a
-                        href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q')])) }}"
+                        href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
                         @if (request('category') === $cat->code) aria-current="page" @endif
                         class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition {{ request('category') === $cat->code ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                     >
@@ -232,10 +249,21 @@
                             <span class="material-symbols-outlined text-lg shrink-0">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
                             <span class="min-w-0 truncate">{{ $cName }}</span>
                         </span>
-                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $cat->available_equipment_count }}</span>
+                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
                     </a>
                 @endforeach
             </nav>
+            @if (!$isKitsFilter)
+                <div class="mt-3 border-t border-outline-variant/30 pt-3">
+                    <a
+                        href="{{ route($catalogRoute, array_filter(['category' => request('category'), 'q' => request('q'), 'include_unavailable' => $includeUnavailable ? null : 1])) }}"
+                        class="flex items-center justify-between rounded-xl bg-surface-container-low px-3 py-2 text-xs font-medium text-on-surface-variant transition hover:text-primary dark:bg-primary dark:text-inverse-primary"
+                    >
+                        <span>{{ $includeUnavailable ? 'Ocultar equipos agotados' : 'Ver también agotados' }}</span>
+                        <span class="material-symbols-outlined text-base">{{ $includeUnavailable ? 'visibility_off' : 'visibility' }}</span>
+                    </a>
+                </div>
+            @endif
             @if (!$isInternalCatalog)
             <div class="mt-4 rounded-xl bg-surface-container-low p-3 dark:bg-primary">
                 <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-secondary">¿Aún no tienes cuenta?</p>
@@ -250,7 +278,122 @@
         {{-- ============================================================ --}}
         {{-- LISTADO DE PRODUCTOS / EQUIPOS                               --}}
         {{-- ============================================================ --}}
-        <div class="min-w-0">
+        <div class="min-w-0 space-y-8">
+            @if ($kits->isNotEmpty())
+                <section aria-label="Kits de préstamo disponibles y agotados" class="space-y-4">
+                    <div class="flex flex-wrap items-end justify-between gap-2">
+                        <div>
+                            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-secondary">Paquetes completos según inventario en tiempo real</p>
+                            <h2 class="font-headline text-2xl font-bold text-primary dark:text-surface">Kits de Préstamo</h2>
+                        </div>
+                        <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">
+                            {{ $availableKitsCount }} de {{ $kits->count() }} {{ $kits->count() === 1 ? 'kit completo disponible' : 'kits completos disponibles' }}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        @foreach ($kits as $kit)
+                            @php
+                                $kitEval = $kitEvaluations->get($kit->id, [
+                                    'is_available' => false,
+                                    'available_kits' => 0,
+                                    'missing_components' => [],
+                                    'components' => [],
+                                ]);
+                                $kitAvailable = (bool) $kitEval['is_available'];
+                            @endphp
+                            <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border {{ $kitAvailable ? 'border-outline-variant/50' : 'border-error/40' }} bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:bg-primary-container">
+                                <div class="flex items-center justify-between gap-3 border-b border-outline-variant/30 bg-surface-container-low px-5 py-3.5 dark:bg-primary/70">
+                                    <div class="flex items-center gap-2">
+                                        @if ($kitAvailable)
+                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white shadow-xs">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
+                                                Disponible · {{ $kitEval['available_kits'] }} {{ $kitEval['available_kits'] === 1 ? 'kit' : 'kits' }}
+                                            </span>
+                                        @else
+                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-error px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white shadow-xs">
+                                                <span class="material-symbols-outlined text-xs">block</span>
+                                                Agotado
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <span class="rounded-full bg-primary/90 px-2.5 py-1 font-mono text-[10px] font-bold text-white">{{ $kit->code }}</span>
+                                </div>
+
+                                <div class="flex flex-1 flex-col p-5">
+                                    <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">{{ $kit->name }}</h3>
+                                    @if ($kit->description)
+                                        <p class="mt-1.5 text-xs leading-relaxed text-on-surface-variant dark:text-inverse-primary">{{ $kit->description }}</p>
+                                    @endif
+
+                                    <div class="mt-4 space-y-2 rounded-xl border border-outline-variant/40 bg-surface-container-low/70 p-3 dark:bg-primary/50">
+                                        <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-secondary">Componentes requeridos</p>
+                                        <ul class="space-y-1.5">
+                                            @foreach ($kitEval['components'] as $comp)
+                                                <li class="flex items-center justify-between gap-2 text-xs">
+                                                    <span class="flex items-center gap-1.5 font-medium text-primary dark:text-surface">
+                                                        <span class="material-symbols-outlined text-sm {{ $comp['is_sufficient'] ? 'text-emerald-600' : 'text-error' }}">
+                                                            {{ $comp['is_sufficient'] ? 'check_circle' : 'cancel' }}
+                                                        </span>
+                                                        <span>{{ $comp['required'] }}× {{ $comp['label'] }}</span>
+                                                    </span>
+                                                    <span class="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold {{ $comp['is_sufficient'] ? 'siga-badge-green' : 'siga-badge-red' }}">
+                                                        {{ $comp['available'] }} disp.
+                                                    </span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+
+                                    @if (!$kitAvailable && !empty($kitEval['missing_components']))
+                                        <div class="mt-3 rounded-xl border border-error/30 bg-error-container px-3 py-2 text-xs text-on-error-container siga-alert-red">
+                                            <strong>Agotado por falta de:</strong> {{ implode(', ', $kitEval['missing_components']) }}.
+                                        </div>
+                                    @endif
+
+                                    <div class="mt-5 pt-1">
+                                        @if ($kitAvailable)
+                                            @auth
+                                                @if (Auth::user()->isUsuario())
+                                                    @if (Auth::user()->canBorrow())
+                                                        <button type="button"
+                                                            onclick="openPublicKitLoanModal({{ $kit->id }}, @js($kit->name), @js($kit->code))"
+                                                            class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+                                                            <span class="material-symbols-outlined text-base">inventory_2</span>
+                                                            <span>Solicitar kit completo</span>
+                                                        </button>
+                                                    @else
+                                                        <a href="{{ route('dashboard') }}" class="w-full rounded-xl siga-badge-red px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide flex items-center justify-center gap-2">
+                                                            <span class="material-symbols-outlined text-base">gavel</span>
+                                                            <span>Bloqueado por sanción</span>
+                                                        </a>
+                                                    @endif
+                                                @else
+                                                    <p class="rounded-xl bg-surface-container-low px-3 py-2.5 text-center text-xs text-outline dark:bg-primary">Inicia sesión con una cuenta solicitante para pedir este kit.</p>
+                                                @endif
+                                            @else
+                                                <a href="{{ route('login') }}" class="w-full rounded-xl bg-primary-container px-4 py-2.5 text-center font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs">
+                                                    <span class="material-symbols-outlined text-base">lock_open</span>
+                                                    <span>Iniciar sesión para solicitar</span>
+                                                </a>
+                                            @endauth
+                                        @else
+                                            <button type="button" disabled
+                                                class="w-full cursor-not-allowed rounded-xl border border-error/30 bg-error-container/60 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-error-container opacity-80 flex items-center justify-center gap-2">
+                                                <span class="material-symbols-outlined text-base">block</span>
+                                                <span>Kit agotado</span>
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+
+            @if (!$isKitsFilter)
+            <div>
             <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
                 <div>
                     <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-secondary">Inventario disponible para préstamo</p>
@@ -342,9 +485,16 @@
                             @endif
 
                             {{-- Estado de disponibilidad --}}
-                            <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
-                                <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span> Disponible
-                            </span>
+                            @if ($item->isAvailable())
+                                <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
+                                    Disponible · {{ $item->available_stock }} {{ (int) $item->available_stock === 1 ? 'unidad' : 'unidades' }}
+                                </span>
+                            @else
+                                <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-error/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
+                                    <span class="material-symbols-outlined text-xs">block</span> Agotado
+                                </span>
+                            @endif
                             {{-- Código institucional --}}
                             <span class="absolute right-3 top-3 rounded-full bg-primary/90 text-white px-2.5 py-1 font-mono text-[10px] font-bold shadow-md border border-white/25 backdrop-blur-xs">
                                 {{ $item->inventory_code }}
@@ -374,8 +524,17 @@
                                 {{ $item->specifications ?: 'Equipo disponible para actividades académicas, prácticas de laboratorio y proyectos institucionales.' }}
                             </p>
 
-                            {{-- Datos lógicos: Ubicación y Estado físico --}}
+                            {{-- Datos lógicos: Stock, Ubicación y Estado físico --}}
                             <div class="mt-4 space-y-2 border-t border-outline-variant/40 pt-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-outline flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">inventory</span>
+                                        Stock disponible:
+                                    </span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold {{ $item->isAvailable() ? 'siga-badge-green' : 'siga-badge-red' }}">
+                                        {{ $item->available_stock }} / {{ $item->stock }} {{ (int) $item->stock === 1 ? 'unidad' : 'unidades' }}
+                                    </span>
+                                </div>
                                 <div class="flex items-start justify-between gap-3 text-xs">
                                     <span class="text-outline flex items-center gap-1 shrink-0">
                                         <span class="material-symbols-outlined text-sm">location_on</span>
@@ -396,11 +555,18 @@
 
                             {{-- Botón de acción --}}
                             <div class="mt-5">
+                                @if (!$item->isAvailable())
+                                    <button type="button" disabled
+                                        class="w-full cursor-not-allowed rounded-xl border border-error/30 bg-error-container/60 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-error-container opacity-80 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">block</span>
+                                        <span>Agotado</span>
+                                    </button>
+                                @else
                                 @auth
                                     @if (Auth::user()->isUsuario())
                                         @if (Auth::user()->canBorrow())
                                             <button type="button"
-                                                onclick="openPublicLoanModal({{ $item->id }}, @js($item->name), @js($item->inventory_code))"
+                                                onclick="openPublicLoanModal({{ $item->id }}, @js($item->name), @js($item->inventory_code), {{ (int) $item->available_stock }})"
                                                 class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
                                                 <span class="material-symbols-outlined text-base">handshake</span>
                                                 <span>Solicitar préstamo</span>
@@ -421,6 +587,7 @@
                                         <span>Iniciar sesión para solicitar</span>
                                     </a>
                                 @endauth
+                                @endif
                             </div>
                         </div>
                     </article>
@@ -452,6 +619,8 @@
 
             @if ($equipment->hasPages())
                 <div class="pt-8">{{ $equipment->links() }}</div>
+            @endif
+            </div>
             @endif
         </div>
     </div>
@@ -608,11 +777,17 @@
         <form method="POST" action="{{ route($isInternalCatalog ? 'portal.catalog.request' : 'public.catalog.request') }}" class="space-y-4">
             @csrf
             <input type="hidden" name="equipment_id" id="publicLoanEquipId" value="" />
+            <input type="hidden" name="kit_id" id="publicLoanKitId" value="" />
 
             <div class="p-3 rounded-xl neu-inset bg-surface-container-low">
-                <span class="font-mono text-[10px] text-outline uppercase font-bold block">Equipo Seleccionado:</span>
+                <span class="font-mono text-[10px] text-outline uppercase font-bold block" id="publicLoanSelectionType">Equipo Seleccionado:</span>
                 <p class="font-headline font-bold text-sm text-primary dark:text-surface" id="publicLoanEquipName"></p>
                 <span class="font-mono text-xs text-secondary" id="publicLoanEquipCode"></span>
+            </div>
+
+            <div id="publicLoanQuantityWrapper" class="hidden space-y-1">
+                <label for="publicLoanQuantity" class="block font-mono text-xs font-bold text-primary dark:text-surface">Cantidad de unidades *</label>
+                <input id="publicLoanQuantity" type="number" name="quantity" value="1" min="1" max="1" class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
             </div>
 
             <div class="rounded-xl bg-surface-container-low p-3 dark:bg-primary space-y-2">
@@ -700,10 +875,36 @@
     });
 
     // Modal de solicitud de préstamo
-    function openPublicLoanModal(id, name, code) {
+    function openPublicLoanModal(id, name, code, availableStock = 1) {
         document.getElementById('publicLoanEquipId').value = id;
+        document.getElementById('publicLoanKitId').value = '';
+        document.getElementById('publicLoanSelectionType').textContent = 'Equipo Seleccionado:';
         document.getElementById('publicLoanEquipName').textContent = name;
-        document.getElementById('publicLoanEquipCode').textContent = `Código: ${code}`;
+        document.getElementById('publicLoanEquipCode').textContent = `Código: ${code} · Stock disponible: ${availableStock}`;
+
+        const qtyWrapper = document.getElementById('publicLoanQuantityWrapper');
+        const qtyInput = document.getElementById('publicLoanQuantity');
+        if (availableStock > 1) {
+            qtyInput.max = availableStock;
+            qtyInput.value = 1;
+            qtyWrapper.classList.remove('hidden');
+        } else {
+            qtyInput.value = 1;
+            qtyInput.max = 1;
+            qtyWrapper.classList.add('hidden');
+        }
+
+        document.getElementById('modalPublicLoan').classList.remove('hidden');
+        if (window.sigaInitSchedulePickers) window.sigaInitSchedulePickers();
+    }
+    function openPublicKitLoanModal(kitId, name, code) {
+        document.getElementById('publicLoanEquipId').value = '';
+        document.getElementById('publicLoanKitId').value = kitId;
+        document.getElementById('publicLoanSelectionType').textContent = 'Kit de Préstamo Seleccionado:';
+        document.getElementById('publicLoanEquipName').textContent = name;
+        document.getElementById('publicLoanEquipCode').textContent = `Código de Kit: ${code}`;
+        document.getElementById('publicLoanQuantityWrapper').classList.add('hidden');
+        document.getElementById('publicLoanQuantity').value = 1;
         document.getElementById('modalPublicLoan').classList.remove('hidden');
         if (window.sigaInitSchedulePickers) window.sigaInitSchedulePickers();
     }

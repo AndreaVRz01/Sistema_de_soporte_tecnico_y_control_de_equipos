@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipment;
+use App\Models\EquipmentKit;
 use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Loan;
@@ -11,6 +12,7 @@ use App\Models\User;
 use App\Notifications\LoanRejected;
 use App\Rules\ValidLoanSchedule;
 use App\Services\AuditService;
+use App\Services\KitInventoryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,9 +28,9 @@ class LoanController extends Controller
      * Muestra la consola de control detallado de préstamos y devoluciones.
      * Basado en: docs/stitch_asset_loan_maintenance_system/control_detallado_de_pr_stamos_y_devoluciones
      */
-    public function index(Request $request): View
+    public function index(Request $request, KitInventoryService $kitInventory): View
     {
-        $query = Loan::with(['user', 'items.equipment', 'authorizedBy', 'dispatchedBy', 'receivedBy']);
+        $query = Loan::with(['user', 'kit', 'items.equipment', 'authorizedBy', 'dispatchedBy', 'receivedBy']);
 
         // 1. Filtro por estatus de ciclo de vida
         if ($status = $request->input('status')) {
@@ -77,25 +79,40 @@ class LoanController extends Controller
         $selectedBorrowerId = $eligibleUsers->firstWhere('id', $request->input('new_user_id'))?->id;
 
         // Equipos disponibles para préstamo
-        $availableEquipments = Equipment::where('status', 'disponible')
+        $availableEquipments = Equipment::available()
             ->with('category')
             ->orderBy('name')
             ->get();
 
-        return view('private.loans.index', compact('loans', 'counts', 'eligibleUsers', 'availableEquipments', 'selectedBorrowerId'));
+        $availableKits = EquipmentKit::where('is_active', true)
+            ->with('items')
+            ->orderBy('name')
+            ->get();
+        $kitEvaluations = $kitInventory->evaluateMany($availableKits);
+
+        return view('private.loans.index', compact(
+            'loans',
+            'counts',
+            'eligibleUsers',
+            'availableEquipments',
+            'availableKits',
+            'kitEvaluations',
+            'selectedBorrowerId'
+        ));
     }
 
     /**
      * Registra un nuevo contrato o solicitud de préstamo de activos.
      */
-    public function store(Request $request): RedirectResponse|JsonResponse
+    public function store(Request $request, KitInventoryService $kitInventory): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'user_id' => [
                 'required',
                 Rule::exists('users', 'id')->where('role', User::ROLE_USUARIO)->where('status', 'activo'),
             ],
-            'equipment_ids' => ['required', 'array', 'min:1'],
+            'equipment_kit_id' => ['nullable', 'integer', 'exists:equipment_kits,id'],
+            'equipment_ids' => ['required_without:equipment_kit_id', 'nullable', 'array', 'min:1'],
             'equipment_ids.*' => ['exists:equipment,id'],
             'purpose' => ['required', 'string', 'max:500'],
             'location_of_use' => ['nullable', 'string', 'max:120'],
@@ -105,7 +122,7 @@ class LoanController extends Controller
             'notes_on_loan' => ['nullable', 'string'],
             'immediate_dispatch' => ['nullable', 'boolean'],
         ], [
-            'equipment_ids.required' => 'Debe seleccionar al menos un activo para el préstamo.',
+            'equipment_ids.required_without' => 'Debe seleccionar al menos un activo o un kit para el préstamo.',
             'expected_return_date.required' => 'Debe seleccionar una fecha y hora límite de devolución.',
             'expected_return_date.date' => 'La fecha y hora límite de devolución no es válida.',
         ]);
@@ -126,10 +143,14 @@ class LoanController extends Controller
         try {
             $isImmediate = $request->boolean('immediate_dispatch');
             $operatorId = Auth::id();
+            $targetStatus = $isImmediate ? 'prestado' : 'reservado';
+            $kitId = $validated['equipment_kit_id'] ?? null;
+            $kit = $kitId ? EquipmentKit::with('items')->findOrFail($kitId) : null;
 
             $loan = Loan::create([
                 'folio' => $folio,
                 'user_id' => $borrower->id,
+                'equipment_kit_id' => $kit?->id,
                 'authorized_by_id' => $isImmediate ? $operatorId : null,
                 'dispatched_by_id' => $isImmediate ? $operatorId : null,
                 'purpose' => $validated['purpose'],
@@ -138,29 +159,38 @@ class LoanController extends Controller
                 'loan_date' => $isImmediate ? now() : null,
                 'expected_return_date' => $validated['expected_return_date'],
                 'status' => $isImmediate ? 'entregado' : 'solicitado',
-                'observations' => $validated['notes_on_loan'] ?? null,
+                'observations' => $validated['notes_on_loan'] ?? ($kit ? "Préstamo de kit: {$kit->name}" : null),
             ]);
 
-            // Vincular los ítems del préstamo
-            foreach ($validated['equipment_ids'] as $eqId) {
-                $eq = Equipment::lockForUpdate()->findOrFail($eqId);
+            $allocatedItems = [];
+            if ($kit) {
+                $allocatedItems = $kitInventory->reserveKitUnits($kit, $targetStatus);
+            } else {
+                foreach ($validated['equipment_ids'] ?? [] as $eqId) {
+                    $eq = Equipment::lockForUpdate()->findOrFail($eqId);
 
-                // Verificar disponibilidad
-                if ($isImmediate && $eq->status !== 'disponible') {
-                    throw new \Exception("El equipo {$eq->inventory_code} ({$eq->name}) no se encuentra disponible actualmente.");
+                    if (!$eq->isAvailable()) {
+                        throw new \Exception("El equipo {$eq->inventory_code} ({$eq->name}) no se encuentra disponible actualmente.");
+                    }
+
+                    $eq->reserveUnits(1, $targetStatus);
+                    $allocatedItems[] = ['equipment' => $eq->fresh(), 'quantity' => 1];
                 }
+            }
+
+            foreach ($allocatedItems as $allocation) {
+                /** @var Equipment $eq */
+                $eq = $allocation['equipment'];
+                $qty = (int) $allocation['quantity'];
 
                 LoanItem::create([
                     'loan_id' => $loan->id,
                     'equipment_id' => $eq->id,
+                    'quantity' => $qty,
                     'condition_on_loan' => $validated['condition_on_loan'] ?? $eq->physical_condition,
-                    'accessories_included' => $validated['accessories_included'] ?? 'Cargador original y accesorios básicos',
+                    'accessories_included' => $validated['accessories_included'] ?? ($kit ? "Kit: {$kit->name}" : 'Cargador original y accesorios básicos'),
                     'notes_on_loan' => $validated['notes_on_loan'] ?? null,
                 ]);
-
-                if ($isImmediate) {
-                    $eq->update(['status' => 'prestado']);
-                }
             }
 
             DB::commit();
@@ -169,8 +199,8 @@ class LoanController extends Controller
                 'Loan',
                 $loan->id,
                 $isImmediate ? 'PRESTAMO_ENTREGADO' : 'PRESTAMO_SOLICITADO',
-                "Acta {$loan->folio} registrada para {$borrower->name}. Total activos: " . count($validated['equipment_ids']),
-                ['folio' => $loan->folio, 'custodio' => $borrower->name, 'inmediato' => $isImmediate],
+                "Acta {$loan->folio} registrada para {$borrower->name}. Total activos: " . count($allocatedItems),
+                ['folio' => $loan->folio, 'custodio' => $borrower->name, 'inmediato' => $isImmediate, 'kit_id' => $kit?->id],
                 'normal'
             );
             app(\App\Services\ActivityLogService::class)->record($borrower, 'prestamo.registrado', $loan, [
@@ -201,6 +231,7 @@ class LoanController extends Controller
     {
         $loan->load([
             'user',
+            'kit.items',
             'items.equipment.category',
             'authorizedBy',
             'dispatchedBy',
@@ -261,10 +292,10 @@ class LoanController extends Controller
             ]);
 
             foreach ($loan->items as $item) {
-                Equipment::query()
-                    ->whereKey($item->equipment_id)
-                    ->where('status', 'reservado')
-                    ->update(['status' => 'disponible']);
+                $asset = Equipment::query()->lockForUpdate()->find($item->equipment_id);
+                if ($asset) {
+                    $asset->releaseUnits(max(1, (int) ($item->quantity ?? 1)));
+                }
             }
         });
 
@@ -308,9 +339,10 @@ class LoanController extends Controller
                 'loan_date' => now(),
             ]);
 
-            // Poner los equipos como prestados
+            // Poner los equipos como prestados (o descontar stock si no estaba reservado)
             foreach ($loan->items as $item) {
-                $item->equipment->update(['status' => 'prestado']);
+                $asset = Equipment::query()->lockForUpdate()->findOrFail($item->equipment_id);
+                $asset->dispatchReservedUnits(max(1, (int) ($item->quantity ?? 1)));
             }
 
             DB::commit();
@@ -366,11 +398,13 @@ class LoanController extends Controller
                 if (in_array($condition, ['dañado', 'incompleto'])) {
                     $hasIncidents = true;
 
-                    // Cambiar estatus de equipo a en_mantenimiento
-                    $loanItem->equipment->update([
-                        'status' => 'en_mantenimiento',
-                        'physical_condition' => ($condition === 'dañado') ? 'malo' : 'regular',
-                    ]);
+                    // Cambiar estatus de equipo a en_mantenimiento si no quedan unidades sanas
+                    $loanItem->equipment->markDamagedUnits('en_mantenimiento');
+                    if ((int) $loanItem->equipment->available_stock <= 0) {
+                        $loanItem->equipment->update([
+                            'physical_condition' => ($condition === 'dañado') ? 'malo' : 'regular',
+                        ]);
+                    }
 
                     // Crear Ticket de Mantenimiento Automático
                     $ticketCode = 'TK-' . date('Y') . '-' . str_pad(Incident::count() + 1, 4, '0', STR_PAD_LEFT);
@@ -398,9 +432,9 @@ class LoanController extends Controller
 
                     AuditService::log('Incident', $incident->id, 'TICKET_AUTO_APERTURA', "Ticket {$ticketCode} generado por avería en devolución de {$loan->folio}", null, 'advertencia');
                 } else {
-                    // Equipo devuelto íntegro: reintegrar a disponibilidad inmediata
+                    // Equipo devuelto íntegro: reintegrar unidades al stock disponible
+                    $loanItem->equipment->releaseUnits(max(1, (int) ($loanItem->quantity ?? 1)));
                     $loanItem->equipment->update([
-                        'status' => 'disponible',
                         'physical_condition' => $condition,
                     ]);
                 }

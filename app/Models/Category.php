@@ -31,6 +31,8 @@ class Category extends Model
 
     public function availableEquipment(): HasMany
     {
-        return $this->hasMany(Equipment::class)->where('status', 'disponible');
+        return $this->hasMany(Equipment::class)
+            ->where('status', 'disponible')
+            ->where('available_stock', '>', 0);
     }
 }

@@ -54,9 +54,11 @@ class EquipmentController extends Controller
         $equipment = $query->orderBy('name')->paginate(15)->withQueryString();
         $counts = [
             'total' => Equipment::count(),
+            'total_units' => (int) Equipment::sum('stock'),
             'available' => Equipment::available()
                 ->whereDoesntHave('loanItems.loan', fn (Builder $loans) => $loans->whereIn('status', $pendingLoans))
                 ->count(),
+            'available_units' => (int) Equipment::available()->sum('available_stock'),
             'pending' => Equipment::whereHas('loanItems.loan', fn (Builder $loans) => $loans->whereIn('status', $pendingLoans))
                 ->count(),
             'loaned' => Equipment::where('status', 'prestado')->count(),
@@ -117,7 +119,9 @@ class EquipmentController extends Controller
         // Conteo rápido para insignias de estado
         $counts = [
             'total' => Equipment::count(),
+            'total_units' => (int) Equipment::sum('stock'),
             'disponible' => Equipment::where('status', 'disponible')->count(),
+            'available_units' => (int) Equipment::available()->sum('available_stock'),
             'prestado' => Equipment::where('status', 'prestado')->count(),
             'en_mantenimiento' => Equipment::where('status', 'en_mantenimiento')->count(),
             'baja' => Equipment::where('status', 'baja')->count(),
@@ -192,6 +196,7 @@ class EquipmentController extends Controller
             'inventory_code' => ['nullable', 'string', 'max:50', 'unique:equipment,inventory_code'],
             'specifications' => ['nullable', 'string'],
             'image_url' => ['nullable', 'string', 'max:500'],
+            'stock' => ['nullable', 'integer', 'min:1', 'max:9999'],
             'status' => ['nullable', 'in:disponible,prestado,en_mantenimiento,baja,reservado'],
             'physical_condition' => ['required', 'in:excelente,bueno,regular,malo'],
             'location' => ['required', 'string', 'max:100'],
@@ -210,6 +215,8 @@ class EquipmentController extends Controller
         }
 
         $validated['status'] = $validated['status'] ?? 'disponible';
+        $validated['stock'] = (int) ($validated['stock'] ?? 1);
+        $validated['available_stock'] = $validated['status'] === 'disponible' ? $validated['stock'] : 0;
 
         $item = Equipment::create($validated);
 
@@ -274,12 +281,34 @@ class EquipmentController extends Controller
             'inventory_code' => ['required', 'string', 'max:50', Rule::unique('equipment')->ignore($equipment->id)],
             'specifications' => ['nullable', 'string'],
             'image_url' => ['nullable', 'string', 'max:500'],
+            'stock' => ['nullable', 'integer', 'min:1', 'max:9999'],
+            'available_stock' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'status' => ['required', 'in:disponible,prestado,en_mantenimiento,baja,reservado'],
             'physical_condition' => ['required', 'in:excelente,bueno,regular,malo'],
             'location' => ['required', 'string', 'max:100'],
             'acquisition_date' => $acquisitionRules,
             'notes' => ['nullable', 'string'],
         ]);
+
+        $stock = (int) ($validated['stock'] ?? $equipment->stock ?? 1);
+        $validated['stock'] = max(1, $stock);
+
+        if (in_array($validated['status'], ['baja', 'en_mantenimiento', 'en_reparacion'], true)) {
+            $validated['available_stock'] = 0;
+        } elseif (array_key_exists('available_stock', $validated) && $validated['available_stock'] !== null) {
+            $availableStock = max(0, min($validated['stock'], (int) $validated['available_stock']));
+            $validated['available_stock'] = $availableStock;
+
+            if ($availableStock === 0 && $validated['status'] === 'disponible') {
+                $validated['status'] = 'prestado';
+            } elseif ($availableStock > 0 && in_array($validated['status'], ['prestado', 'reservado'], true)) {
+                $validated['status'] = 'disponible';
+            }
+        } else {
+            $validated['available_stock'] = $validated['status'] === 'disponible'
+                ? max(1, min($validated['stock'], (int) ($equipment->available_stock ?: $validated['stock'])))
+                : 0;
+        }
 
         $oldState = $equipment->only(array_keys($validated));
         $equipment->update($validated);
@@ -318,6 +347,7 @@ class EquipmentController extends Controller
         $oldStatus = $equipment->status;
         $equipment->update([
             'status' => 'baja',
+            'available_stock' => 0,
             'notes' => trim($equipment->notes . "\n[BAJA LÓGICA " . now()->toDateTimeString() . "]: " . $reason),
         ]);
 
@@ -339,7 +369,10 @@ class EquipmentController extends Controller
             return back()->with('error', 'Solo pueden reactivarse activos dados de baja.');
         }
 
-        $equipment->update(['status' => 'disponible']);
+        $equipment->update([
+            'status' => 'disponible',
+            'available_stock' => max(1, (int) ($equipment->stock ?? 1)),
+        ]);
         AuditService::log(
             'Equipment',
             $equipment->id,
@@ -377,7 +410,7 @@ class EquipmentController extends Controller
             $handle = fopen('php://output', 'w');
             // BOM UTF-8 para Excel
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
-            fputcsv($handle, ['ID Activo', 'Número de Serie', 'Nombre', 'Marca', 'Modelo', 'Categoría', 'Estatus', 'Condición Física', 'Ubicación', 'Fecha Adquisición']);
+            fputcsv($handle, ['ID Activo', 'Número de Serie', 'Nombre', 'Marca', 'Modelo', 'Categoría', 'Stock Disponible', 'Stock Total', 'Estatus', 'Condición Física', 'Ubicación', 'Fecha Adquisición']);
 
             foreach ($items as $item) {
                 fputcsv($handle, [
@@ -387,6 +420,8 @@ class EquipmentController extends Controller
                     $item->brand,
                     $item->model,
                     $item->category->name ?? 'N/A',
+                    $item->available_stock,
+                    $item->stock,
                     strtoupper($item->status),
                     ucfirst($item->physical_condition),
                     $item->location,

@@ -78,6 +78,7 @@
                             <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Equipo</th>
                             <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Categoría</th>
                             <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Ubicación</th>
+                            <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Stock</th>
                             <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Estado actual</th>
                             <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Disponibilidad real</th>
                             <th class="p-3.5 font-mono text-[10px] font-bold uppercase text-secondary">Condición</th>
@@ -108,6 +109,11 @@
                                 <td class="p-3.5 text-on-surface-variant dark:text-inverse-primary">{{ $item->category?->name ?? 'General' }}</td>
                                 <td class="p-3.5 text-on-surface-variant dark:text-inverse-primary">{{ $item->location }}</td>
                                 <td class="p-3.5">
+                                    <span class="inline-flex rounded-full {{ (int) $item->available_stock > 0 ? 'siga-badge-green' : 'siga-badge-red' }} px-2.5 py-1 font-mono text-[10px] font-bold">
+                                        {{ $item->available_stock }} / {{ $item->stock }}
+                                    </span>
+                                </td>
+                                <td class="p-3.5">
                                     @php
                                         $equipStatusBadge = match ($item->status) {
                                             'disponible' => 'siga-badge-green',
@@ -135,7 +141,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="p-8 text-center text-sm text-on-surface-variant dark:text-inverse-primary">
+                                <td colspan="8" class="p-8 text-center text-sm text-on-surface-variant dark:text-inverse-primary">
                                     No hay equipos que coincidan con los filtros seleccionados.
                                 </td>
                             </tr>

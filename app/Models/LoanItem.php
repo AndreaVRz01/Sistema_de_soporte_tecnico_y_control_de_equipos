@@ -15,6 +15,7 @@ class LoanItem extends Model
     protected $fillable = [
         'loan_id',
         'equipment_id',
+        'quantity',
         'condition_on_loan',
         'condition_on_return',
         'accessories_included',
@@ -26,6 +27,7 @@ class LoanItem extends Model
     protected function casts(): array
     {
         return [
+            'quantity' => 'integer',
             'returned_at' => 'datetime',
         ];
     }
