@@ -99,6 +99,9 @@
                     <p><span class="text-outline font-bold">Lugar donde se realiza el préstamo:</span> Módulo de Préstamos Edificio A planta baja</p>
                     <p><span class="text-outline font-bold">Ubicación de Uso:</span> {{ $loan->location_of_use ?? 'Campus Central' }}</p>
                     <p><span class="text-outline font-bold">Propósito:</span> {{ $loan->purpose }}</p>
+                    @if ($loan->kit)
+                        <p><span class="text-outline font-bold">Kit asignado:</span> {{ $loan->kit->name }} ({{ $loan->kit->code }})</p>
+                    @endif
                     <p><span class="text-outline font-bold">Fecha de Entrega:</span> {{ $loan->loan_date ? $loan->loan_date->format('d/m/Y H:i') : 'Pendiente' }}</p>
                     <p><span class="text-outline font-bold">Fecha Límite:</span> <span class="{{ $loan->isOverdue() ? 'text-error font-bold' : '' }}">{{ $loan->expected_return_date->format('d/m/Y H:i') }}</span></p>
                     <p><span class="text-outline font-bold">Fecha Devolución Real:</span> {{ $loan->actual_return_date ? $loan->actual_return_date->format('d/m/Y H:i') : 'No devuelto aún' }}</p>

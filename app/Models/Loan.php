@@ -15,6 +15,7 @@ class Loan extends Model
     protected $fillable = [
         'folio',
         'user_id',
+        'equipment_kit_id',
         'authorized_by_id',
         'dispatched_by_id',
         'received_by_id',
@@ -49,6 +50,11 @@ class Loan extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function kit(): BelongsTo
+    {
+        return $this->belongsTo(EquipmentKit::class, 'equipment_kit_id');
     }
 
     public function authorizedBy(): BelongsTo

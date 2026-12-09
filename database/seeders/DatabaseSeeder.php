@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\Equipment;
+use App\Models\EquipmentKit;
 use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Loan;
@@ -183,6 +184,8 @@ class DatabaseSeeder extends Seeder
                 'model' => 'Latitude 5420',
                 'specifications' => 'Intel Core i7 11va Gen, 16GB RAM, SSD 512GB NVMe, Pantalla 14" FHD. Incluye cargador tipo C.',
                 'image_url' => 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80',
+                'stock' => 2,
+                'available_stock' => 2,
                 'status' => 'disponible',
                 'physical_condition' => 'excelente',
                 'location' => 'Módulo de Préstamos Edificio A planta baja',
@@ -268,12 +271,87 @@ class DatabaseSeeder extends Seeder
                 'model' => 'ISR 1100',
                 'specifications' => '8 puertos Gigabit Ethernet, Soporte VPN y OSPF para prácticas de telecomunicaciones.',
                 'image_url' => 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
+                'stock' => 1,
+                'available_stock' => 1,
                 'status' => 'disponible',
                 'physical_condition' => 'excelente',
                 'location' => 'Laboratorio de Redes - Estante 4',
                 'acquisition_date' => '2023-11-05',
             ]
         );
+
+        $cableHdmi = Equipment::firstOrCreate(
+            ['inventory_code' => 'ACT-PER-HDMI-01'],
+            [
+                'category_id' => $catPerifericos->id,
+                'serial_number' => 'HDMI-2M-LOTE-01',
+                'name' => 'Cable HDMI Alta Velocidad 2m',
+                'brand' => 'Ugreen',
+                'model' => 'HD104',
+                'specifications' => 'Cable HDMI 2.0 compatible con 4K para conexión entre laptop y cañón proyector.',
+                'image_url' => 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80',
+                'stock' => 5,
+                'available_stock' => 5,
+                'status' => 'disponible',
+                'physical_condition' => 'excelente',
+                'location' => 'Módulo de Préstamos Edificio A planta baja',
+                'acquisition_date' => '2024-04-08',
+            ]
+        );
+
+        // 3.1 Kits de préstamo de ejemplo (validados contra el stock de cada componente)
+        $kitPresentacion = EquipmentKit::firstOrCreate(
+            ['code' => 'KIT-PRES-001'],
+            [
+                'name' => 'Kit Presentación',
+                'description' => 'Incluye cañón proyector y cable HDMI listos para conectar en aula o sala.',
+                'is_active' => true,
+            ]
+        );
+        if ($kitPresentacion->items()->count() === 0) {
+            $kitPresentacion->items()->createMany([
+                [
+                    'label' => 'Cañón / Proyector',
+                    'category_id' => $catProyectores->id,
+                    'quantity' => 1,
+                ],
+                [
+                    'label' => 'Cable HDMI',
+                    'category_id' => $catPerifericos->id,
+                    'match_keyword' => 'HDMI',
+                    'quantity' => 1,
+                ],
+            ]);
+        }
+
+        $kitPresentacionCompleta = EquipmentKit::firstOrCreate(
+            ['code' => 'KIT-COMP-001'],
+            [
+                'name' => 'Kit Presentación Completa',
+                'description' => 'Paquete completo con laptop, cañón proyector y cable HDMI.',
+                'is_active' => true,
+            ]
+        );
+        if ($kitPresentacionCompleta->items()->count() === 0) {
+            $kitPresentacionCompleta->items()->createMany([
+                [
+                    'label' => 'Laptop',
+                    'category_id' => $catLaptops->id,
+                    'quantity' => 1,
+                ],
+                [
+                    'label' => 'Cañón / Proyector',
+                    'category_id' => $catProyectores->id,
+                    'quantity' => 1,
+                ],
+                [
+                    'label' => 'Cable HDMI',
+                    'category_id' => $catPerifericos->id,
+                    'match_keyword' => 'HDMI',
+                    'quantity' => 1,
+                ],
+            ]);
+        }
 
         // 4. Préstamo de ejemplo activo
         $prestamoActivo = Loan::firstOrCreate(

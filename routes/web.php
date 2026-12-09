@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\IncidentController;
 use App\Http\Controllers\IncidentSparePartController;
+use App\Http\Controllers\KitController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicCatalogController;
@@ -88,6 +89,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/catalogo/solicitar', [PublicCatalogController::class, 'requestLoan'])->name('catalog.request');
         Route::get('/reportes/crear', [UserPortalController::class, 'createReport'])->name('reports.create');
         Route::post('/reportes', [UserPortalController::class, 'storeReport'])->name('reports.store');
+    });
+
+    Route::prefix('activos/kits')->name('kits.')->middleware('role:admin,supervisor,encargado_activos')->group(function () {
+        Route::get('/', [KitController::class, 'index'])->name('index');
+        Route::post('/', [KitController::class, 'store'])->name('store');
+        Route::put('/{kit}', [KitController::class, 'update'])->name('update');
+        Route::patch('/{kit}/estado', [KitController::class, 'toggle'])->name('toggle');
     });
 
     Route::prefix('activos/refacciones')->name('refacciones.')->middleware('role:admin,supervisor,encargado_activos')->group(function () {

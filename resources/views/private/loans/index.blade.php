@@ -155,10 +155,16 @@
                             <!-- Items Vinculados -->
                             <td class="p-3.5">
                                 <div class="flex flex-col gap-1">
+                                    @if ($loan->kit)
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container/30 px-2 py-0.5 font-mono text-[10px] font-bold text-secondary w-fit">
+                                            <span class="material-symbols-outlined text-xs">inventory_2</span>
+                                            {{ $loan->kit->name }}
+                                        </span>
+                                    @endif
                                     @foreach ($loan->items->take(2) as $item)
                                         <span class="inline-flex items-center gap-1 font-mono text-[11px] text-primary dark:text-surface">
                                             <span class="material-symbols-outlined text-xs text-secondary">devices</span>
-                                            {{ $item->equipment->inventory_code ?? 'ACT-000' }} ({{ $item->equipment->name ?? 'Equipo' }})
+                                            {{ $item->equipment->inventory_code ?? 'ACT-000' }} ({{ $item->equipment->name ?? 'Equipo' }})@if(($item->quantity ?? 1) > 1) ×{{ $item->quantity }}@endif
                                         </span>
                                     @endforeach
                                     @if ($loan->items->count() > 2)
@@ -311,13 +317,33 @@
                 </select>
             </div>
 
+            @if ($availableKits->isNotEmpty())
+                <!-- Selección de Kit Completo (opcional) -->
+                <div class="space-y-1">
+                    <label class="block font-mono text-xs font-bold text-primary dark:text-surface">O Seleccionar Kit de Préstamo Completo</label>
+                    <select name="equipment_kit_id" id="loanKitSelect" onchange="toggleLoanEquipmentSelect(this.value)" class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
+                        <option value="">-- Ningún kit (seleccionar activos individuales abajo) --</option>
+                        @foreach ($availableKits as $kit)
+                            @php
+                                $kEval = $kitEvaluations->get($kit->id);
+                                $kAvail = (bool) ($kEval['is_available'] ?? false);
+                                $kMissing = implode(', ', $kEval['missing_components'] ?? []);
+                            @endphp
+                            <option value="{{ $kit->id }}" {{ !$kAvail ? 'disabled' : '' }}>
+                                {{ $kit->name }} ({{ $kit->code }}) — {{ $kAvail ? "Disponible ({$kEval['available_kits']} kits)" : "AGOTADO · Falta: {$kMissing}" }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            @endif
+
             <!-- Selección de Equipos Disponibles -->
             <div class="space-y-1">
                 <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Activos Disponibles para Asignar *</label>
-                <select name="equipment_ids[]" multiple required class="neu-inset w-full px-3 py-2 rounded-xl text-xs h-32">
+                <select name="equipment_ids[]" id="loanEquipmentSelect" multiple required class="neu-inset w-full px-3 py-2 rounded-xl text-xs h-32">
                     @foreach ($availableEquipments as $eq)
                         <option value="{{ $eq->id }}">
-                            {{ $eq->inventory_code }} - {{ $eq->name }} (SN: {{ $eq->serial_number }}) [{{ $eq->location }}]
+                            {{ $eq->inventory_code }} - {{ $eq->name }} [Stock: {{ $eq->available_stock }}/{{ $eq->stock }}] (SN: {{ $eq->serial_number }}) [{{ $eq->location }}]
                         </option>
                     @endforeach
                 </select>
@@ -471,6 +497,17 @@
 </div>
 
 <script>
+    function toggleLoanEquipmentSelect(kitId) {
+        const select = document.getElementById('loanEquipmentSelect');
+        if (!select) return;
+        const hasKit = Boolean(kitId);
+        select.required = !hasKit;
+        select.disabled = hasKit;
+        if (hasKit) {
+            Array.from(select.options).forEach(opt => { opt.selected = false; });
+        }
+    }
+
     function openNewLoanModal() {
         document.getElementById('newLoanModal').classList.remove('hidden');
         if (window.sigaInitSchedulePickers) window.sigaInitSchedulePickers();

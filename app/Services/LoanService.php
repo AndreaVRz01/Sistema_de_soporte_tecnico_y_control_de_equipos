@@ -68,7 +68,7 @@ class LoanService
             }
 
             foreach ($equipment as $asset) {
-                if ($asset->status !== 'disponible' || $asset->functional_status === 'sin_funcionar') {
+                if (!$asset->isAvailable()) {
                     throw ValidationException::withMessages([
                         'equipment_ids' => "El activo {$asset->inventory_code} no está disponible para préstamo.",
                     ]);
@@ -94,9 +94,10 @@ class LoanService
                 };
                 $loan->items()->create([
                     'equipment_id' => $asset->id,
+                    'quantity' => 1,
                     'condition_on_loan' => $condition,
                 ]);
-                $asset->update(['status' => 'reservado']);
+                $asset->reserveUnits(1, 'reservado');
             }
 
             $this->activityLog->record($requester, 'prestamo.solicitado', $loan, [
@@ -179,10 +180,11 @@ class LoanService
 
             foreach ($loan->items as $item) {
                 $asset = Equipment::query()->lockForUpdate()->findOrFail($item->equipment_id);
-                if ($asset->status !== 'reservado') {
+                $qty = max(1, (int) ($item->quantity ?? 1));
+                if ($asset->status !== 'reservado' && !($asset->status === 'disponible' && (int) $asset->available_stock >= $qty)) {
                     throw ValidationException::withMessages(['loan' => 'Uno de los activos ya no está reservado.']);
                 }
-                $asset->update(['status' => 'prestado']);
+                $asset->dispatchReservedUnits($qty);
             }
 
             $loan->update([
@@ -243,11 +245,18 @@ class LoanService
                     'returned_at' => now(),
                 ]);
 
-                $item->equipment->update($damaged ? [
-                    'status' => 'en_reparacion',
-                    'functional_status' => 'parcialmente_funcional',
-                    'physical_condition' => 'malo',
-                ] : ['status' => 'disponible']);
+                $qty = max(1, (int) ($item->quantity ?? 1));
+                if ($damaged) {
+                    $item->equipment->markDamagedUnits('en_reparacion');
+                    if ((int) $item->equipment->available_stock <= 0) {
+                        $item->equipment->update([
+                            'functional_status' => 'parcialmente_funcional',
+                            'physical_condition' => 'malo',
+                        ]);
+                    }
+                } else {
+                    $item->equipment->releaseUnits($qty);
+                }
 
                 if ($damaged) {
                     $ticket = Incident::create([
@@ -386,10 +395,10 @@ class LoanService
     private function releaseReservedEquipment(Loan $loan): void
     {
         foreach ($loan->items as $item) {
-            Equipment::query()
-                ->whereKey($item->equipment_id)
-                ->where('status', 'reservado')
-                ->update(['status' => 'disponible']);
+            $asset = Equipment::query()->lockForUpdate()->find($item->equipment_id);
+            if ($asset) {
+                $asset->releaseUnits(max(1, (int) ($item->quantity ?? 1)));
+            }
         }
     }
 
