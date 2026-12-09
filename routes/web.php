@@ -133,7 +133,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('tickets')->name('incidents.')->middleware('role:admin,supervisor,encargado_activos,tecnico')->group(function () {
         Route::get('/', [IncidentController::class, 'index'])->name('index');
         Route::post('/', [IncidentController::class, 'store'])
-            ->middleware('role:admin,supervisor,encargado_activos')->name('store');
+            ->middleware('role:admin,supervisor,encargado_activos,tecnico')->name('store');
         Route::get('/{incident}', [IncidentController::class, 'show'])->name('show');
         Route::post('/{incident}/asignar', [IncidentController::class, 'assignTechnician'])
             ->middleware('role:admin,supervisor,encargado_activos')->name('assign');
