@@ -460,6 +460,15 @@
                         $placeholderMeta = $catPlaceholderIcon[$code] ?? ['icon' => 'devices', 'color' => 'text-primary/50'];
                         $condInfo        = $conditionLabels[$item->physical_condition] ?? ['label' => ucfirst($item->physical_condition), 'class' => 'siga-badge-gray'];
                         $friendlyCategory = $friendlyNames[$code] ?? ($item->category->name ?? 'Equipo institucional');
+                        $equipmentSpecs = trim((string) $item->specifications);
+                        preg_match_all('/[^,;.\n]*(?:cargador|cable|control remoto|adaptador|funda|estuche|bater[ií]a|bolsa)[^,;.\n]*/iu', $equipmentSpecs, $accessoryMatches);
+                        $loanIncludes = collect($accessoryMatches[0] ?? [])
+                            ->map(fn ($accessory) => trim(preg_replace('/^incluye\s+/iu', '', trim($accessory))))
+                            ->filter()
+                            ->unique()
+                            ->values()
+                            ->all();
+                        $catalogTitle = $item->catalogTitle();
                     @endphp
                     <article class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:bg-primary-container">
 
@@ -468,7 +477,7 @@
                             @if (!empty($item->image_url))
                                 <img
                                     src="{{ $item->image_url }}"
-                                    alt="Fotografía de {{ $item->name }}"
+                                    alt="Fotografía de {{ $catalogTitle }}"
                                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     loading="lazy"
                                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
@@ -502,27 +511,49 @@
                         </div>
 
                         {{-- Información del producto --}}
-                        <div class="flex flex-1 flex-col p-5">
+                        <div class="flex flex-1 flex-col p-4 sm:p-5">
                             {{-- Categoría amigable --}}
                             <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-secondary">{{ $friendlyCategory }}</span>
 
                             {{-- Nombre del equipo --}}
-                            <h3 class="mt-1 font-headline text-base font-bold leading-snug text-primary dark:text-surface group-hover:text-secondary transition-colors">
-                                {{ $item->name }}
+                            <h3 class="mt-1 font-headline text-lg font-bold leading-snug text-primary dark:text-surface group-hover:text-secondary transition-colors">
+                                {{ $catalogTitle }}
                             </h3>
 
                             {{-- Marca y Modelo --}}
-                            <div class="mt-1 flex items-center gap-1.5 font-body text-xs text-on-surface-variant dark:text-inverse-primary">
+                            <div class="mt-1 flex flex-wrap items-center gap-1.5 font-body text-xs text-on-surface-variant dark:text-inverse-primary">
                                 <span class="material-symbols-outlined text-sm text-outline">sell</span>
                                 <span class="font-medium text-primary dark:text-surface">{{ $item->brand }}</span>
-                                <span class="text-outline">·</span>
-                                <span>{{ $item->model }}</span>
+                                @if ($item->model)
+                                    <span class="text-outline">·</span>
+                                    <span>{{ $item->model }}</span>
+                                @endif
                             </div>
 
-                            {{-- Especificaciones / Detalles del equipo --}}
-                            <p class="mt-3 line-clamp-3 flex-1 text-xs leading-relaxed text-on-surface-variant dark:text-inverse-primary">
-                                {{ $item->specifications ?: 'Equipo disponible para actividades académicas, prácticas de laboratorio y proyectos institucionales.' }}
+                            <p class="mt-3 line-clamp-2 flex-1 text-xs leading-relaxed text-on-surface-variant dark:text-inverse-primary">
+                                {{ $equipmentSpecs ?: 'Equipo disponible para actividades académicas, prácticas de laboratorio y proyectos institucionales.' }}
                             </p>
+                            <button
+                                type="button"
+                                onclick="openEquipmentDetailsModal(@js([
+                                    'title' => $catalogTitle,
+                                    'brand' => $item->brand,
+                                    'model' => $item->model,
+                                    'code' => $item->inventory_code,
+                                    'category' => $friendlyCategory,
+                                    'specifications' => $equipmentSpecs,
+                                    'includes' => $loanIncludes,
+                                    'condition' => $condInfo['label'],
+                                    'location' => $item->location,
+                                    'available' => $item->isAvailable(),
+                                    'stock' => $item->available_stock . ' / ' . $item->stock,
+                                ]))"
+                                class="mt-2 inline-flex w-fit items-center gap-1 rounded-lg py-1 text-left text-xs font-bold text-primary underline decoration-outline-variant underline-offset-4 transition hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary dark:text-inverse-primary dark:hover:text-secondary-container cursor-pointer"
+                                aria-label="Ver más características de {{ $catalogTitle }}"
+                            >
+                                Ver más características
+                                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                            </button>
 
                             {{-- Datos lógicos: Stock, Ubicación y Estado físico --}}
                             <div class="mt-4 space-y-2 border-t border-outline-variant/40 pt-3">
@@ -566,7 +597,7 @@
                                     @if (Auth::user()->isUsuario())
                                         @if (Auth::user()->canBorrow())
                                             <button type="button"
-                                                onclick="openPublicLoanModal({{ $item->id }}, @js($item->name), @js($item->inventory_code), {{ (int) $item->available_stock }})"
+                                                onclick="openPublicLoanModal({{ $item->id }}, @js($catalogTitle), @js($item->inventory_code), {{ (int) $item->available_stock }})"
                                                 class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
                                                 <span class="material-symbols-outlined text-base">handshake</span>
                                                 <span>Solicitar préstamo</span>
@@ -625,6 +656,49 @@
         </div>
     </div>
 </section>
+
+<div id="equipmentDetailsModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-primary/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="equipmentDetailsTitle">
+    <div class="neu-raised flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant/40 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 border-b border-outline-variant/40 p-5 sm:p-6">
+            <div class="min-w-0">
+                <span id="equipmentDetailsCategory" class="font-mono text-[10px] font-bold uppercase tracking-widest text-secondary"></span>
+                <h2 id="equipmentDetailsTitle" class="mt-1 font-headline text-xl font-bold text-primary dark:text-surface sm:text-2xl"></h2>
+                <p id="equipmentDetailsModel" class="mt-1 text-sm text-on-surface-variant dark:text-inverse-primary"></p>
+            </div>
+            <button type="button" id="closeEquipmentDetailsModal" aria-label="Cerrar características del equipo" class="shrink-0 rounded-lg p-2 text-outline transition hover:bg-surface-container hover:text-primary dark:hover:bg-primary-container cursor-pointer">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <div class="space-y-5 overflow-y-auto p-5 sm:p-6">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-surface-container-low p-3 dark:bg-primary/60">
+                    <span class="font-mono text-[10px] font-bold uppercase text-outline">Código de inventario</span>
+                    <p id="equipmentDetailsCode" class="mt-1 break-all font-mono text-sm font-bold text-primary dark:text-surface"></p>
+                </div>
+                <div class="rounded-xl bg-surface-container-low p-3 dark:bg-primary/60">
+                    <span class="font-mono text-[10px] font-bold uppercase text-outline">Disponibilidad</span>
+                    <p id="equipmentDetailsAvailability" class="mt-1 text-sm font-bold"></p>
+                </div>
+                <div class="rounded-xl bg-surface-container-low p-3 dark:bg-primary/60">
+                    <span class="font-mono text-[10px] font-bold uppercase text-outline">Estado físico</span>
+                    <p id="equipmentDetailsCondition" class="mt-1 text-sm font-bold text-primary dark:text-surface"></p>
+                </div>
+                <div class="rounded-xl bg-surface-container-low p-3 dark:bg-primary/60">
+                    <span class="font-mono text-[10px] font-bold uppercase text-outline">Lugar de entrega</span>
+                    <p id="equipmentDetailsLocation" class="mt-1 text-sm font-bold text-primary dark:text-surface"></p>
+                </div>
+            </div>
+            <section>
+                <h3 class="font-headline text-sm font-bold text-primary dark:text-surface">Especificaciones técnicas</h3>
+                <p id="equipmentDetailsSpecs" class="mt-2 whitespace-pre-line rounded-xl border border-outline-variant/40 bg-surface-container-low/70 p-4 text-sm leading-relaxed text-on-surface-variant dark:bg-primary/50 dark:text-inverse-primary"></p>
+            </section>
+            <section>
+                <h3 class="font-headline text-sm font-bold text-primary dark:text-surface">Qué incluye el préstamo</h3>
+                <ul id="equipmentDetailsIncludes" class="mt-2 space-y-2 text-sm text-on-surface-variant dark:text-inverse-primary"></ul>
+            </section>
+        </div>
+    </div>
+</div>
 
 @if (!$isInternalCatalog)
 <!-- ========================================================================= -->
@@ -842,6 +916,78 @@
 @endauth
 
 <script>
+    const equipmentDetailsModal = document.getElementById('equipmentDetailsModal');
+    const equipmentDetailsCloseButton = document.getElementById('closeEquipmentDetailsModal');
+    let equipmentDetailsPreviousFocus = null;
+    let equipmentDetailsPreviousOverflow = '';
+
+    function openEquipmentDetailsModal(equipment) {
+        if (!equipmentDetailsModal) return;
+
+        equipmentDetailsPreviousFocus = document.activeElement;
+        equipmentDetailsPreviousOverflow = document.body.style.overflow;
+        document.getElementById('equipmentDetailsTitle').textContent = equipment.title || 'Equipo';
+        document.getElementById('equipmentDetailsCategory').textContent = equipment.category || 'Equipo institucional';
+        document.getElementById('equipmentDetailsModel').textContent = [
+            equipment.brand,
+            equipment.model ? `Modelo ${equipment.model}` : '',
+        ].filter(Boolean).join(' · ');
+        document.getElementById('equipmentDetailsCode').textContent = equipment.code || 'No registrado';
+        document.getElementById('equipmentDetailsAvailability').textContent = equipment.available
+            ? `Disponible · Stock ${equipment.stock}`
+            : `No disponible · Stock ${equipment.stock}`;
+        document.getElementById('equipmentDetailsAvailability').className = equipment.available
+            ? 'mt-1 text-sm font-bold text-emerald-700 dark:text-emerald-400'
+            : 'mt-1 text-sm font-bold text-error';
+        document.getElementById('equipmentDetailsCondition').textContent = equipment.condition || 'No registrada';
+        document.getElementById('equipmentDetailsLocation').textContent = equipment.location || 'Consulta el lugar de entrega con el personal';
+        document.getElementById('equipmentDetailsSpecs').textContent = equipment.specifications || 'No se registraron especificaciones técnicas para este equipo.';
+
+        const includesList = document.getElementById('equipmentDetailsIncludes');
+        includesList.replaceChildren();
+        if (equipment.includes && equipment.includes.length > 0) {
+            equipment.includes.forEach((item) => {
+                const listItem = document.createElement('li');
+                listItem.className = 'flex items-start gap-2';
+                const icon = document.createElement('span');
+                icon.className = 'material-symbols-outlined text-base text-secondary';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = 'check_circle';
+                const text = document.createElement('span');
+                text.textContent = item;
+                listItem.append(icon, text);
+                includesList.append(listItem);
+            });
+        } else {
+            const listItem = document.createElement('li');
+            listItem.textContent = 'No se registraron accesorios específicos para este equipo.';
+            includesList.append(listItem);
+        }
+
+        equipmentDetailsModal.classList.remove('hidden');
+        equipmentDetailsModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        equipmentDetailsCloseButton?.focus();
+    }
+
+    function closeEquipmentDetailsModal() {
+        if (!equipmentDetailsModal) return;
+        equipmentDetailsModal.classList.add('hidden');
+        equipmentDetailsModal.classList.remove('flex');
+        document.body.style.overflow = equipmentDetailsPreviousOverflow;
+        equipmentDetailsPreviousFocus?.focus();
+    }
+
+    equipmentDetailsCloseButton?.addEventListener('click', closeEquipmentDetailsModal);
+    equipmentDetailsModal?.addEventListener('click', (event) => {
+        if (event.target === equipmentDetailsModal) closeEquipmentDetailsModal();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && equipmentDetailsModal && !equipmentDetailsModal.classList.contains('hidden')) {
+            closeEquipmentDetailsModal();
+        }
+    });
+
     // Términos y condiciones
     const termsModal = document.getElementById('terms-modal');
     const termsClosers = document.querySelectorAll('[data-close-terms]');

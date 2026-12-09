@@ -80,6 +80,79 @@ class Equipment extends Model
         return $this->belongsTo(Category::class);
     }
 
+    public function catalogTitle(): string
+    {
+        $name = mb_strtolower($this->name);
+        $model = mb_strtolower((string) $this->model);
+        $brand = trim((string) $this->brand);
+        $desktop = str_contains($name, 'escritorio')
+            || str_contains($name, 'desktop')
+            || str_contains($name, 'torre')
+            || str_contains($name, 'optiplex')
+            || str_contains($name, 'thinkcentre')
+            || str_contains($name, 'prodesk')
+            || str_contains($name, 'elitedesk')
+            || str_contains($model, 'optiplex')
+            || str_contains($model, 'thinkcentre')
+            || str_contains($model, 'prodesk')
+            || str_contains($model, 'elitedesk');
+
+        $type = match ($this->category?->code) {
+            'LAP' => $desktop ? 'Computadora' : 'Laptop',
+            'PROY' => str_contains($name, 'pantalla') || str_contains($name, 'monitor') ? 'Pantalla' : 'Proyector',
+            'AUD' => str_contains($name, 'micrófono') || str_contains($name, 'microfono')
+                ? 'Micrófono'
+                : (str_contains($name, 'audífono') || str_contains($name, 'audifono') || str_contains($name, 'auricular')
+                    ? 'Audífonos'
+                    : 'Bocina'),
+            'RED' => str_contains($name, 'router')
+                ? 'Router'
+                : (str_contains($name, 'switch')
+                    ? 'Switch de red'
+                    : (str_contains($name, 'cable') ? 'Cable de red' : 'Equipo de red')),
+            'PER' => str_contains($name, 'teclado')
+                ? 'Teclado'
+                : (str_contains($name, 'mouse') || str_contains($name, 'ratón') || str_contains($name, 'raton')
+                    ? 'Mouse'
+                    : (str_contains($name, 'adaptador')
+                        ? 'Adaptador'
+                        : (str_contains($name, 'cable') ? 'Cable' : 'Accesorio'))),
+            default => $this->inferredCatalogType($name),
+        };
+
+        return trim($type.' '.$brand);
+    }
+
+    private function inferredCatalogType(string $name): string
+    {
+        foreach ([
+            'laptop' => 'Laptop',
+            'notebook' => 'Laptop',
+            'computadora' => 'Computadora',
+            'desktop' => 'Computadora',
+            'proyector' => 'Proyector',
+            'pantalla' => 'Pantalla',
+            'monitor' => 'Pantalla',
+            'micrófono' => 'Micrófono',
+            'microfono' => 'Micrófono',
+            'bocina' => 'Bocina',
+            'teclado' => 'Teclado',
+            'mouse' => 'Mouse',
+            'ratón' => 'Mouse',
+            'raton' => 'Mouse',
+            'router' => 'Router',
+            'switch' => 'Switch de red',
+            'adaptador' => 'Adaptador',
+            'cable' => 'Cable',
+        ] as $keyword => $type) {
+            if (str_contains($name, $keyword)) {
+                return $type;
+            }
+        }
+
+        return 'Equipo';
+    }
+
     public function loanItems(): HasMany
     {
         return $this->hasMany(LoanItem::class);
