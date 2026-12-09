@@ -125,9 +125,9 @@
             <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-secondary-container">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
                 Catálogo institucional · {{ $availableEquipmentCount }} unidades disponibles
-                @if ($totalKitsCount > 0)
+                @auth
                     · {{ $availableKitsCount }}/{{ $totalKitsCount }} kits disponibles
-                @endif
+                @endauth
             </span>
             <h1 class="mt-4 font-headline text-3xl font-bold tracking-tight sm:text-5xl">Encuentra el equipo que necesitas</h1>
             <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
@@ -232,7 +232,6 @@
                             <span class="material-symbols-outlined text-lg shrink-0">inventory_2</span>
                             <span class="min-w-0 truncate">Kits de Préstamo</span>
                         </span>
-                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
                     </a>
                 @endif
                 @foreach ($categories as $cat)
@@ -289,7 +288,11 @@
                             <h2 class="font-headline text-2xl font-bold text-primary dark:text-surface">Kits de Préstamo</h2>
                         </div>
                         <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">
-                            {{ $availableKitsCount }} de {{ $kits->count() }} {{ $kits->count() === 1 ? 'kit completo disponible' : 'kits completos disponibles' }}
+                            @auth
+                                {{ $availableKitsCount }} de {{ $kits->count() }} {{ $kits->count() === 1 ? 'kit completo disponible' : 'kits completos disponibles' }}
+                            @else
+                                {{ $kits->count() }} {{ $kits->count() === 1 ? 'kit disponible en el catálogo' : 'kits disponibles en el catálogo' }}
+                            @endauth
                         </p>
                     </div>
 
@@ -310,7 +313,11 @@
                                         @if ($kitAvailable)
                                             <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white shadow-xs">
                                                 <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-                                                Disponible · {{ $kitEval['available_kits'] }} {{ $kitEval['available_kits'] === 1 ? 'kit' : 'kits' }}
+                                                @auth
+                                                    Disponible · {{ $kitEval['available_kits'] }} {{ $kitEval['available_kits'] === 1 ? 'kit' : 'kits' }}
+                                                @else
+                                                    Disponible
+                                                @endauth
                                             </span>
                                         @else
                                             <span class="inline-flex items-center gap-1.5 rounded-full bg-error px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white shadow-xs">
@@ -339,9 +346,11 @@
                                                         </span>
                                                         <span>{{ $comp['required'] }}× {{ $comp['label'] }}</span>
                                                     </span>
+                                                    @auth
                                                     <span class="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold {{ $comp['is_sufficient'] ? 'siga-badge-green' : 'siga-badge-red' }}">
                                                         {{ $comp['available'] }} disp.
                                                     </span>
+                                                    @endauth
                                                 </li>
                                             @endforeach
                                         </ul>
@@ -1080,15 +1089,7 @@
         if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
         if (searchSuggestions) searchSuggestions.classList.add('hidden');
         // Enviar formulario para recargar resultados limpios
-        document.getElementById('catalogSearchForm').submit();
-    }
-
-    if (searchInput) {
-        function escapeHtml(text) {
-            return String(text ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-
+        document
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
@@ -1096,8 +1097,13 @@
 
         function fetchAndRenderSuggestions(query) {
            
+            fetch
             fetch(`{{ route('public.catalog.suggestions') }}?q=${encodeURIComponent(query)}`, {
-                headers: { 'Accept': 'application/json' }
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                },
             })
                 .then(res => {
                     if (!res.ok) throw new Error('Error al consultar sugerencias');
