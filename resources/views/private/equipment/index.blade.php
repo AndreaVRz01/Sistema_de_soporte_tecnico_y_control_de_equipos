@@ -34,6 +34,10 @@
                 <span>+ Registrar Activo</span>
             </button>
         @endif
+        <a href="{{ route('equipment.index') }}" class="neu-btn-secondary px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-secondary flex items-center gap-1.5 hover:text-primary transition-all">
+            <span class="material-symbols-outlined text-base">fact_check</span>
+            <span>Revisar equipos</span>
+        </a>
     </div>
 @endsection
 

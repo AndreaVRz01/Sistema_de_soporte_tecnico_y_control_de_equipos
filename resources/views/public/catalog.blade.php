@@ -249,7 +249,9 @@
                             <span class="material-symbols-outlined text-lg shrink-0">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
                             <span class="min-w-0 truncate">{{ $cName }}</span>
                         </span>
-                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
+                        @if (Auth::check())
+                            <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>
@@ -497,7 +499,7 @@
                             @if ($item->isAvailable())
                                 <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
                                     <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-                                    Disponible · {{ $item->available_stock }} {{ (int) $item->available_stock === 1 ? 'unidad' : 'unidades' }}
+                                    Disponible
                                 </span>
                             @else
                                 <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-error/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
@@ -546,7 +548,7 @@
                                     'condition' => $condInfo['label'],
                                     'location' => $item->location,
                                     'available' => $item->isAvailable(),
-                                    'stock' => $item->available_stock . ' / ' . $item->stock,
+                                    'stock' => Auth::check() ? ($item->available_stock . ' / ' . $item->stock) : null,
                                 ]))"
                                 class="mt-2 inline-flex w-fit items-center gap-1 rounded-lg py-1 text-left text-xs font-bold text-primary underline decoration-outline-variant underline-offset-4 transition hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary dark:text-inverse-primary dark:hover:text-secondary-container cursor-pointer"
                                 aria-label="Ver más características de {{ $catalogTitle }}"
@@ -563,7 +565,11 @@
                                         Stock disponible:
                                     </span>
                                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold {{ $item->isAvailable() ? 'siga-badge-green' : 'siga-badge-red' }}">
-                                        {{ $item->available_stock }} / {{ $item->stock }} {{ (int) $item->stock === 1 ? 'unidad' : 'unidades' }}
+                                        @if ($isInternalCatalog)
+                                            {{ $item->available_stock }} / {{ $item->stock }} {{ (int) $item->stock === 1 ? 'unidad' : 'unidades' }}
+                                        @else
+                                            Consultar disponibilidad
+                                        @endif
                                     </span>
                                 </div>
                                 <div class="flex items-start justify-between gap-3 text-xs">
@@ -934,8 +940,8 @@
         ].filter(Boolean).join(' · ');
         document.getElementById('equipmentDetailsCode').textContent = equipment.code || 'No registrado';
         document.getElementById('equipmentDetailsAvailability').textContent = equipment.available
-            ? `Disponible · Stock ${equipment.stock}`
-            : `No disponible · Stock ${equipment.stock}`;
+            ? 'Disponible'
+            : 'No disponible';
         document.getElementById('equipmentDetailsAvailability').className = equipment.available
             ? 'mt-1 text-sm font-bold text-emerald-700 dark:text-emerald-400'
             : 'mt-1 text-sm font-bold text-error';
@@ -1026,7 +1032,9 @@
         document.getElementById('publicLoanKitId').value = '';
         document.getElementById('publicLoanSelectionType').textContent = 'Equipo Seleccionado:';
         document.getElementById('publicLoanEquipName').textContent = name;
-        document.getElementById('publicLoanEquipCode').textContent = `Código: ${code} · Stock disponible: ${availableStock}`;
+        document.getElementById('publicLoanEquipCode').textContent = @js($isInternalCatalog)
+            ? `Código: ${code} · Stock disponible: ${availableStock}`
+            : `Código: ${code}`;
 
         const qtyWrapper = document.getElementById('publicLoanQuantityWrapper');
         const qtyInput = document.getElementById('publicLoanQuantity');
@@ -1080,12 +1088,14 @@
             return String(text ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
+
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
 
         function fetchAndRenderSuggestions(query) {
+           
             fetch(`{{ route('public.catalog.suggestions') }}?q=${encodeURIComponent(query)}`, {
                 headers: { 'Accept': 'application/json' }
             })

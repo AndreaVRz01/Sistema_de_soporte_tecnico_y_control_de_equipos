@@ -13,12 +13,10 @@
     </div>
 
     <div class="flex items-center gap-2">
-        @unless (Auth::user()->isTecnico())
             <button type="button" onclick="openNewTicketModal()" class="neu-btn-primary px-4 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
                 <span class="material-symbols-outlined text-base">build_circle</span>
                 <span>+ Generar Ticket</span>
             </button>
-        @endunless
     </div>
 @endsection
 
@@ -268,7 +266,7 @@
             </button>
         </div>
 
-        <form method="POST" action="{{ route('incidents.store') }}" class="space-y-4">
+        <form method="POST" action="{{ route('incidents.store') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
 
             <!-- Selección de Activo -->
@@ -331,11 +329,66 @@
                 </div>
             </div>
 
+            <!-- Datos específicos del incidente -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                    <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Fecha y hora del incidente</label>
+                    <input type="datetime-local" name="occurred_at" value="{{ old('occurred_at') }}" class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Área o componente afectado</label>
+                    <input type="text" name="affected_area" value="{{ old('affected_area') }}" maxlength="150" placeholder="Ej. Puerto HDMI, batería, sistema" class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-mono text-xs font-bold text-primary dark:text-surface">¿La falla es reproducible?</label>
+                    <select name="reproducible" class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
+                        <option value="no_aplica">No aplica</option>
+                        <option value="si" @selected(old('reproducible') === 'si')>Sí</option>
+                        <option value="no" @selected(old('reproducible') === 'no')>No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Impacto operativo y acciones realizadas</label>
+                <textarea name="impact" rows="2" maxlength="2000" placeholder="Describe cómo afecta el servicio y qué pruebas o acciones ya se realizaron." class="neu-inset w-full px-3 py-2 rounded-xl text-xs">{{ old('impact') }}</textarea>
+            </div>
+
             <!-- Descripción Detallada -->
             <div class="space-y-1">
                 <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Descripción Detallada del Síntoma o Alcance *</label>
                 <textarea name="description" rows="3" required placeholder="Detalle las pruebas preliminares realizadas, códigos de error en pantalla o causas de la falla..." class="neu-inset w-full px-3 py-2 rounded-xl text-xs"></textarea>
             </div>
+
+            <!-- Fotos de evidencia (opcional) -->
+            <div class="space-y-1">
+                <label class="block font-mono text-xs font-bold text-primary dark:text-surface">Fotos de evidencia (opcional)</label>
+                <input type="file" name="evidence_photos[]" accept="image/jpeg,image/png,image/webp" multiple class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
+                <p class="text-[10px] text-outline">Máximo 5 imágenes, 5 MB por archivo.</p>
+            </div>
+
+            @if (Auth::user()->isTecnico())
+                <div class="rounded-xl border border-secondary/30 p-4 space-y-3">
+                    <label class="flex items-center gap-2 text-xs font-bold text-primary dark:text-surface">
+                        <input type="checkbox" name="needs_spare_parts" value="1" id="needs-spare-parts" @checked(old('needs_spare_parts')) class="rounded" />
+                        Solicitar refacciones para este ticket (opcional)
+                    </label>
+                    <div id="spare-parts-create-fields" class="hidden space-y-3">
+                        @if ($refaccionesDisponibles->isNotEmpty())
+                            <select name="items[0][refaccion_id]" class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
+                                <option value="">Selecciona una refacción disponible</option>
+                                @foreach ($refaccionesDisponibles as $refaccion)
+                                    <option value="{{ $refaccion->id }}">{{ $refaccion->nombre }} ({{ $refaccion->codigo }}) — Stock {{ $refaccion->stock }}</option>
+                                @endforeach
+                            </select>
+                            <input type="number" name="items[0][cantidad]" min="1" max="1000000" value="1" class="neu-inset w-full px-3 py-2 rounded-xl text-xs" placeholder="Cantidad" />
+                        @else
+                            <p class="text-xs text-outline">No hay refacciones disponibles en este momento.</p>
+                        @endif
+                        <textarea name="spare_parts_justificacion" maxlength="500" rows="2" placeholder="Justificación técnica para solicitar la refacción" class="neu-inset w-full px-3 py-2 rounded-xl text-xs">{{ old('spare_parts_justificacion') }}</textarea>
+                    </div>
+                </div>
+            @endif
 
             <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
                 <button type="button" onclick="closeNewTicketModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline">
@@ -437,6 +490,16 @@
     function closeResolveModal() {
         document.getElementById('modalResolveTicket').classList.add('hidden');
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const needsSpareParts = document.getElementById('needs-spare-parts');
+        const spareFields = document.getElementById('spare-parts-create-fields');
+        if (needsSpareParts && spareFields) {
+            const toggle = () => spareFields.classList.toggle('hidden', !needsSpareParts.checked);
+            needsSpareParts.addEventListener('change', toggle);
+            toggle();
+        }
+    });
 </script>
 @endsection
 

@@ -355,6 +355,36 @@
         </div>
     </div>
 
+    <!-- Información Adicional del Ticket -->
+    <div class="neu-raised rounded-2xl p-6 space-y-4">
+        <div class="flex items-center gap-2 pb-3 border-b border-outline-variant/30">
+            <span class="material-symbols-outlined text-secondary text-xl">info</span>
+            <h3 class="font-headline text-base font-bold text-primary dark:text-surface">Información Adicional</h3>
+        </div>
+
+        @if ($incident->occurred_at || $incident->affected_area || $incident->impact)
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-outline-variant/30">
+                @if ($incident->occurred_at)<div><span class="font-mono text-[10px] text-outline uppercase block">Ocurrencia</span><span class="font-bold">{{ $incident->occurred_at->format('d/m/Y H:i') }}</span></div>@endif
+                @if ($incident->affected_area)<div><span class="font-mono text-[10px] text-outline uppercase block">Área / Componente</span><span class="font-bold">{{ $incident->affected_area }}</span></div>@endif
+                <div><span class="font-mono text-[10px] text-outline uppercase block">Reproducible</span><span class="font-bold">{{ $incident->reproducible === 'si' ? 'Sí' : ($incident->reproducible === 'no' ? 'No' : 'No aplica') }}</span></div>
+            </div>
+            @if ($incident->impact)<div class="p-3 rounded-xl neu-inset"><span class="font-mono text-[10px] text-secondary font-bold uppercase block">Impacto y acciones previas</span><p class="mt-1">{{ $incident->impact }}</p></div>@endif
+        @endif
+
+        @if (!empty($incident->evidence_paths))
+            <div class="space-y-2">
+                <span class="font-mono text-[10px] text-outline uppercase font-bold block">Evidencia fotográfica</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    @foreach ($incident->evidence_paths as $path)
+                        <a href="{{ asset('storage/' . $path) }}" target="_blank" class="block overflow-hidden rounded-xl border border-outline-variant/40">
+                            <img src="{{ asset('storage/' . $path) }}" alt="Evidencia del ticket {{ $incident->ticket_code }}" class="h-24 w-full object-cover" />
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+    </div>
+
 </div>
 @endsection
 

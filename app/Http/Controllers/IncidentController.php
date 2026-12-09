@@ -6,6 +6,7 @@ use App\Models\Equipment;
 use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Refaccion;
+use App\Models\SolicitudRefaccion;
 use App\Models\User;
 use App\Services\AuditService;
 use Illuminate\Http\JsonResponse;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Illuminate\Validation\ValidationException;
 
 class IncidentController extends Controller
 {
@@ -92,8 +94,11 @@ class IncidentController extends Controller
         $equipmentList = Equipment::where('status', '!=', 'baja')
             ->orderBy('name')
             ->get();
+        $refaccionesDisponibles = Auth::user()->isTecnico()
+            ? Refaccion::disponibles()->orderBy('nombre')->get()
+            : collect();
 
-        return view('private.incidents.index', compact('incidents', 'counts', 'technicians', 'equipmentList'));
+        return view('private.incidents.index', compact('incidents', 'counts', 'technicians', 'equipmentList', 'refaccionesDisponibles'));
     }
 
     /**
@@ -112,11 +117,36 @@ class IncidentController extends Controller
                 Rule::exists('users', 'id')->where('role', User::ROLE_TECNICO)->where('status', 'activo'),
             ],
             'estimated_cost' => ['nullable', 'numeric', 'min:0'],
+            'occurred_at' => ['nullable', 'date'],
+            'affected_area' => ['nullable', 'string', 'max:150'],
+            'reproducible' => ['nullable', 'in:si,no,no_aplica'],
+            'impact' => ['nullable', 'string', 'max:2000'],
+            'evidence_photos' => ['nullable', 'array', 'max:5'],
+            'evidence_photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'needs_spare_parts' => ['nullable', 'boolean'],
+            'items' => ['nullable', 'array', 'max:10'],
+            'items.*.refaccion_id' => ['nullable', 'integer', 'distinct', 'exists:refacciones,id'],
+            'items.*.cantidad' => ['nullable', 'integer', 'min:1', 'max:1000000'],
+            'spare_parts_justificacion' => ['nullable', 'string', 'max:500'],
         ], [
             'equipment_id.required' => 'Debe asociar un activo patrimonial al ticket.',
             'title.required' => 'Especifique el título o síntoma general de la falla.',
             'description.required' => 'La descripción detallada del problema es requerida.',
         ]);
+
+        if (!empty($validated['needs_spare_parts']) && !Auth::user()->isTecnico()) {
+            throw ValidationException::withMessages([
+                'needs_spare_parts' => 'Solo un técnico puede solicitar refacciones al crear el ticket.',
+            ]);
+        }
+
+        if (!empty($validated['needs_spare_parts'])) {
+            if (empty($validated['items']) || empty($validated['spare_parts_justificacion'])) {
+                throw ValidationException::withMessages([
+                    'items' => 'Seleccione al menos una refacción y escriba la justificación técnica.',
+                ]);
+            }
+        }
 
         $year = date('Y');
         $nextNumber = Incident::whereYear('created_at', $year)->count() + 1;
@@ -125,13 +155,28 @@ class IncidentController extends Controller
         DB::beginTransaction();
         try {
             $operatorId = Auth::id();
-            $status = !empty($validated['assigned_technician_id']) ? 'asignado' : 'reportado';
+            $assignedTechnicianId = Auth::user()->isTecnico()
+                ? $operatorId
+                : ($validated['assigned_technician_id'] ?? null);
+            $status = $assignedTechnicianId ? 'asignado' : 'reportado';
+
+            // Mover el equipo a estatus en_mantenimiento
+            $eq = Equipment::findOrFail($validated['equipment_id']);
+            $eq->update(['status' => 'en_mantenimiento']);
+
+            // Guardar fotos de evidencia
+            $evidencePaths = [];
+            if ($request->hasFile('evidence_photos')) {
+                foreach ($request->file('evidence_photos') as $photo) {
+                    $evidencePaths[] = $photo->store('evidence/tickets', 'public');
+                }
+            }
 
             $incident = Incident::create([
                 'ticket_code' => $ticketCode,
                 'equipment_id' => $validated['equipment_id'],
                 'reported_by_id' => $operatorId,
-                'assigned_technician_id' => $validated['assigned_technician_id'] ?? null,
+                'assigned_technician_id' => $assignedTechnicianId,
                 'title' => $validated['title'],
                 'description' => $validated['description'],
                 'type' => $validated['type'],
@@ -139,11 +184,12 @@ class IncidentController extends Controller
                 'status' => $status,
                 'estimated_cost' => $validated['estimated_cost'] ?? 0.00,
                 'reported_at' => now(),
+                'occurred_at' => $validated['occurred_at'] ?? null,
+                'affected_area' => $validated['affected_area'] ?? null,
+                'reproducible' => $validated['reproducible'] ?? 'no_aplica',
+                'impact' => $validated['impact'] ?? null,
+                'evidence_paths' => $evidencePaths,
             ]);
-
-            // Mover el equipo a estatus en_mantenimiento
-            $eq = Equipment::findOrFail($validated['equipment_id']);
-            $eq->update(['status' => 'en_mantenimiento']);
 
             // Crear bitácora inicial del ticket
             IncidentLog::create([
@@ -154,6 +200,26 @@ class IncidentController extends Controller
                 'status_before' => 'disponible',
                 'status_after' => $status,
             ]);
+
+            if (!empty($validated['needs_spare_parts']) && Auth::user()->isTecnico()) {
+                foreach ($validated['items'] as $item) {
+                    $refaccion = Refaccion::query()->lockForUpdate()->findOrFail($item['refaccion_id']);
+                    if ($refaccion->estado !== 'activa' || $refaccion->stock < (int) $item['cantidad']) {
+                        throw ValidationException::withMessages([
+                            'items' => "La refacción {$refaccion->nombre} no está activa o no tiene existencia suficiente.",
+                        ]);
+                    }
+
+                    SolicitudRefaccion::create([
+                        'incident_id' => $incident->id,
+                        'refaccion_id' => $refaccion->id,
+                        'solicitada_por_id' => $operatorId,
+                        'cantidad' => (int) $item['cantidad'],
+                        'justificacion' => $validated['spare_parts_justificacion'],
+                        'estado' => 'pendiente',
+                    ]);
+                }
+            }
 
             DB::commit();
 
