@@ -46,31 +46,10 @@ class UserPortalController extends Controller
             'title' => ['required', 'string', 'max:150'],
             'description' => ['required', 'string', 'max:10000'],
             'type' => ['required', 'in:hardware,software,daño_fisico,desgaste_natural,perdida_accesorio,mantenimiento_preventivo'],
-            'occurred_at' => ['nullable', 'date'],
-            'affected_area' => ['nullable', 'string', 'max:150'],
-            'reproducible' => ['nullable', 'in:si,no,no_aplica'],
-            'impact' => ['nullable', 'string', 'max:2000'],
-            'evidence_photos' => ['nullable', 'array', 'max:5'],
-            'evidence_photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         $user = $request->user();
         $ticket = $tickets->createTicket($user, $validated);
-
-        $evidencePaths = [];
-        if ($request->hasFile('evidence_photos')) {
-            foreach ($request->file('evidence_photos') as $photo) {
-                $evidencePaths[] = $photo->store('evidence/tickets', 'public');
-            }
-        }
-
-        $ticket->update([
-            'occurred_at' => $validated['occurred_at'] ?? null,
-            'affected_area' => $validated['affected_area'] ?? null,
-            'reproducible' => $validated['reproducible'] ?? 'no_aplica',
-            'impact' => $validated['impact'] ?? null,
-            'evidence_paths' => $evidencePaths,
-        ]);
 
         AuditService::log(
             'Incident',

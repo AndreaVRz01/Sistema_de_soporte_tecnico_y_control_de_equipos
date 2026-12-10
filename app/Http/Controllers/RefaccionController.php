@@ -13,38 +13,15 @@ use Illuminate\View\View;
 
 class RefaccionController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $query = Refaccion::query();
-
-        if ($search = trim((string) $request->input('search'))) {
-            $query->where(function ($matches) use ($search) {
-                $matches->where('nombre', 'like', "%{$search}%")
-                    ->orWhere('codigo', 'like', "%{$search}%")
-                    ->orWhere('compatibilidad', 'like', "%{$search}%")
-                    ->orWhere('descripcion', 'like', "%{$search}%");
-            });
-        }
-
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->input('estado'));
-        }
-
-        $refacciones = $query->orderBy('nombre')->paginate(15)->withQueryString();
+        $refacciones = Refaccion::query()->orderBy('nombre')->paginate(15);
         $movimientos = MovimientoRefaccion::with(['refaccion', 'incident', 'usuario'])
             ->latest()
             ->take(20)
             ->get();
 
-        $counts = [
-            'total' => Refaccion::count(),
-            'activa' => Refaccion::where('estado', 'activa')->count(),
-            'inactiva' => Refaccion::where('estado', 'inactiva')->count(),
-            'sin_stock' => Refaccion::where('estado', 'activa')->where('stock', 0)->count(),
-            'stock' => Refaccion::sum('stock'),
-        ];
-
-        return view('private.refacciones.index', compact('refacciones', 'movimientos', 'counts'));
+        return view('private.refacciones.index', compact('refacciones', 'movimientos'));
     }
 
     public function store(Request $request): RedirectResponse

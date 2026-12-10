@@ -16,7 +16,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -223,8 +222,8 @@ class PublicCatalogController extends Controller
             'model' => $equipment->model,
             'specifications' => $equipment->specifications,
             'status' => $equipment->status,
-            'stock' => Auth::check() ? $equipment->stock : null,
-            'available_stock' => Auth::check() ? $equipment->available_stock : null,
+            'stock' => $equipment->stock,
+            'available_stock' => $equipment->available_stock,
             'physical_condition' => $equipment->physical_condition,
             'location' => $equipment->location,
             'category_name' => $equipment->category->name ?? 'General',

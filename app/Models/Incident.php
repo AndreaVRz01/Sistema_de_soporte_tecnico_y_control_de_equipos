@@ -29,11 +29,6 @@ class Incident extends Model
         'actual_cost',
         'reported_at',
         'resolved_at',
-        'occurred_at',
-        'affected_area',
-        'reproducible',
-        'impact',
-        'evidence_paths',
     ];
 
     protected function casts(): array
@@ -41,10 +36,8 @@ class Incident extends Model
         return [
             'reported_at' => 'datetime',
             'resolved_at' => 'datetime',
-            'occurred_at' => 'datetime',
             'estimated_cost' => 'decimal:2',
             'actual_cost' => 'decimal:2',
-            'evidence_paths' => 'json',
         ];
     }
 
