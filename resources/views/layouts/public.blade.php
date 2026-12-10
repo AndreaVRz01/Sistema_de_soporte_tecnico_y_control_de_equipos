@@ -81,6 +81,10 @@
         .dark .text-secondary:not([class~="dark:text-secondary-fixed"]):not([class~="bg-secondary-container"]):not([class~="bg-amber-50"]):not(.neu-btn-secondary) { color: #ffd27b !important; }
         .dark input::placeholder, .dark textarea::placeholder { color: #a9bac5 !important; opacity: 1; }
         .dark select, .dark input, .dark textarea { color-scheme: dark; }
+        .dark .minimal-auth-layout .text-primary { color: #e8f1f5 !important; }
+        .dark .minimal-auth-layout .text-error { color: #f87171 !important; }
+        .dark .minimal-auth-layout input,
+        .dark .minimal-auth-layout select { color: #eef4f7 !important; }
         .font-headline { font-family: 'Space Grotesk', sans-serif; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
 
@@ -262,11 +266,38 @@
 
     @stack('styles')
 </head>
-<body class="bg-surface dark:bg-primary text-on-surface dark:text-surface antialiased transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-surface dark:bg-primary text-on-surface dark:text-surface antialiased transition-colors duration-200 min-h-screen flex flex-col {{ View::hasSection('minimal-auth-layout') ? 'minimal-auth-layout justify-between selection:bg-secondary-container font-body' : '' }}">
 
     <!-- ========================================================================= -->
     <!-- HEADER PÚBLICO INSTITUCIONAL (TopNavBar)                                  -->
     <!-- ========================================================================= -->
+    @if (View::hasSection('minimal-auth-layout'))
+    <header class="w-full bg-surface/90 dark:bg-primary/95 backdrop-blur-md sticky top-0 z-40 shadow-xs border-b border-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center h-16">
+            <div class="flex items-center gap-3">
+                <div class="neu-raised w-10 h-10 rounded-xl flex items-center justify-center text-primary-container dark:text-secondary-fixed">
+                    <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <a href="{{ route('public.catalog') }}" class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">SIGA Enterprise</a>
+                        <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-mono text-[10px] font-bold uppercase"></span>
+                    </div>
+                    <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary hidden sm:block">Consola de Operaciones &amp; Control Relacional</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a class="hidden sm:flex items-center gap-1.5 font-mono text-xs text-on-surface-variant hover:text-primary transition-colors px-3 py-1.5 rounded-lg neu-btn-secondary" href="{{ route('public.catalog') }}">
+                    <span class="material-symbols-outlined text-base">menu_book</span>
+                    <span>Catálogo Público</span>
+                </a>
+                <button aria-label="Cambiar tema de color" class="w-9 h-9 rounded-xl neu-btn-secondary flex items-center justify-center text-primary dark:text-primary-fixed cursor-pointer" id="theme-toggle" type="button">
+                    <span class="material-symbols-outlined text-base" id="theme-icon">dark_mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    @else
     <header id="public-topbar" class="sticky top-0 z-40 w-full bg-surface dark:bg-primary border-b border-outline-variant/60 dark:border-primary-container shadow-xs transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             
@@ -398,17 +429,23 @@
             </p>
         </div>
     </aside>
+    @endif
 
     <!-- ========================================================================= -->
     <!-- CONTENIDO PRINCIPAL                                                       -->
     <!-- ========================================================================= -->
-    <main id="public-main" class="ml-0 w-full flex-1">
+    <main id="public-main" class="{{ View::hasSection('minimal-auth-layout') ? 'flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col justify-center' : 'ml-0 w-full flex-1' }}">
         @yield('content')
     </main>
 
     <!-- ========================================================================= -->
     <!-- FOOTER INSTITUCIONAL PÚBLICO                                              -->
     <!-- ========================================================================= -->
+    @if (View::hasSection('minimal-auth-layout'))
+    <footer class="w-full py-4 text-center border-t border-outline-variant/30 text-on-surface-variant font-mono text-[11px]">
+        <p>SIGA Enterprise • Sistema Institucional de Gestión de Activos, Préstamos y Mantenimiento • UPTex 2026</p>
+    </footer>
+    @else
     <footer id="public-footer" class="mt-16 w-full border-t border-outline-variant/60 bg-surface transition-colors duration-200 dark:border-primary-container dark:bg-primary">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -473,6 +510,7 @@
             </div>
         </div>
     </footer>
+    @endif
 
     <!-- Modales Globales -->
     @yield('modals')
@@ -482,8 +520,8 @@
     <!-- ========================================================================= -->
     <script>
         // Manejo de Tema Claro / Oscuro con persistencia en localStorage
-        const themeToggleBtn = document.getElementById('theme-toggle-btn');
-        const themeToggleIcon = document.getElementById('theme-toggle-icon');
+        const themeToggleBtn = document.getElementById('theme-toggle-btn') || document.getElementById('theme-toggle');
+        const themeToggleIcon = document.getElementById('theme-toggle-icon') || document.getElementById('theme-icon');
 
         function applyTheme(isDark) {
             if (isDark) {

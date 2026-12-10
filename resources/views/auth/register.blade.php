@@ -1,9 +1,10 @@
 @extends('layouts.public')
 
+@section('minimal-auth-layout', true)
 @section('title', 'Crear cuenta institucional')
 
 @section('content')
-<section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+<section class="w-full max-w-3xl mx-auto">
     <div class="overflow-hidden rounded-3xl border border-outline-variant/50 bg-white shadow-sm dark:bg-primary-container">
         <div class="bg-primary-container px-6 py-7 text-white sm:px-9">
             <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-secondary-container">Comunidad universitaria</span>
