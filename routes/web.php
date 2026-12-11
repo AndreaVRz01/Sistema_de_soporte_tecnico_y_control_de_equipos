@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DamageReportController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\IncidentController;
 use App\Http\Controllers\IncidentSparePartController;
@@ -129,6 +130,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/{loan}/despachar', [LoanController::class, 'dispatch'])->name('dispatch');
         Route::post('/{loan}/devolucion', [LoanController::class, 'receiveReturn'])->name('return');
     });
+
+    Route::prefix('reportes-danos')->name('damage-reports.')
+        ->middleware('role:admin,supervisor')->group(function () {
+            Route::get('/', [DamageReportController::class, 'index'])->name('index');
+            Route::post('/{damageReport}/asignar', [DamageReportController::class, 'assign'])->name('assign');
+        });
 
     Route::prefix('tickets')->name('incidents.')->middleware('role:admin,supervisor,encargado_activos,tecnico')->group(function () {
         Route::get('/', [IncidentController::class, 'index'])->name('index');

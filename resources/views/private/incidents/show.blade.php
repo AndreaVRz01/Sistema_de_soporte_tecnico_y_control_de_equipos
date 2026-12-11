@@ -91,7 +91,7 @@
                 @endif
 
                 <!-- Formulario Rápido de Asignación -->
-                @unless (Auth::user()->isTecnico())
+                @if ($canAssignTechnician)
                     <form method="POST" action="{{ route('incidents.assign', $incident) }}" class="flex gap-2 pt-1">
                         @csrf
                         <select name="assigned_technician_id" required class="neu-inset flex-1 px-3 py-1.5 rounded-xl text-xs">
@@ -106,7 +106,7 @@
                             Asignar
                         </button>
                     </form>
-                @endunless
+                @endif
             </div>
         </div>
 

@@ -552,20 +552,37 @@
                             <option value="excelente">Excelente Estado</option>
                             <option value="bueno" selected>Bueno / Normal</option>
                             <option value="regular">Regular / Desgaste leve</option>
-                            <option value="dañado">Dañado / Con Avería (Abre Ticket)</option>
+                            <option value="dañado">Dañado / Con avería (requiere reporte)</option>
                             <option value="incompleto">Incompleto / Faltan Piezas</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-mono text-[10px] text-outline font-bold">Observación Técnica</label>
-                        <input type="text" name="items[${index}][notes_on_return]" placeholder="Sin novedad o describir fallo..." class="w-full px-2 py-1 rounded bg-surface border border-outline-variant/40 text-xs" />
+                        <label class="block font-mono text-[10px] text-outline font-bold">Notas de recepción</label>
+                        <input type="text" name="items[${index}][notes_on_return]" placeholder="Accesorios recibidos u observaciones..." class="w-full px-2 py-1 rounded bg-surface border border-outline-variant/40 text-xs" />
+                    </div>
+                    <div class="damage-description hidden sm:col-span-2">
+                        <label class="block font-mono text-[10px] text-outline font-bold">Descripción del daño o falla detectada *</label>
+                        <textarea name="items[${index}][damage_description]" rows="2" maxlength="5000" placeholder="Describe qué daño se observó en la recepción..." class="w-full px-2 py-1 rounded bg-surface border border-outline-variant/40 text-xs"></textarea>
                     </div>
                 </div>
             `;
+            card.dataset.returnItem = 'true';
+            const conditionSelect = card.querySelector('select[name$="[condition_on_return]"]');
+            conditionSelect.addEventListener('change', () => toggleDamageDescription(conditionSelect));
             container.appendChild(card);
         });
 
         document.getElementById('modalReturnLoan').classList.remove('hidden');
+    }
+
+    function toggleDamageDescription(select) {
+        const card = select.closest('[data-return-item]');
+        const field = card.querySelector('.damage-description');
+        const textarea = field.querySelector('textarea');
+        const damaged = ['dañado', 'incompleto'].includes(select.value);
+        field.classList.toggle('hidden', !damaged);
+        textarea.required = damaged;
+        if (!damaged) textarea.value = '';
     }
 
     function closeReturnModal() {

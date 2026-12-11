@@ -51,6 +51,11 @@ class Incident extends Model
         return $this->belongsTo(LoanItem::class);
     }
 
+    public function damageReport(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(DamageReport::class);
+    }
+
     public function reportedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reported_by_id');

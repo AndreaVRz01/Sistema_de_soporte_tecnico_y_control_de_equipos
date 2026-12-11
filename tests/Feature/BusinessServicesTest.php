@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Category;
+use App\Models\DamageReport;
 use App\Models\Equipment;
 use App\Models\Incident;
 use App\Models\Loan;
@@ -88,7 +89,7 @@ it('requiere supervisor para aprobar solicitudes con más de diez equipos', func
     expect($service->approve($supervisor, $loan)->supervisor_approved_by_id)->toBe($supervisor->id);
 });
 
-it('penaliza una devolución dañada y crea un ticket técnico', function (): void {
+it('penaliza una devolución dañada y deja reportes pendientes sin generar tickets', function (): void {
     $requester = User::factory()->create(['role' => User::ROLE_USUARIO]);
     $receiver = User::factory()->create(['role' => User::ROLE_ENCARGADO_PRESTAMOS]);
     $category = Category::create(['name' => 'Prueba', 'code' => 'TEST']);
@@ -126,7 +127,9 @@ it('penaliza una devolución dañada y crea un ticket técnico', function (): vo
         'notes_on_return' => 'Falta el cargador',
     ]]);
 
-    expect(Incident::query()->whereIn('loan_item_id', $loan->items()->pluck('id'))->count())->toBe(2)
+    expect(DamageReport::query()->whereIn('loan_item_id', $loan->items()->pluck('id'))->count())->toBe(2)
+        ->and(DamageReport::query()->whereIn('loan_item_id', $loan->items()->pluck('id'))->where('status', DamageReport::STATUS_PENDING)->count())->toBe(2)
+        ->and(Incident::query()->whereIn('loan_item_id', $loan->items()->pluck('id'))->count())->toBe(0)
         ->and($requester->sanctions()->count())->toBe(3)
         ->and($equipment->fresh()->status)->toBe('en_reparacion');
 });

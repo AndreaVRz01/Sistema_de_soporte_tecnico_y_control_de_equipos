@@ -21,6 +21,7 @@ class LoanItem extends Model
         'accessories_included',
         'notes_on_loan',
         'notes_on_return',
+        'damage_description',
         'returned_at',
     ];
 
@@ -45,6 +46,11 @@ class LoanItem extends Model
     public function incidents(): HasMany
     {
         return $this->hasMany(Incident::class, 'loan_item_id');
+    }
+
+    public function damageReport(): HasOne
+    {
+        return $this->hasOne(DamageReport::class);
     }
 
     public function paymentTicket(): HasOne

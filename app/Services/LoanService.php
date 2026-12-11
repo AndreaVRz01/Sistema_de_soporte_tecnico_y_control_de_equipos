@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\Equipment;
-use App\Models\Incident;
+use App\Models\DamageReport;
 use App\Models\Loan;
 use App\Models\LoanItem;
 use App\Models\PaymentTicket;
@@ -202,13 +202,26 @@ class LoanService
     {
         $this->authorizeLoanManager($receiver);
 
-        $validated = Validator::make(['items' => $returnedItems], [
+        $validator = Validator::make(['items' => $returnedItems], [
             'items' => ['required', 'array', 'min:1'],
             'items.*.equipment_id' => ['required', 'integer', 'distinct'],
             'items.*.condition_on_return' => ['required', Rule::in(['excelente', 'bueno', 'regular', 'dañado', 'incompleto'])],
             'items.*.notes_on_return' => ['nullable', 'string', 'max:5000'],
+            'items.*.damage_description' => ['nullable', 'string', 'max:5000'],
             'items.*.amount_to_pay' => ['nullable', 'numeric', 'min:0'],
-        ])->validate();
+        ]);
+        $validator->after(function ($validator) use ($returnedItems): void {
+            foreach ($returnedItems as $index => $item) {
+                if (
+                    in_array($item['condition_on_return'] ?? null, ['dañado', 'incompleto'], true)
+                    && blank($item['damage_description'] ?? null)
+                    && blank($item['notes_on_return'] ?? null)
+                ) {
+                    $validator->errors()->add("items.{$index}.damage_description", 'Describe el daño o la pieza faltante.');
+                }
+            }
+        });
+        $validated = $validator->validate();
 
         return DB::transaction(function () use ($receiver, $loan, $validated): Loan {
             $loan = Loan::query()->lockForUpdate()->findOrFail($loan->id);
@@ -242,12 +255,17 @@ class LoanService
                 $item->update([
                     'condition_on_return' => $condition,
                     'notes_on_return' => $data['notes_on_return'] ?? null,
+                    'damage_description' => $data['damage_description'] ?? null,
                     'returned_at' => now(),
                 ]);
 
                 $qty = max(1, (int) ($item->quantity ?? 1));
                 if ($damaged) {
                     $item->equipment->markDamagedUnits('en_reparacion');
+                    $item->equipment->update([
+                        'status' => 'en_reparacion',
+                        'available_stock' => 0,
+                    ]);
                     if ((int) $item->equipment->available_stock <= 0) {
                         $item->equipment->update([
                             'functional_status' => 'parcialmente_funcional',
@@ -259,16 +277,14 @@ class LoanService
                 }
 
                 if ($damaged) {
-                    $ticket = Incident::create([
-                        'ticket_code' => 'INC-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)),
-                        'equipment_id' => $item->equipment_id,
+                    $report = DamageReport::create([
                         'loan_item_id' => $item->id,
                         'reported_by_id' => $receiver->id,
-                        'title' => 'Revisión por devolución con daño',
-                        'description' => $data['notes_on_return'] ?? "Equipo devuelto con condición: {$condition}.",
-                        'type' => $condition === 'incompleto' ? 'perdida_accesorio' : 'daño_fisico',
-                        'priority' => 'alta',
-                        'status' => 'reportado',
+                        'description' => filled($data['damage_description'] ?? null)
+                            ? $data['damage_description']
+                            : $data['notes_on_return'],
+                        'reception_notes' => $data['notes_on_return'] ?? null,
+                        'status' => DamageReport::STATUS_PENDING,
                         'reported_at' => now(),
                     ]);
                     $this->applySanction(
@@ -279,7 +295,7 @@ class LoanService
                         $data['amount_to_pay'] ?? null,
                         $item->id
                     );
-                    $this->activityLog->record($receiver, 'ticket.dano_devolucion_creado', $ticket);
+                    $this->activityLog->record($receiver, 'prestamo.reporte_dano_creado', $report);
                 }
             }
 

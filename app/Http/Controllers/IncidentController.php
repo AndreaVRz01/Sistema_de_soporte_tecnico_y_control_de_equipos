@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipment;
+use App\Models\DamageReport;
 use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Refaccion;
@@ -118,6 +119,16 @@ class IncidentController extends Controller
             'description.required' => 'La descripción detallada del problema es requerida.',
         ]);
 
+        $hasPendingDamageReport = DamageReport::query()
+            ->where('status', DamageReport::STATUS_PENDING)
+            ->whereHas('loanItem', fn ($query) => $query->where('equipment_id', $validated['equipment_id']))
+            ->exists();
+        abort_if(
+            $hasPendingDamageReport,
+            403,
+            'Este equipo tiene un reporte de devolución pendiente; el ticket debe generarse desde la bandeja de reportes de daño.'
+        );
+
         $year = date('Y');
         $nextNumber = Incident::whereYear('created_at', $year)->count() + 1;
         $ticketCode = "TK-{$year}-" . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
@@ -210,12 +221,15 @@ class IncidentController extends Controller
         $refaccionesDisponibles = Auth::user()->isTecnico()
             ? Refaccion::disponibles()->orderBy('nombre')->get()
             : collect();
+        $isDamageReportTicket = $incident->damageReport()->exists();
+        $canAssignTechnician = !Auth::user()->isTecnico()
+            && (!$isDamageReportTicket || Auth::user()->canReviewDamageReports());
 
         if (request()->wantsJson()) {
             return response()->json($incident);
         }
 
-        return view('private.incidents.show', compact('incident', 'technicians', 'refaccionesDisponibles'));
+        return view('private.incidents.show', compact('incident', 'technicians', 'refaccionesDisponibles', 'canAssignTechnician'));
     }
 
     /**
@@ -223,8 +237,16 @@ class IncidentController extends Controller
      */
     public function assignTechnician(Request $request, Incident $incident): RedirectResponse
     {
+        $damageReport = $incident->damageReport;
+        if ($damageReport) {
+            abort_unless(Auth::user()?->canReviewDamageReports(), 403, 'Solo supervisión o administración puede asignar tickets originados en reportes de daño.');
+        }
+
+        $technicianRule = $damageReport
+            ? Rule::exists('users', 'id')->where('role', User::ROLE_TECNICO)->where('status', 'activo')
+            : Rule::exists('users', 'id');
         $request->validate([
-            'assigned_technician_id' => ['required', 'exists:users,id'],
+            'assigned_technician_id' => ['required', $technicianRule],
         ]);
 
         $tech = User::findOrFail($request->assigned_technician_id);
@@ -235,6 +257,12 @@ class IncidentController extends Controller
             'assigned_technician_id' => $tech->id,
             'status' => $statusAfter,
         ]);
+        if ($damageReport) {
+            $damageReport->update([
+                'assigned_by_id' => Auth::id(),
+                'assigned_at' => now(),
+            ]);
+        }
 
         IncidentLog::create([
             'incident_id' => $incident->id,
@@ -279,6 +307,7 @@ class IncidentController extends Controller
 
             if ($statusAfter !== $statusBefore) {
                 $incident->update(['status' => $statusAfter]);
+                $this->syncDamageReportStatus($incident);
             }
 
             DB::commit();
@@ -323,6 +352,7 @@ class IncidentController extends Controller
                 'actual_cost' => $validated['actual_cost'] ?? 0.00,
                 'resolved_at' => now(),
             ]);
+            $this->syncDamageReportStatus($incident);
 
             // Actualizar equipo
             $incident->equipment->update([
@@ -364,6 +394,24 @@ class IncidentController extends Controller
     {
         if (Auth::user()->isTecnico() && $incident->assigned_technician_id !== Auth::id()) {
             abort(403, 'Solo puedes consultar y actualizar tickets asignados a tu cuenta.');
+        }
+    }
+
+    private function syncDamageReportStatus(Incident $incident): void
+    {
+        $report = $incident->damageReport;
+        if (!$report) {
+            return;
+        }
+
+        $status = match ($incident->status) {
+            'resuelto', 'baja_definitiva' => DamageReport::STATUS_RESOLVED,
+            'en_diagnostico', 'en_reparacion' => DamageReport::STATUS_IN_PROGRESS,
+            default => DamageReport::STATUS_TICKET_GENERATED,
+        };
+
+        if ($report->status !== $status) {
+            $report->update(['status' => $status]);
         }
     }
 }
