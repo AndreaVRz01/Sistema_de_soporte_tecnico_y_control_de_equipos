@@ -1,0 +1,178 @@
+\chapter{Introducción.}
+
+
+ En la actualidad, la digitalización y gestión eficiente de documentos se ha convertido en una necesidad fundamental para diversas instituciones y empresas. La transformación de documentos físicos en formatos digitales permite optimizar el almacenamiento, acceso y seguridad de la información, reduciendo el uso de papel y mejorando la organización de archivos. 
+
+Este proyecto tiene como objetivo desarrollar un Sistema de Digitalización y Clasificación Documental en PyQt5, que facilite la conversión de imágenes a PDF mediante tecnología OCR (Reconocimiento Óptico de Caracteres) y su almacenamiento en una base de datos SQLite. Además, el sistema permitirá clasificar automáticamente los documentos en categorías específicas, como INE, CURP, Actas de Nacimiento y Otros, optimizando su búsqueda y recuperación. 
+
+El desarrollo de este sistema se basó en la integración de tecnologías de código abierto, priorizando la facilidad de uso, la seguridad de los datos y la eficiencia en el procesamiento de documentos. Se implementó una interfaz gráfica amigable con autenticación de usuario, permitiendo la gestión segura de los archivos digitalizados. 
+
+A lo largo del documento, se detallarán las fases de diseño, implementación y validación del sistema, evidenciando el cumplimiento de los objetivos planteados. Asimismo, se analizarán los retos enfrentados durante el desarrollo y se presentarán recomendaciones para futuras mejoras. 
+
+Con este trabajo, se busca proporcionar una solución tecnológica accesible y funcional para la digitalización documental, beneficiando a instituciones que requieren una gestión eficiente de archivos en formato digital.
+
+
+
+\section{Objetivo General}
+
+Implementar un sistema de digitalización y clasificación de documentos mediante herramientas PyQt5, OpenCV y Tesseract OCR, utilizando una interfaz gráfica intuitiva que permita a los usuarios escanear, procesar, almacenar y organizar documentos de manera eficiente, optimizando así los procesos administrativos.  
+
+ 
+
+\section{Objetivos Específicos} 
+
+\begin{itemize}
+    \item Analizar las necesidades y requisitos del sistema de digitalización y clasificación documental, identificando los aspectos clave para su implementación eficiente.
+    \item Recopilar y estructurar datos relevantes para definir una base sólida de diseño y funcionalidad del sistema, garantizando su eficacia y adaptabilidad.
+    \item Diseñar la arquitectura del sistema e implementar un módulo de digitalización basado en bibliotecas como OpenCV, permitiendo la conversión eficiente de documentos físicos a formatos digitales estandarizados.
+    \item Desarrollar un sistema de gestión documental digitalizado que incluya extracción de texto, clasificación automática y una interfaz centralizada, asegurando almacenamiento seguro, consulta ágil de documentos y optimización del manejo de la información, además de reducir el uso de papel y costos de impresión.
+    \item Integrar tecnología OCR para la extracción precisa de texto y la clasificación automática de documentos digitalizados, mejorando la organización, accesibilidad y recuperación de la información.
+    \item Crear una interfaz gráfica intuitiva y accesible mediante PyQt5, que facilite la interacción del usuario con el sistema y optimice la experiencia en la gestión documental.
+    \item Realizar pruebas funcionales y de integración en el sistema de digitalización y clasificación de documentos para verificar la correcta autenticación de usuarios.
+\end{itemize}
+
+\section{Justificación}
+
+La Secretaría del Trabajo y Previsión Social determino \cite{stps}. Que las organizaciones enfrentan serios problemas relacionados con la administración y el almacenamiento de documentos debido al creciente volumen de información con el que trabajan diariamente. Más del 70 \% 
+de las empresas en el país utilizan 
+métodos tradicionales de administración de documentos. La gestión ineficiente aumenta los precios de los negocios y disminuye la productividad. Del mismo modo, los documentos físicos entorpecen a las organizaciones basadas en el gobierno, ya que pierden un 25 \%
+de su tiempo buscando los documentos 
+pertinentes sensibles. El sistema de digitalización y clasificación de esta documentación se convertirá en una solución adecuada en esta área. Frente a esta situación, el Sistema de Digitalización y Clasificación de Documentos surge como una opción novedosa y conveniente para cambiar los procesos analógicos actuales por un modelo digital eficaz. El propósito del sistema que se busca implementar mediante este proyecto es mejorar la gestión documental con la digitalización de archivos físicos, una clasificación automatizada y herramientas de búsqueda integradas. De esta forma, se busca un orden más accesible, seguro y sostenible. Por otro lado, es significativa en términos ecológicos, ya que disminuye la necesidad de ocupar papeles constantemente. Según la SEMARNAT, en 2019 se produjeron 9,317 millones de toneladas de papel en México, lo cual debería suspenderse en la medida de lo posible. Un sistema digital podría reducir el papel en hasta un 70 \%, 
+lo que permitiría al país 
+alcanzar su objetivo de sostenibilidad. Este proyecto se traduce además en beneficios concretos para la operación, como el ahorro monetario que representa prescindir del almacenamiento físico, la prevención de pérdida de los documentos valiosos y un aumento en la productividad permitiendo la ubicación de información en cuestión de segundos. También implica una mejora en la seguridad de los datos con la implementación de encriptación y control de acceso, que resulta crítica sobre todo para el gobierno, la salud y la educación, donde la relevancia de la información debe ser resguardada. This systema ayuda to the empleados that maximize the trabajo horas to eliminate the repetitivo trabajo, as well as the pblicas and privadas agencias in Mexico. Del mismo modo, la sociedad generalmente afecta los servicios ágiles y eficientes y promueve la percepción de la modernización de la organización nacional
+
+\section{Alcance y Limitaciones} 
+
+Alcances.  
+
+Este proyecto permite optimizar el proceso de scaneo de  de imágenes  en sus diferentes formatos como (JPG, PNG, entre otros)  y transformarlo a un formato  PDF para generar el texto legible a travez  de  tecnología OCR (Reconocimiento Óptico de Caracteres). con el fin  de facilita la conversión de documentos físicos en archivos digitales que pueden ser almacenados y gestionados fácilmente. 
+
+
+Limitaciones.  
+
+Dicho sistema se crea con la limitacion de ser usable para una escuela de media superior en el municipio de Texcoco, quien requiere de la funionalidad y facilidad para la transformacion de estos documentos a PDF.
+
+
+
+\section{Estado del Arte} 
+\
+\textbf{TRANSFORMACION DIGITAL Y EFICIENCIA: DIGITALIZACION DE DOCUMENTOS (2021)}
+
+ La tesis "Innovación digital y eficiencia: documentos digitales" investiga cómo la digitalización de documentos y la innovación digital pueden implementar soluciones tecnológicas para aumentar la eficiencia de la organización\cite{abrancato2021}. La metodología cualitativa basada en ejemplos de investigación analiza un escenario con procesos de producción de determinación técnica digital y correcto. Por ejemplo, puede obtener rápidamente la distribución de energía y la toma de decisiones de las operaciones utilizando el escáner inteligente y el software de indexación que puede acceder rápidamente a los datos. Los resultados muestran que se logran más productividad, ahorros y gestión más eficiente mediante la implementación de la tecnología apropiada. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=4cm]{imagenes/proceso ind.png}
+    \caption{Proceso de Indexación de documentos digitalizados.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\textbf{Análisis de las “recomendaciones para proyectos de digitalización de documentos” diseñadas por el Archivo General de la Nación (México) en el contexto de la preservación digital de los documentos de Archivo, (2019 2020)} 
+
+ El análisis de consejos sobre el proyecto de digitalización diseñado por el Archivo General (México) del Archivo de "Ensayo" del ensayo (2019-2020) de México (2019-2020) está dirigido al país de México (cebo).\cite{sanchez2022} Y como UNESCO e IFLA. Se ocupa de la importancia de la preservación digital, la tecnología y las tareas imaginativas y sugiere una mejora de las políticas digitales para garantizar la preservación y el acceso de la aprobación de Legacy. En análisis teórico y casos prácticos, la investigación enfatiza la necesidad de equipos interdisciplinarios, estándares de calidad y cooperación institucional para lograr proyectos digitales efectivos. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/multimedia.png}
+    \caption{Multimedia del Archivo General de la Nación.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\textbf{PROYECTO DE INVESTIGACIÓN: SISTEMA DE CLASIFICACIÓN DOCUMENTAL POR PROCESOS}
+
+ Investigación titulada "Sistema de Clasificación Documental por Procesos" establece el estudio de la viabilidad de la clasificación documental de la empresa Global Mensajería S.A.S a partir de su modelo de gestión administrativa, que se encuentra diseñado a partir de los procesos que ha impactado el Sistema de Gestión de la Calidad, SGC.\cite{vega2018} La metodología utilizada es cualitativa y analiza las limitaciones de los tipos de tipos de clasificación documental tradicionales para proponer una clasificación basado en procesos en vez de la estructura orgánico-funcional de la empresa, siendo el resultado su clasificación documental por procesos mediante un análisis de caso a partir de la implementación. Las indicaciones que da en la clasificación por procesos se recomiendan a ser utilizada por cualquier tipo de proceso en la medida en que la selección de procesos a partir del modelo administrativo de Global Mensajería S.A.S.   
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=7cm]{imagenes/portada.png}
+    \caption{Portada del proyecto.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+
+
+\textbf{Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México}
+
+La tesis "Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México" tiene como objetivo desarrollar un sistema eficiente de organización documental para esta institución.\cite{sanchez2022cuadro} La investigación analiza la situación actual de los archivos de trámite dentro de la Secretaría, identificando problemas como el desorden documental y la falta de aplicación de metodologías archivísticas. A través de un enfoque basado en principios archivísticos y normatividad vigente, se propone un Cuadro General de Clasificación Archivística (CGCA) que facilite la recuperación de información, garantice la transparencia y optimice la gestión documental. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=7cm]{imagenes/portada 2.png}
+    \caption{Portada del proyecto.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+\textbf{Manual de digitalización de documentos}
+
+El Manual de digitalización de documentos del Archivo General de la Nación (AGN) de México establece lineamientos y procedimientos para la digitalización de documentos históricos y administrativos. \cite{agn2022} Su objetivo principal es garantizar la preservación digital de la memoria institucional mediante la implementación de estándares técnicos y normativos. El manual cubre aspectos como criterios de selección de documentos, procesos de digitalización, metadatos, control de calidad, protocolos de almacenamiento y seguridad, así como estrategias para la gestión y preservación de archivos digitales. Además, se apoya en normativas nacionales e internacionales para asegurar la autenticidad, integridad y disponibilidad de los documentos digitalizados. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/interfaz.png}
+    \caption{Interfaz del sistema.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+El presente estado del arte tiene como finalidad identificar, analizar y comparar diversas iniciativas y estudios centrados en la digitalización documental, la preservación de archivos y la eficiencia organizacional, especialmente en el ámbito institucional y gubernamental mexicano. En un contexto donde la gestión efectiva de la información resulta esencial para la transparencia, la modernización administrativa y el acceso ciudadano, comprender los avances, enfoques y herramientas disponibles se vuelve una necesidad prioritaria.
+
+La selección de los proyectos incluidos en este análisis se fundamenta en su relevancia temática, su aplicabilidad al entorno nacional y la diversidad de metodologías y tecnologías empleadas. Estos estudios abordan aspectos como la digitalización masiva, el uso de estándares internacionales, la preservación a largo plazo, la clasificación documental por procesos y la implementación de normativas archivísticas.
+
+El objetivo de este resumen es proporcionar una visión general y comparativa de las prácticas actuales, identificando tanto fortalezas como oportunidades de mejora que sirvan como referencia para el diseño e implementación de nuevas estrategias de digitalización. Asimismo, este análisis permitirá fundamentar teóricamente el desarrollo de un sistema integral de gestión documental que responda a los requerimientos contemporáneos de eficiencia, conservación, accesibilidad y cumplimiento normativo.
+\section{Resumen del Estado del Arte}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+    \begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}
+    {\small
+    \begin{tabular}{|L{2.9cm}|L{2.9cm}|L{2.9cm}|L{3.9cm}|L{4.9cm}|}
+    \hline
+    \textbf{Nombre del proyecto} & \textbf{Autores} & \textbf{Tema} & \textbf{Herramientas utilizadas} & \textbf{Descripción} \\
+    \hline
+    Transformación Digital y Eficiencia: Digitalización de Documentos 
+    & A. G. Abrancato 
+    & Digitalización de documentos y eficiencia organizacional  
+    & Escáneres inteligentes, software de indexación, almacenamiento en la nube  
+    & Analiza cómo la digitalización mejora la eficiencia en organizaciones, optimizando procesos y facilitando el acceso a la información. \\
+    \hline
+    Análisis de las recomendaciones para proyectos de digitalización de documentos diseñadas por el AGN (México)  
+    & C. Sánchez Torres 
+    & Preservación digital y digitalización de archivos  
+    & Normativas del AGN, estándares de la UNESCO e IFLA, metodologías de conservación digital  
+    & Evalúa las directrices del AGN para digitalización, comparándolas con estándares internacionales y proponiendo mejoras para su implementación.  \\
+    \hline
+    Sistema de Clasificación Documental por Procesos 
+    & A. D. Vega Alvarán  
+    & Gestión documental y organización de archivos 
+    & Sistema de Gestión de Calidad (SGC), clasificación por procesos  
+    & Propone una clasificación documental basada en procesos organizacionales en lugar de estructuras jerárquicas, optimizando la recuperación de información. \\
+    \hline
+    Propuesta de Cuadro General de Clasificación Archivística para la SEDESEM  
+    & J. A. Sánchez, J. C. Mancera Mejía, D. Cortes Ramírez 
+    & Organización archivística y gestión documental  
+    & Cuadro General de Clasificación Archivística (CGCA), normatividad archivística 
+    & Desarrolla un sistema de clasificación documental para mejorar la organización y acceso a documentos en la Secretaría de Desarrollo Social del Estado de México. \\
+    \hline
+    Manual de digitalización de documentos del AGN  
+    & Archivo General de la Nación (México) 
+    & Digitalización y preservación documental 
+    & Normativas nacionales e internacionales, protocolos de metadatos, control de calidad  
+    & Establece lineamientos para la digitalización de documentos históricos y administrativos, garantizando su conservación y accesibilidad.  \\
+    \hline
+    \end{tabular}
+    }
+    \caption{Información de proyectos}
+    \label{tab:info_proyectos}
+\end{table}
+
+\section{Planteamiento del Problema}
+
+La Escuela Preparatoria Oficial EPO. 293 Augusto César Sandino enfrenta problemas de almacenamiento y gestión documental, lo que dificulta el acceso rápido a la información y afecta la eficiencia administrativa. Actualmente, los documentos se manejan en formatos físicos, lo que conlleva a pérdida de tiempo en la búsqueda de archivos, riesgo de extravío o deterioro de documentos importantes y un alto consumo de papel. 
+
+Además de los problemas organizativos, la falta de un sistema digital eficiente limita la capacidad de la institución para modernizar sus procesos administrativos, afectando su competitividad en un entorno cada vez más digitalizado. La digitalización de documentos no solo optimizaría la gestión interna, sino que también permitiría una planificación más efectiva, promoviendo la sostenibilidad ambiental al reducir el uso de papel. 
+
+En este contexto, el Sistema de Digitalización y Clasificación de Documentos surge como una solución para transformar los procesos administrativos de la escuela. Al implementar esta herramienta, se busca agilizar la consulta de documentos, mejorar la seguridad de la información y aumentar la productividad institucional, garantizando que la EPO. 293 pueda adaptarse a los desafíos del mundo digital y ofrecer un entorno de trabajo más eficiente y sostenible. 
+
+
