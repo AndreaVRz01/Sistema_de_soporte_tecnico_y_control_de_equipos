@@ -142,6 +142,11 @@ class User extends Authenticatable
         ], true);
     }
 
+    public function canReviewDamageReports(): bool
+    {
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_SUPERVISOR], true);
+    }
+
     /**
      * Determina si el usuario actual puede quitar/resolver una sanción individual.
      * - Administrador y Supervisor: cualquier sanción (advertencias, faltas graves y cuentas bloqueadas).
@@ -330,6 +335,11 @@ class User extends Authenticatable
     public function reportedIncidents(): HasMany
     {
         return $this->hasMany(Incident::class, 'reported_by_id');
+    }
+
+    public function reportedDamageReports(): HasMany
+    {
+        return $this->hasMany(DamageReport::class, 'reported_by_id');
     }
 
     public function assignedIncidents(): HasMany

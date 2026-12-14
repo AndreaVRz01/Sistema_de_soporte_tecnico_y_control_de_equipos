@@ -141,6 +141,9 @@
                                     @if ($item->notes_on_return)
                                         <span class="block text-[10px] text-outline">Obs: {{ $item->notes_on_return }}</span>
                                     @endif
+                                    @if ($item->damage_description)
+                                        <span class="block text-[10px] text-error">Daño reportado: {{ $item->damage_description }}</span>
+                                    @endif
                                 </td>
                                 <td class="p-3 text-[11px] text-outline">{{ $item->accessories_included ?? 'Estándar' }}</td>
                             </tr>

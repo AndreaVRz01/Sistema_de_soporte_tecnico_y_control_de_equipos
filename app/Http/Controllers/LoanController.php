@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DamageReport;
 use App\Models\Equipment;
 use App\Models\EquipmentKit;
+use App\Models\DamageReport;
 use App\Models\Loan;
 use App\Models\LoanItem;
 use App\Models\User;
@@ -372,12 +373,35 @@ class LoanController extends Controller
             return back()->with('error', 'Solo es posible registrar devolución sobre préstamos actualmente activos y entregados.');
         }
 
+        abort_if(
+            $request->hasAny(['assigned_technician_id', 'technician_id']),
+            403,
+            'La asignación de técnicos se realiza únicamente desde la revisión superior de reportes de daño.'
+        );
+
         $validated = $request->validate([
-            'items' => ['required', 'array'],
-            'items.*.loan_item_id' => ['required', 'exists:loan_items,id'],
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.loan_item_id' => [
+                'required',
+                'distinct',
+                Rule::exists('loan_items', 'id')->where('loan_id', $loan->id),
+            ],
             'items.*.condition_on_return' => ['required', 'in:excelente,bueno,regular,dañado,incompleto'],
             'items.*.notes_on_return' => ['nullable', 'string', 'max:2000'],
         ]);
+
+        $expectedItemIds = $loan->items()->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $submittedItemIds = collect($validated['items'])
+            ->pluck('loan_item_id')
+            ->map(fn ($id) => (int) $id)
+            ->sort()
+            ->values()
+            ->all();
+        if ($expectedItemIds !== $submittedItemIds) {
+            return back()->withInput()->withErrors([
+                'items' => 'Debe registrar la condición de todos los equipos incluidos en este préstamo.',
+            ]);
+        }
 
         DB::beginTransaction();
         try {
@@ -388,8 +412,9 @@ class LoanController extends Controller
             foreach ($validated['items'] as $itemData) {
                 $loanItem = LoanItem::with('equipment')
                     ->where('loan_id', $loan->id)
+                    ->lockForUpdate()
                     ->findOrFail($itemData['loan_item_id']);
-
+                
                 $condition = $itemData['condition_on_return'];
                 $notes = trim((string) ($itemData['notes_on_return'] ?? ''));
                 if ($notes === '') {
@@ -401,6 +426,7 @@ class LoanController extends Controller
                 $loanItem->update([
                     'condition_on_return' => $condition,
                     'notes_on_return' => $notes,
+                    'damage_description' => $itemData['damage_description'] ?? null,
                     'returned_at' => now(),
                 ]);
 
@@ -411,11 +437,11 @@ class LoanController extends Controller
 
                     // Retener unidades dañadas fuera del stock disponible
                     $loanItem->equipment->markDamagedUnits('en_mantenimiento');
-                    if ((int) $loanItem->equipment->available_stock <= 0) {
-                        $loanItem->equipment->update([
-                            'physical_condition' => ($condition === 'dañado') ? 'malo' : 'regular',
-                        ]);
-                    }
+                    $loanItem->equipment->update([
+                        'status' => 'en_mantenimiento',
+                        'available_stock' => 0,
+                        'physical_condition' => ($condition === 'dañado') ? 'malo' : 'regular',
+                    ]);
 
                     $damageReport = DamageReport::create([
                         'report_code' => DamageReport::generateCode(),

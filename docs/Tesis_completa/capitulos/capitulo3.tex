@@ -1,0 +1,654 @@
+\chapter{Desarrollo}
+\section{ Diagrama de Bloques.}
+E n la imagen 3.1 se observa el diagrama de bloques, representa el sistema de digitalización y clasificación de documentos. Se divide en componentes de hardware (en verde) y software (en azul), mostrando el flujo de procesamiento de documentos desde su captura hasta su almacenamiento. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/Diagrma de bloques.png}
+    \caption{Diagrama de bloques.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\paragraph{Descripción de los Bloques} 
+
+\begin{itemize}
+    \item Escáner / Cámara (Hardware - Verde)
+
+
+ Captura imágenes o documentos físicos y los envía a la PC para su procesamiento. 
+
+\item PC (Hardware - Verde) 
+
+Actúa como el centro de procesamiento, conectando los módulos de digitalización, clasificación, almacenamiento y sincronización. 
+
+\item OCR (Reconocimiento Óptico de Caracteres) (Software - Azul) 
+
+Convierte los documentos escaneados en texto digital para facilitar su análisis y clasificación. 
+
+\item Clasificador de Documentos (Software - Azul) 
+
+Analiza el texto extraído y lo clasifica en categorías como INE, CURP, Actas de Nacimiento, Documentos Académicos, etc. 
+
+\item Interfaz Gráfica (GUI) (Software - Azul) 
+
+Permite a los usuarios visualizar, buscar y gestionar los documentos digitalizados. 
+
+\item Almacenamiento (Hardware - Verde) 
+
+Guarda los documentos organizados por generación (2019-2024) y categoría. 
+
+\item Sincronización Almacenamiento (Software - Azul) 
+
+Opción para respaldar los documentos, asegurando su disponibilidad y seguridad. 
+\end{itemize}
+
+\section{Metodología SCRUM.}
+En la siguiente imagen que corresponde a la figura 3.2 se muestra la metodología Scrum representada de forma circular, destacando sus elementos clave. En el centro se encuentra la palabra “SCRUM”, rodeada por un anillo que ilustra el ciclo de trabajo iterativo. Este ciclo incluye etapas como el Sprint, el Scrum Diario (Daily Scrum), la Revisión del Sprint (Sprint Review) y la Retrospectiva del Sprint (Sprint Retrospective). También se menciona la Planificación del Sprint (Sprint Planning) como parte del proceso.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=7cm]{imagenes/SCRUM.png}
+    \caption{Metodologia Scrum.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\paragraph{Fases de Scrum} 
+
+\paragraph{Planificación del Sprint (Sprint Planning) }
+
+\begin{itemize}
+    \item Descripción:
+
+Al inicio de cada sprint, el equipo se reúne para planificar el trabajo que se realizará. Se seleccionan elementos del backlog del producto (por ejemplo, funcionalidades de digitalización, clasificación, interfaz y seguridad) y se definen las tareas necesarias para completarlos. 
+
+\item Actividades: 
+
+Selección de elementos del backlog del producto relacionados con la digitalización y clasificación. 
+
+Definición del objetivo del sprint (por ejemplo, implementar el módulo OCR o mejorar la interfaz). 
+
+\item Creación del backlog del sprint: elaboración de una lista detallada de tareas a realizar durante el sprint. 
+\end{itemize}
+\paragraph{Sprint} 
+\begin{itemize}
+\item Descripción: 
+Un sprint es un período de tiempo fijo (generalmente de 2 a 4 semanas) en el que se desarrolla un incremento funcional del sistema. Durante este tiempo, el equipo se centra en completar las tareas planificadas. 
+
+\item Actividades: 
+
+Desarrollo de nuevas funcionalidades (p.ej., integración de OCR, clasificación automatizada, conversión de documentos). 
+
+Realización de pruebas unitarias, de integración y funcionales para garantizar la calidad del software. 
+
+Documentación y revisión de código para asegurar que el incremento cumpla con la definición de terminado. 
+\end{itemize}
+\paragraph{Scrum Diario (Daily Scrum)} 
+\begin{itemize}
+\item  Descripción: 
+Una reunión breve de 15 minutos que se realiza cada día durante el sprint, en la que el equipo revisa el progreso, planifica el siguiente día y discute cualquier impedimento. 
+
+\item Actividades: 
+
+Cada miembro responde a: 
+
+¿Qué hice ayer? 
+
+¿Qué haré hoy? 
+
+¿Existe algún impedimento que esté afectando mi trabajo? 
+
+Ajuste rápido de las tareas y coordinación entre los miembros del equipo. 
+\end{itemize}
+\paragraph{Revisión del Sprint (Sprint Review)} 
+\begin{itemize}
+\item Descripción: 
+Al final de cada sprint, el equipo se reúne con los stakeholders para revisar el trabajo completado y demostrar el incremento del producto. Se recoge feedback y se ajusta el backlog del producto según las nuevas prioridades. 
+
+\item Actividades: 
+
+Demostración de las nuevas funcionalidades implementadas (por ejemplo, mostrar el proceso de digitalización y clasificación de documentos). 
+
+Recopilación de feedback de los usuarios y stakeholders. 
+
+Actualización del backlog del producto, incluyendo nuevas historias de usuario o cambios en las prioridades. 
+\end{itemize}
+\paragraph{Retrospectiva del Sprint (Sprint Retrospective)} 
+\begin{itemize}
+\item Descripción: 
+Después de la revisión del sprint, el equipo se reúne para analizar lo que funcionó bien y lo que se puede mejorar. Se desarrollan planes de acción para optimizar el proceso en el próximo sprint. 
+
+\item Actividades: 
+
+Identificación de aspectos positivos y negativos del sprint. 
+
+Discusión sobre problemas, desafíos y obstáculos encontrados. 
+
+Desarrollo de un plan de mejora continua para el próximo sprint. 
+\end{itemize}
+\paragraph{Roles en Scrum }
+
+\paragraph{Product Owner (Propietario del Producto) }
+\begin{itemize}
+\item Responsabilidades: 
+
+Definir y gestionar el backlog del producto. 
+
+Priorizar los elementos del backlog basándose en el valor para la organización. 
+
+Asegurar que el equipo entienda los requisitos y objetivos del sistema de digitalización y clasificación. 
+\end{itemize}
+\paragraph{Scrum Master} 
+\begin{itemize}
+\item Responsabilidades: 
+
+Facilitar las reuniones de Scrum (planificación, Daily Scrum, revisión y retrospectiva). 
+
+Eliminar impedimentos que afecten al equipo. 
+
+Guiar y ayudar al equipo a seguir las prácticas ágiles y mejorar continuamente. 
+
+Equipo de Desarrollo 
+
+\item Responsabilidades: 
+
+Desarrollar y entregar incrementos funcionales del sistema. 
+
+Autogestionarse y organizarse para cumplir con los objetivos del sprint. 
+
+Colaborar efectivamente y comunicarse constantemente para garantizar la calidad del producto. 
+\end{itemize}
+\paragraph{Artefactos en Scrum } 
+
+\paragraph{Backlog del Producto (Product Backlog) }
+\begin{itemize}
+\item Descripción: 
+Una lista priorizada de todas las funcionalidades, mejoras y correcciones necesarias para el sistema. 
+
+\item Características: 
+
+Evoluciona continuamente a medida que se agregan nuevos requerimientos. 
+
+Contiene historias de usuario, tareas, y cambios basados en el feedback. 
+\end{itemize}
+\paragraph{Backlog del Sprint (Sprint Backlog) }
+
+\begin{itemize}
+\item Descripción: 
+La lista de tareas que el equipo se compromete a completar durante el sprint, seleccionadas del Product Backlog. 
+
+\item Características: 
+
+Detallado y ajustable a diario durante el Daily Scrum. 
+
+Permite visualizar el progreso y el trabajo pendiente. 
+\end{itemize}
+\paragraph{Incremento }
+\begin{itemize}
+\item Descripción: 
+La suma de todos los elementos del Product Backlog completados durante el sprint y los sprints anteriores, que deben estar en un estado utilizable y cumplir con la definición de terminado (Definition of Done). 
+
+\item Características: 
+
+Funcional y listo para ser presentado a los stakeholders. 
+
+Representa un avance tangible hacia la visión final del producto. 
+
+\end{itemize}
+\section{Metodologia XP.}
+La Figura 3.3 representa la metodología XP aplicada al desarrollo de un Sistema de Digitalización y Clasificación Documental. El proceso se estructura en fases de planificación, diseño, codificación, programación en pares, integración continua y revisión, permitiendo una mejora constante mediante retroalimentación y optimización. Además, se destacan actividades específicas como el desarrollo de módulos de escaneo, OCR y clasificación de documentos, así como la implementación de la interfaz gráfica y el almacenamiento de datos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/Metodologia xp.png}
+    \caption{Metodologia XP.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\textbf{Fases de la Metodología XP }
+
+ 
+
+\paragraph{1. Planeación (Planning Game) }
+
+\begin{itemize}
+\item Descripción: En esta fase se definen los requerimientos del sistema en conjunto con los stakeholders. Se priorizan las funcionalidades según su importancia y complejidad. 
+
+\item Actividades: 
+
+Identificación de requerimientos del usuario. 
+
+Creación de historias de usuario para definir funcionalidades. 
+
+Estimación del tiempo y esfuerzo requerido por cada funcionalidad. 
+
+Priorización de tareas para el primer ciclo de desarrollo. 
+
+\end{itemize}
+
+\paragraph{2. Diseño Simplicado (Simple Design) }
+
+\begin{itemize}
+\item Descripción: Se enfoca en diseñar soluciones simples y funcionales que se puedan mejorar conforme avanza el desarrollo. 
+
+\item Actividades: 
+
+Creación de diagramas de arquitectura del sistema. 
+
+Definición de clases y estructuras de datos necesarias. 
+
+Diseño modular para facilitar cambios futuros. 
+
+Implementación de pruebas unitarias para cada módulo. 
+
+\end{itemize}
+
+\paragraph{3. Desarrollo Iterativo con Pruebas (Test-Driven Development - TDD) }
+\begin{itemize}
+\item Descripción: Se utiliza un enfoque de desarrollo guiado por pruebas (TDD), donde primero se escriben las pruebas antes del código funcional. 
+
+\item Actividades: 
+
+Creación de pruebas unitarias antes de implementar funcionalidades. 
+
+Desarrollo de código hasta que las pruebas se pasen exitosamente. 
+
+Refactorización del código para mejorar eficiencia y legibilidad. 
+
+Integración continua del código en el repositorio. 
+\end{itemize}
+ 
+
+\paragraph{4. Programación en Pares (Pair Programming) }
+
+ 
+\begin{itemize}
+\item Descripción: Dos desarrolladores trabajan juntos en una misma tarea: uno escribe el código mientras el otro revisa y sugiere mejoras. 
+
+\item Actividades: 
+
+Asignación de tareas en parejas para mejorar la calidad del código. 
+
+Revisión constante para detectar errores tempranos. 
+
+Alternancia de roles entre desarrolladores para mejorar la colaboración. 
+
+\end{itemize}
+
+\paragraph{5. Integración Continua (Continuous Integration - CI) }
+ 
+\begin{itemize}
+\item Descripción: El código desarrollado se integra con el sistema varias veces al día para evitar errores acumulativos. 
+
+\item Actividades: 
+
+Implementación de un sistema de control de versiones (Git). 
+
+Ejecución automática de pruebas al integrar código nuevo. 
+
+Resolución rápida de conflictos entre desarrolladores. 
+
+\end{itemize} 
+
+\paragraph{6. Revisión y Retroalimentación (Customer Feedback & Iteration)} 
+
+\begin{itemize}
+\item Descripción: Al finalizar cada iteración, los usuarios prueban el sistema y brindan retroalimentación para realizar mejoras. 
+
+\item Actividades: 
+
+Presentación de las nuevas funcionalidades a los usuarios. 
+
+Recopilación de comentarios sobre el uso del sistema. 
+
+Ajustes y mejoras en función de la retroalimentación. 
+
+Planificación de nuevas iteraciones. 
+\end{itemize}
+\section{Wireframes.} 
+En la Figura 3.4, se da a conocer la creación de los wireframes del sistema, los cuales representan el diseño visual y la distribución de los elementos en la interfaz de usuario. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/wirwframes.png}
+    \caption{Wireframes.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\paragraph{La imagen se divide en dos secciones principales: }
+
+\begin{itemize}
+    \item Pantalla de Inicio de Sesión y Registro
+
+A la izquierda, se muestra el wireframe de la pantalla de Login, donde el usuario puede ingresar su correo y contraseña, además de contar con un botón para registrarse. 
+
+A la derecha, se encuentra el wireframe de la pantalla de Registro, que permite ingresar un nuevo usuario, una contraseña y un botón para completar el proceso de registro. 
+
+\item Interfaz del Sistema 
+
+En la parte inferior, se muestra la interfaz principal del sistema, que incluye un botón para cargar documentos, una sección para visualizar los archivos y un campo de búsqueda para localizar documentos de manera rápida y eficiente finalmente una tabla que muestra registros. 
+
+El diseño utiliza contornos y formas geométricas para representar los diferentes componentes de la interfaz, proporcionando una guía clara sobre la organización y funcionalidad del sistema. 
+\end{itemize}
+
+\section{Mockups.}
+Los mockups presentados en la figura 3.5 representan el diseño visual del sistema de digitalización y clasificación de documentos. Estos incluyen tres pantallas principales con un estilo visual basado en un fondo azul y elementos gráficos distintivos, como el logo institucional y una mascota representativa.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/Mockups.png}
+    \caption{Mockups.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+
+\paragraph{Pantalla de Inicio de Sesión (Login)} 
+
+ 
+
+\begin{itemize}
+    \item Contiene un encabezado con el título: "Bienvenido al sistema de digitalización y clasificación de documentos".
+
+Se muestra el logo de la institución en la parte superior izquierda y una imagen de una mascota en el centro. 
+
+\item Incluye tres botones: "Ingresa tu correo", "Contraseña" y "Registrarse", los cuales permiten al usuario iniciar sesión o dirigirse a la sección de registro. 
+\end{itemize}
+
+\paragraph{Pantalla de Registro de Usuarios} 
+
+\begin{itemize}
+    \item Tiene un fondo azul con textura similar al de la pantalla de inicio de sesión.
+
+
+\item La imagen de la mascota está ubicada en el lado derecho de la pantalla. 
+
+\item Presenta tres campos de interacción: "Nuevo Usuario", "Contraseña" y "Registrar", permitiendo la creación de una nueva cuenta en el sistema. 
+\end{itemize}
+\paragraph{Pantalla Principal del Sistema }
+\begin{itemize}
+    \item Diseñada para la gestión de documentos dentro del sistema. 
+
+\item En la parte superior, se encuentra un botón "Cargar Documento", indicando la funcionalidad principal de subida de archivos. 
+
+\item Debajo, se visualizan áreas dedicadas a la gestión de documentos y un campo de búsqueda para encontrar archivos almacenados y una tabla de los registros. 
+
+\item El diseño mantiene la coherencia visual con los demás mockups, utilizando un fondo azul con textura y botones enmarcados en tonos oscuros. 
+\end{itemize}
+
+\section{ Diagrama UML.}
+El diagrama UML presentado en la figura 3.6 muestra el modelo relacional de una base de datos que gestiona usuarios y documentos dentro del sistema de digitalización y clasificación. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/UML.png}
+    \caption{Diagrama UML.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\paragraph{Descripción del Diagrama UML de la Base de Datos} 
+
+\textbf{Se identifican dos entidades principales:}
+
+
+\paragraph{1. Tabla usuarios} 
+
+Esta tabla almacena la información de los usuarios registrados en el sistema. Contiene los siguientes campos: 
+
+id (int(11)): Identificador único del usuario. 
+
+usuario (varchar(255)): Nombre de usuario o correo electrónico utilizado para iniciar sesión. 
+
+contraseña (blob): Almacena la contraseña en un formato encriptado o seguro. 
+
+\paragraph{2. Tabla documentos }
+
+Esta tabla registra los documentos almacenados en el sistema, permitiendo su categorización y acceso. Contiene los siguientes campos: 
+
+id (int(11)): Identificador único del documento. 
+
+nombre (text): Nombre o título del documento. 
+
+categoria (text): Clasificación del documento (ejemplo: INE, CURP, Acta de Nacimiento, etc.). 
+
+ruta_imagen (text): Ruta donde se almacena la imagen original del documento. 
+
+ruta_pdf (text): Ruta donde se guarda el PDF generado a partir de la imagen. 
+
+texto (text): Texto extraído del documento mediante OCR, lo que permite realizar búsquedas dentro del contenido. 
+
+\section{ Diagrama Relacional.}
+El diagrama Relacional presentado en la figura 3.7 representa la estructura de la base de datos del sistema de digitalización y clasificación de documentos, enfocándose en la relación entre usuarios y documentos. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/relacional.png}
+    \caption{Diagrama relacional.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+ 
+
+\textbf{Entidad Usuario} 
+
+Contiene los atributos:  
+
+id_usuario (PK) → Identificador único. 
+
+usuario → Nombre o correo del usuario. 
+
+contraseña → Credenciales de acceso. 
+
+Se puede registrar un nuevo usuario ingresando su nombre y contraseña. 
+
+Un usuario puede navegar en el sistema y cargar documentos. 
+
+
+\textbf{Entidad Documentos }
+
+Contiene los atributos:  
+id.documentos → Identificador único del documento. 
+nombre → Nombre del documento. 
+categoría → Clasificación del documento. 
+ruta.imagen → Ubicación del archivo de imagen. 
+ruta.pdf → Ubicación del archivo PDF generado. 
+Está relacionada con la entidad Usuario, lo que indica que un usuario puede cargar documentos en el sistema. 
+
+Este modelo refleja la estructura de la base de datos y las acciones principales dentro del sistema. 
+
+\section{ Diccionario de datos .}
+El diccionario de datos presentado en la tabla 3.1 define la estructura de dos tablas dentro de una base de datos relacional: Usuarios y Documentos. Contiene información clave sobre cada atributo, incluyendo su tipo de dato, restricciones y una breve descripción de su función en el sistema. 
+\renewcommand{\arraystretch}{1.0}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|>{\columncolor{gray!20}}m{3cm}|m{2.5cm}|m{4cm}|m{6cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Diccionario de datos}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{Id (Usuario)} & \texttt{Int(11)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador único de usuario \\
+\hline
+\rowcolor{gray!30}
+\textbf{Usuarios} & \texttt{Varchar(255)} & UNIQUE, NOT NULL & Nombre de usuario único para autentificación \\
+\hline
+\textbf{contraseña} & Blob & NOT NULL & Almacena la contraseña cifrada del usuario \\
+\hline
+\textbf{Id (Documento)} & \texttt{Int(11)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador único del documento \\
+\hline
+\textbf{Nombre} & text & NOT NULL & Nombre del documento \\
+\hline
+\rowcolor{gray!10}
+\textbf{Categoria} & text & NOT NULL & Categoría a la que pertenece el documento \\
+\hline
+\textbf{Ruta\_Imagen} & text & NOT NULL & Ruta de almacenamiento de la imagen escaneada del documento \\
+\hline
+\rowcolor{gray!10}
+\textbf{Ruta\_pdf} & text & NOT NULL & Ruta de almacenamiento del documento en formato PDF \\
+\hline
+\textbf{texto} & text & NULL & Contenido extraído mediante OCR \\
+\hline
+\end{tabular}
+\caption{Diccionario de datos: Usuarios y Documentos}
+\end{table}
+
+
+\textbf{Tabla: Usuarios} 
+Esta tabla almacena información de los usuarios del sistema, con los siguientes atributos: 
+\textbf{id:} Identificador único del usuario, definido como clave primaria (PRMARY KEY), no nulo (NOT NULL) y con incremento automático (AUTO.INCREMENT). 
+
+\textbf{usuario:} Nombre de usuario utilizado para autenticación, restringido como único (UNIQUE) y no nulo (NOT NULL). 
+
+\textbf{contraseña:} Almacena la contraseña del usuario en formato cifrado, no permitiendo valores nulos (NOT NULL). 
+
+\textbf{ Tabla: Documentos} 
+
+Esta tabla gestiona la información de los documentos digitalizados dentro del sistema. Sus atributos son: 
+
+id: Identificador único de cada documento, con las mismas restricciones que el ID de la tabla Usuarios (PRIMARY KEY, NOT NULL, AUTO_INCREMENT). 
+
+nombre: Nombre del documento, obligatorio (NOT NULL). 
+
+categoria: Define la categoría a la que pertenece el documento, también obligatorio (NOT NULL). 
+
+ruta.imagen: Guarda la ruta de almacenamiento de la imagen escaneada del documento, sin permitir valores nulos (NOT NULL). 
+
+ruta.pdf: Contiene la ruta de almacenamiento del documento en formato PDF, también obligatorio (NOT NULL). 
+
+texto: Almacena el contenido extraído del documento mediante tecnología OCR, permitiendo valores nulos (NULL). 
+
+Consideraciones Generales: 
+
+Ambas tablas poseen un identificador único (id) como clave primaria. 
+
+La tabla Usuarios tiene un campo único para el nombre de usuario, evitando duplicados. 
+
+La tabla Documentos maneja rutas de almacenamiento para imágenes y PDFs, lo que sugiere una integración con un sistema de gestión documental. 
+
+Se implementa tecnología OCR para extraer texto de documentos digitalizados. 
+
+\section{ Diagrama de Flujo.}
+El diagrama de flujo presentado en la figura 3.9 representa el funcionamiento del sistema de digitalización y clasificación de documentos, desde el inicio de sesión hasta la gestión de documentos en la base de datos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/flujo.png}
+    \caption{Diagrama flujo.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+ 
+
+\textbf{Inicio de Sesión y Registro }
+
+Si el usuario tiene cuenta, ingresa su usuario y contraseña. 
+
+Si las credenciales son incorrectas, se muestra un error y se solicita nuevamente. 
+
+Si son correctas, se accede a la pantalla principal. 
+
+Si el usuario no tiene cuenta, se redirige a la ventana de registro para crear una. 
+
+ 
+
+\textbf{Gestión de Documentos} 
+
+El usuario puede cargar un documento. 
+
+Se extrae el texto con OCR y se clasifica automáticamente. 
+
+Se genera un PDF y se guarda en la base de datos. 
+
+ 
+
+\textbf{Búsqueda de Documentos }
+
+Si se busca un documento, se ingresa un ID. 
+
+Si el documento existe en la base de datos, se muestra. 
+
+Si no existe, se muestra un error. 
+ 
+
+\section{ Diagrama de Navegación.} 
+EL Diagrama de Navegación presentado en la figura 3.10 representa el flujo de un sistema de digitalización y clasificación de documentos con autenticación de usuarios. Se compone de tres secciones principales: Inicio de Sesión, Registro de Usuario y Dashboard (panel principal).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/navegacion.png}
+    \caption{Diagrama de navegación.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+
+\textbf{1. Inicio de Sesión }
+
+Los usuarios ingresan sus credenciales. 
+
+Se validan en la base de datos (BD). 
+
+Si las credenciales son incorrectas, el acceso es denegado y se muestra la opción de registro. 
+
+Si las credenciales son correctas, el acceso es concedido y se redirige al Dashboard. 
+
+\textbf{2. Registro de Usuari}o 
+
+Se permite el ingreso de un nuevo usuario y contraseña. 
+
+Se guarda la información en la BD con hash de la contraseña. 
+
+Si el usuario ya existe, se muestra un error. 
+
+Si el registro es exitoso, se permite el acceso al sistema. 
+
+\textbf{3. Dashboard (Panel Principal) }
+
+Permite cargar documentos. 
+
+Utiliza OCR para extraer texto de los documentos. 
+
+Clasifica automáticamente los documentos en categorías. 
+
+Genera y guarda los documentos en formato PDF. 
+
+Permite buscar palabras clave dentro de los documentos. 
+
+Muestra los documentos almacenados por medio de la imagen y permite editar los PDFS de los documentos y guardar los cambios que requiera el usuario. 
+
+ 
+
+\section{ Diseño.}
+
+En el siguiente apartado de Diseño que se presentan en las figuras 3.10, 3.11 y 3.12 representa los mockups de lado izquierdo y de lado derecho la visualización final del sistema. 
+
+\textbf{Login}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=6cm]{imagenes/Login.png}
+    \caption{Diseño inicio de sesión.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\textbf{Registro} 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{imagenes/registro.png}
+    \caption{Diseño registro.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
+
+\textbf{Dashboard } 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=10cm]{imagenes/dashboard.png}
+    \caption{Dashboard.}
+    \label{fig: tipos de modelo}
+    
+\end{figure}
