@@ -134,6 +134,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [IncidentController::class, 'index'])->name('index');
         Route::post('/', [IncidentController::class, 'store'])
             ->middleware('role:admin,supervisor,encargado_activos')->name('store');
+        Route::post('/reportes-dano/{damageReport}/crear-ticket', [IncidentController::class, 'createTicketFromDamageReport'])
+            ->middleware('role:admin,supervisor')->name('damage-reports.create-ticket');
+        Route::post('/reportes-dano/{damageReport}/descartar', [IncidentController::class, 'dismissDamageReport'])
+            ->middleware('role:admin,supervisor')->name('damage-reports.dismiss');
         Route::get('/{incident}', [IncidentController::class, 'show'])->name('show');
         Route::post('/{incident}/asignar', [IncidentController::class, 'assignTechnician'])
             ->middleware('role:admin,supervisor,encargado_activos')->name('assign');

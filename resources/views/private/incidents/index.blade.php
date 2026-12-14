@@ -51,6 +51,94 @@
         </a>
     </div>
 
+    @if (($canReviewDamageReports ?? false) && ($pendingDamageReports ?? collect())->isNotEmpty())
+        <!-- Solicitudes de Reporte de Daño recibidas desde Devoluciones (Solo Supervisor y Administrador) -->
+        <section aria-label="Reportes de daño pendientes" class="neu-raised rounded-2xl p-5 border border-orange-300/60 dark:border-orange-500/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant/30">
+                <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-orange-600 dark:text-[#F97316] text-2xl">report_problem</span>
+                    <div>
+                        <h2 class="font-headline text-base font-bold text-primary dark:text-[#F8FAFC]">
+                            Solicitudes de Reporte de Daño desde Devoluciones
+                        </h2>
+                        <p class="font-body text-xs text-on-surface-variant dark:text-[#CBD5E1]">
+                            Enviadas por el Encargado de Préstamos. Revise cada reporte para levantar el ticket de mantenimiento y asignar un técnico.
+                        </p>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase siga-badge-orange">
+                    <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                    {{ $pendingDamageReports->count() }} {{ $pendingDamageReports->count() === 1 ? 'pendiente' : 'pendientes' }}
+                </span>
+            </div>
+
+            <div class="space-y-3">
+                @foreach ($pendingDamageReports as $report)
+                    <div class="neu-inset rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5 min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-bold text-primary dark:text-[#F8FAFC]">{{ $report->report_code }}</span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase {{ $report->condition === 'dañado' ? 'siga-badge-red' : 'siga-badge-orange' }}">
+                                    {{ $report->conditionLabel() }}
+                                </span>
+                                <span class="font-mono text-[11px] text-outline">
+                                    Préstamo {{ $report->loan?->folio ?? 'N/A' }}
+                                </span>
+                                <span class="font-mono text-[11px] text-outline">
+                                    · {{ $report->created_at?->format('d/m/Y H:i') }}
+                                </span>
+                            </div>
+
+                            <p class="font-headline text-sm font-bold text-primary dark:text-[#F8FAFC]">
+                                {{ $report->equipment?->name ?? 'Activo' }}
+                                <span class="font-mono text-xs font-normal text-secondary">({{ $report->equipment?->inventory_code ?? 'S/C' }})</span>
+                            </p>
+
+                            <p class="font-body text-xs text-on-surface-variant dark:text-[#CBD5E1]">
+                                <strong class="text-primary dark:text-[#F8FAFC]">Detalle del daño:</strong> {{ $report->notes }}
+                            </p>
+
+                            <p class="font-body text-[11px] text-outline">
+                                Reportado por <strong class="text-primary dark:text-[#F8FAFC]">{{ $report->reportedBy?->name ?? 'Encargado de préstamos' }}</strong>
+                                @if ($report->loan?->user)
+                                    · Solicitante del préstamo: <strong class="text-primary dark:text-[#F8FAFC]">{{ $report->loan->user->name }}</strong>
+                                @endif
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                                type="button"
+                                onclick="openTicketFromReportModal(@js([
+                                    'id' => $report->id,
+                                    'code' => $report->report_code,
+                                    'loan_folio' => $report->loan?->folio ?? 'N/A',
+                                    'equipment' => ($report->equipment?->inventory_code ? $report->equipment->inventory_code . ' - ' : '') . ($report->equipment?->name ?? 'Activo'),
+                                    'condition' => $report->condition,
+                                    'condition_label' => $report->conditionLabel(),
+                                    'notes' => $report->notes,
+                                    'reporter' => $report->reportedBy?->name ?? 'Encargado de préstamos',
+                                    'action' => route('incidents.damage-reports.create-ticket', $report),
+                                ]))"
+                                class="neu-btn-primary px-4 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                            >
+                                <span class="material-symbols-outlined text-base">build_circle</span>
+                                <span>Levantar Ticket y Asignar Técnico</span>
+                            </button>
+
+                            <form method="POST" action="{{ route('incidents.damage-reports.dismiss', $report) }}" onsubmit="return confirm('¿Descartar este reporte de daño y reintegrar el equipo a inventario disponible?');">
+                                @csrf
+                                <button type="submit" class="neu-btn-secondary px-3 py-2 rounded-xl font-mono text-[11px] font-bold text-outline hover:text-error cursor-pointer">
+                                    Descartar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <!-- Barra de Filtros y Búsqueda -->
     <div class="neu-raised rounded-2xl p-4">
         <form method="GET" action="{{ route('incidents.index') }}" data-ajax-filter data-filter-target="#filter-results" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
@@ -420,12 +508,122 @@
     </div>
 </div>
 
+<!-- ========================================================================= -->
+<!-- MODAL: LEVANTAR TICKET DESDE REPORTE DE DAÑO (SOLO SUPERVISOR / ADMIN)   -->
+<!-- ========================================================================= -->
+@if ($canReviewDamageReports ?? false)
+<div id="modalTicketFromDamageReport" data-dismissible-modal class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-xs hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ticketFromReportTitle">
+    <div class="neu-raised rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 border border-outline-variant/40 shadow-xl">
+        <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-4">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-orange-600 dark:text-[#F97316] text-xl">assignment_late</span>
+                <h3 id="ticketFromReportTitle" class="font-headline text-lg font-bold text-primary dark:text-surface">
+                    Levantar Ticket desde Reporte <span id="damageReportModalCode" class="font-mono text-secondary"></span>
+                </h3>
+            </div>
+            <button type="button" data-modal-close onclick="closeTicketFromReportModal()" aria-label="Cerrar diálogo" class="text-outline hover:text-primary cursor-pointer">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="mb-4 p-3 rounded-xl neu-inset bg-surface-container-low space-y-1">
+            <p class="font-mono text-[10px] uppercase font-bold text-outline">Resumen del reporte recibido</p>
+            <p id="damageReportModalEquipment" class="font-headline text-sm font-bold text-primary dark:text-surface"></p>
+            <p id="damageReportModalMeta" class="font-body text-xs text-on-surface-variant dark:text-[#CBD5E1]"></p>
+        </div>
+
+        <form id="ticketFromReportForm" method="POST" action="" class="space-y-4">
+            @csrf
+
+            <div class="space-y-1">
+                <label for="damageReportTicketTitle" class="block font-mono text-xs font-bold text-primary dark:text-surface">Título / Resumen de la Falla *</label>
+                <input id="damageReportTicketTitle" type="text" name="title" required maxlength="150" class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label for="damageReportTicketType" class="block font-mono text-xs font-bold text-primary dark:text-surface">Tipo de Servicio *</label>
+                    <select id="damageReportTicketType" name="type" required class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
+                        <option value="daño_fisico">Daño Físico / Golpe / Rotura</option>
+                        <option value="perdida_accesorio">Pérdida de Accesorio</option>
+                        <option value="hardware">Hardware / Componente Físico</option>
+                        <option value="software">Software / Sistema Operativo</option>
+                        <option value="desgaste_natural">Desgaste Natural</option>
+                        <option value="mantenimiento_preventivo">Mantenimiento Preventivo Programado</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label for="damageReportTicketPriority" class="block font-mono text-xs font-bold text-primary dark:text-surface">Nivel de Prioridad / Urgencia *</label>
+                    <select id="damageReportTicketPriority" name="priority" required class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
+                        <option value="alta" selected>Alta</option>
+                        <option value="critica">Crítica (Interrupción Operativa)</option>
+                        <option value="media">Media (Normal)</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label for="damageReportTicketTechnician" class="block font-mono text-xs font-bold text-primary dark:text-surface">Técnico Especialista Asignado</label>
+                    <select id="damageReportTicketTechnician" name="assigned_technician_id" class="neu-inset w-full px-3 py-2 rounded-xl text-xs">
+                        <option value="">Dejar sin asignar temporalmente...</option>
+                        @foreach ($technicians as $tech)
+                            <option value="{{ $tech->id }}">{{ $tech->name }} ({{ $tech->career_or_department ?? 'Soporte' }})</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label for="damageReportTicketCost" class="block font-mono text-xs font-bold text-primary dark:text-surface">Costo Estimado de Repuestos ($ MXN)</label>
+                    <input id="damageReportTicketCost" type="number" step="0.01" min="0" name="estimated_cost" placeholder="0.00" class="neu-inset w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label for="damageReportTicketDescription" class="block font-mono text-xs font-bold text-primary dark:text-surface">Descripción Detallada del Daño / Alcance *</label>
+                <textarea id="damageReportTicketDescription" name="description" rows="3" required class="neu-inset w-full px-3 py-2 rounded-xl text-xs"></textarea>
+            </div>
+
+            <div class="pt-3 border-t border-outline-variant/30 flex justify-end gap-2">
+                <button type="button" data-modal-close onclick="closeTicketFromReportModal()" class="neu-btn-secondary px-4 py-2 rounded-xl font-mono text-xs font-bold text-outline cursor-pointer">
+                    Cancelar
+                </button>
+                <button type="submit" class="neu-btn-primary px-5 py-2 rounded-xl font-headline font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">check</span>
+                    <span>Levantar Ticket y Guardar</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@endif
+
 <script>
     function openNewTicketModal() {
         document.getElementById('newTicketModal').classList.remove('hidden');
     }
     function closeNewTicketModal() {
         document.getElementById('newTicketModal').classList.add('hidden');
+    }
+
+    function openTicketFromReportModal(report) {
+        const modal = document.getElementById('modalTicketFromDamageReport');
+        if (!modal) return;
+        document.getElementById('damageReportModalCode').textContent = report.code || '';
+        document.getElementById('damageReportModalEquipment').textContent = report.equipment || 'Activo';
+        document.getElementById('damageReportModalMeta').textContent = `Préstamo ${report.loan_folio} · Condición: ${report.condition_label} · Reportado por: ${report.reporter}`;
+        document.getElementById('ticketFromReportForm').action = report.action;
+        document.getElementById('damageReportTicketTitle').value = `Falla reportada en devolución (${report.loan_folio})`;
+        document.getElementById('damageReportTicketType').value = report.condition === 'incompleto' ? 'perdida_accesorio' : 'daño_fisico';
+        document.getElementById('damageReportTicketPriority').value = 'alta';
+        document.getElementById('damageReportTicketTechnician').value = '';
+        document.getElementById('damageReportTicketCost').value = '';
+        document.getElementById('damageReportTicketDescription').value = `Reporte ${report.code} (${report.condition_label}): ${report.notes}`;
+        modal.classList.remove('hidden');
+    }
+    function closeTicketFromReportModal() {
+        const modal = document.getElementById('modalTicketFromDamageReport');
+        if (modal) modal.classList.add('hidden');
     }
 
     function openResolveModal(ticketId, ticketCode, equipName) {

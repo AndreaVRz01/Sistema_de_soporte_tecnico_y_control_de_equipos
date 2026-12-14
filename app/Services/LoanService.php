@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
+use App\Models\DamageReport;
 use App\Models\Equipment;
-use App\Models\Incident;
 use App\Models\Loan;
 use App\Models\LoanItem;
 use App\Models\PaymentTicket;
 use App\Models\Sanction;
 use App\Models\User;
+use App\Notifications\DamageReportSubmitted;
 use App\Notifications\LoanApprovalRequired;
 use App\Notifications\LoanRejected;
 use App\Rules\ValidLoanSchedule;
@@ -259,17 +260,15 @@ class LoanService
                 }
 
                 if ($damaged) {
-                    $ticket = Incident::create([
-                        'ticket_code' => 'INC-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)),
-                        'equipment_id' => $item->equipment_id,
+                    $report = DamageReport::create([
+                        'report_code' => DamageReport::generateCode(),
+                        'loan_id' => $loan->id,
                         'loan_item_id' => $item->id,
+                        'equipment_id' => $item->equipment_id,
                         'reported_by_id' => $receiver->id,
-                        'title' => 'Revisión por devolución con daño',
-                        'description' => $data['notes_on_return'] ?? "Equipo devuelto con condición: {$condition}.",
-                        'type' => $condition === 'incompleto' ? 'perdida_accesorio' : 'daño_fisico',
-                        'priority' => 'alta',
-                        'status' => 'reportado',
-                        'reported_at' => now(),
+                        'condition' => $condition,
+                        'notes' => $data['notes_on_return'] ?? "Equipo devuelto con condición: {$condition}.",
+                        'status' => DamageReport::STATUS_PENDING,
                     ]);
                     $this->applySanction(
                         $receiver,
@@ -279,7 +278,17 @@ class LoanService
                         $data['amount_to_pay'] ?? null,
                         $item->id
                     );
-                    $this->activityLog->record($receiver, 'ticket.dano_devolucion_creado', $ticket);
+                    $this->activityLog->record($receiver, 'reporte_dano.creado', $report, [
+                        'report_code' => $report->report_code,
+                        'loan_folio' => $loan->folio,
+                        'condition' => $condition,
+                    ]);
+
+                    User::query()
+                        ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_SUPERVISOR])
+                        ->where('status', 'activo')
+                        ->get()
+                        ->each(fn (User $reviewer) => $reviewer->notify(new DamageReportSubmitted($report)));
                 }
             }
 

@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DamageReport;
 use App\Models\Equipment;
 use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Refaccion;
 use App\Models\User;
+use App\Services\ActivityLogService;
 use App\Services\AuditService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -93,7 +96,22 @@ class IncidentController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('private.incidents.index', compact('incidents', 'counts', 'technicians', 'equipmentList'));
+        $canReviewDamageReports = in_array(Auth::user()->role, [User::ROLE_ADMIN, User::ROLE_SUPERVISOR], true);
+        $pendingDamageReports = ($canReviewDamageReports && Schema::hasTable('damage_reports'))
+            ? DamageReport::with(['loan.user', 'loanItem', 'equipment', 'reportedBy'])
+                ->pending()
+                ->latest()
+                ->get()
+            : collect();
+
+        return view('private.incidents.index', compact(
+            'incidents',
+            'counts',
+            'technicians',
+            'equipmentList',
+            'pendingDamageReports',
+            'canReviewDamageReports'
+        ));
     }
 
     /**
@@ -330,6 +348,10 @@ class IncidentController extends Controller
                 'physical_condition' => $validated['physical_condition'],
                 'notes' => trim($incident->equipment->notes . "\n[MANTTO " . now()->format('Y-m-d') . "]: Solución: " . $validated['solution_applied']),
             ]);
+            if (!$isBaja && (int) $incident->equipment->available_stock < (int) $incident->equipment->stock) {
+                $qtyToRestore = max(1, (int) ($incident->loanItem?->quantity ?? 1));
+                $incident->equipment->releaseUnits($qtyToRestore);
+            }
 
             // Asentar cierre en incident_logs
             IncidentLog::create([
@@ -357,6 +379,193 @@ class IncidentController extends Controller
             DB::rollBack();
             report($e);
             return back()->with('error', 'Error al resolver el ticket: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Permite únicamente al Supervisor o Administrador levantar un ticket técnico y asignar técnico
+     * a partir de un reporte de daño enviado durante la devolución de un préstamo.
+     */
+    public function createTicketFromDamageReport(Request $request, DamageReport $damageReport): RedirectResponse
+    {
+        abort_unless(
+            in_array(Auth::user()->role, [User::ROLE_ADMIN, User::ROLE_SUPERVISOR], true),
+            403,
+            'Solo el Supervisor o Administrador puede levantar tickets y asignar técnicos a partir de un reporte de daño.'
+        );
+
+        if (!$damageReport->isPending()) {
+            return back()->with('error', "El reporte de daño {$damageReport->report_code} ya fue atendido anteriormente.");
+        }
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:150'],
+            'description' => ['required', 'string'],
+            'type' => ['required', 'in:hardware,software,daño_fisico,desgaste_natural,perdida_accesorio,mantenimiento_preventivo'],
+            'priority' => ['required', 'in:baja,media,alta,critica'],
+            'assigned_technician_id' => [
+                'nullable',
+                Rule::exists('users', 'id')->where('role', User::ROLE_TECNICO)->where('status', 'activo'),
+            ],
+            'estimated_cost' => ['nullable', 'numeric', 'min:0'],
+        ], [
+            'title.required' => 'Especifique el título o síntoma general de la falla.',
+            'description.required' => 'La descripción detallada del problema es requerida.',
+            'assigned_technician_id.exists' => 'El técnico seleccionado no es válido o no está activo.',
+        ]);
+
+        $year = date('Y');
+        $nextNumber = Incident::whereYear('created_at', $year)->count() + 1;
+        $ticketCode = "TK-{$year}-" . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+        while (Incident::where('ticket_code', $ticketCode)->exists()) {
+            $nextNumber++;
+            $ticketCode = "TK-{$year}-" . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+        }
+
+        DB::beginTransaction();
+        try {
+            $damageReport = DamageReport::with(['equipment', 'loan', 'loanItem'])
+                ->lockForUpdate()
+                ->findOrFail($damageReport->id);
+
+            if (!$damageReport->isPending()) {
+                DB::rollBack();
+                return back()->with('error', "El reporte de daño {$damageReport->report_code} ya fue atendido.");
+            }
+
+            $equipment = $damageReport->equipment;
+            $hasTech = !empty($validated['assigned_technician_id']);
+            $statusBefore = $equipment->status;
+
+            $incident = Incident::create([
+                'ticket_code' => $ticketCode,
+                'equipment_id' => $equipment->id,
+                'loan_item_id' => $damageReport->loan_item_id,
+                'reported_by_id' => $damageReport->reported_by_id,
+                'assigned_technician_id' => $validated['assigned_technician_id'] ?? null,
+                'title' => $validated['title'],
+                'description' => $validated['description'],
+                'type' => $validated['type'],
+                'priority' => $validated['priority'],
+                'status' => $hasTech ? 'asignado' : 'reportado',
+                'estimated_cost' => $validated['estimated_cost'] ?? 0.00,
+                'reported_at' => $damageReport->created_at ?? now(),
+                'assigned_at' => $hasTech ? now() : null,
+            ]);
+
+            // Asegurar que si no quedan unidades disponibles el activo permanezca en mantenimiento
+            $equipment->markDamagedUnits('en_mantenimiento');
+
+            IncidentLog::create([
+                'incident_id' => $incident->id,
+                'technician_id' => Auth::id(),
+                'activity' => "Ticket levantado desde reporte de daño {$damageReport->report_code}" . ($hasTech ? ' y técnico asignado' : ''),
+                'notes' => "Origen: Devolución {$damageReport->loan?->folio}. Reporte: {$damageReport->notes}",
+                'status_before' => $statusBefore,
+                'status_after' => 'en_mantenimiento',
+            ]);
+
+            $damageReport->update([
+                'status' => DamageReport::STATUS_TICKET_CREATED,
+                'incident_id' => $incident->id,
+                'reviewed_by_id' => Auth::id(),
+                'reviewed_at' => now(),
+            ]);
+
+            DB::commit();
+
+            AuditService::log(
+                'Incident',
+                $incident->id,
+                'TICKET_DESDE_REPORTE_DANO',
+                "Ticket {$ticketCode} levantado por " . Auth::user()->name . " a partir del reporte {$damageReport->report_code} para activo {$equipment->inventory_code}",
+                [
+                    'report_code' => $damageReport->report_code,
+                    'ticket_code' => $ticketCode,
+                    'assigned_technician_id' => $incident->assigned_technician_id,
+                ],
+                'normal'
+            );
+
+            app(ActivityLogService::class)->record(Auth::user(), 'reporte_dano.ticket_creado', $damageReport, [
+                'report_code' => $damageReport->report_code,
+                'ticket_code' => $ticketCode,
+                'assigned_technician_id' => $incident->assigned_technician_id,
+            ]);
+
+            return redirect()->route('incidents.index')
+                ->with('success', "Ticket {$ticketCode} levantado a partir del reporte {$damageReport->report_code}." . ($hasTech ? ' Técnico asignado correctamente.' : ''));
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            report($e);
+            return back()->with('error', 'Error al levantar el ticket desde el reporte de daño: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Permite únicamente al Supervisor o Administrador descartar un reporte de daño pendiente
+     * (por ejemplo, falsa alarma) y reintegrar la unidad retenida al inventario disponible.
+     */
+    public function dismissDamageReport(Request $request, DamageReport $damageReport): RedirectResponse
+    {
+        abort_unless(
+            in_array(Auth::user()->role, [User::ROLE_ADMIN, User::ROLE_SUPERVISOR], true),
+            403,
+            'Solo el Supervisor o Administrador puede descartar reportes de daño.'
+        );
+
+        if (!$damageReport->isPending()) {
+            return back()->with('error', "El reporte de daño {$damageReport->report_code} ya fue atendido anteriormente.");
+        }
+
+        $validated = $request->validate([
+            'review_notes' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $damageReport = DamageReport::with(['equipment', 'loanItem'])
+                ->lockForUpdate()
+                ->findOrFail($damageReport->id);
+
+            if (!$damageReport->isPending()) {
+                DB::rollBack();
+                return back()->with('error', "El reporte de daño {$damageReport->report_code} ya fue atendido.");
+            }
+
+            $damageReport->update([
+                'status' => DamageReport::STATUS_DISMISSED,
+                'reviewed_by_id' => Auth::id(),
+                'reviewed_at' => now(),
+                'review_notes' => $validated['review_notes'] ?? 'Descartado tras revisión; no requiere orden de mantenimiento.',
+            ]);
+
+            if ($damageReport->equipment) {
+                $qty = max(1, (int) ($damageReport->loanItem?->quantity ?? 1));
+                $damageReport->equipment->releaseUnits($qty);
+            }
+
+            DB::commit();
+
+            AuditService::log(
+                'DamageReport',
+                $damageReport->id,
+                'REPORTE_DANO_DESCARTADO',
+                "Reporte de daño {$damageReport->report_code} descartado por " . Auth::user()->name,
+                ['review_notes' => $damageReport->review_notes],
+                'normal'
+            );
+
+            app(ActivityLogService::class)->record(Auth::user(), 'reporte_dano.descartado', $damageReport, [
+                'report_code' => $damageReport->report_code,
+            ]);
+
+            return redirect()->route('incidents.index')
+                ->with('success', "Reporte de daño {$damageReport->report_code} descartado y unidad reintegrada a inventario disponible.");
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            report($e);
+            return back()->with('error', 'Error al descartar el reporte de daño: ' . $e->getMessage());
         }
     }
 
