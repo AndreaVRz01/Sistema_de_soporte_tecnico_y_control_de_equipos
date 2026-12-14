@@ -1,0 +1,18 @@
+[1] Config.pm:307> INFO - This is Biber 2.19
+[1] Config.pm:310> INFO - Logfile is '.texbuild/tesis.blg'
+[488] biber:340> INFO - === dom dic 13, 2026, 22:38:51
+[584] Biber.pm:419> INFO - Reading '.texbuild/tesis.bcf'
+[798] Biber.pm:979> INFO - Found 38 citekeys in bib section 0
+[855] Biber.pm:4419> INFO - Processing section 0
+[880] Biber.pm:4610> INFO - Looking for bibtex file 'Referencias.bib' for section 0
+[885] bibtex.pm:1713> INFO - LaTeX decoding ...
+[985] bibtex.pm:1519> INFO - Found BibTeX data source 'Referencias.bib'
+[1698] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1698] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1698] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[1802] bbl.pm:660> INFO - Writing '.texbuild/tesis.bbl' with encoding 'UTF-8'
+[1836] bbl.pm:763> INFO - Output to .texbuild/tesis.bbl
+[1837] Biber.pm:131> WARN - legacy month field 'enero-abril' in entry 'agn2022' is not an integer - this will probably not sort properly.
+[1838] Biber.pm:131> WARN - legacy month field 'abril' in entry 'cuadro2019' is not an integer - this will probably not sort properly.
+[1838] Biber.pm:131> WARN - legacy month field 'noviembre' in entry 'coursera2023' is not an integer - this will probably not sort properly.
+[1838] Biber.pm:133> INFO - WARNINGS: 3

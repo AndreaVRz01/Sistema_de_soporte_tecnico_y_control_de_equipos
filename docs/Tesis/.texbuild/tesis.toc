@@ -1,0 +1,133 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Resumen}{IV}{section*.1}%
+\contentsline {chapter}{Abstract}{V}{section*.2}%
+\contentsline {chapter}{\numberline {1}Introducción.}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Objetivo General}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objetivos Específicos}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Justificación}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Alcance y Limitaciones}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Estado del Arte}{4}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Resumen del Estado del Arte}{9}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Planteamiento del Problema}{10}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Marco Teorico.}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Digitalización de Documentos}{11}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Clasificación documental}{11}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Gestión documental}{13}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Migración Digital}{14}{section.2.4}%
+\contentsline {section}{\numberline {2.5} Almacenamiento}{16}{section.2.5}%
+\contentsline {paragraph}{1. Almacenamiento de datos en la nube}{17}{section*.12}%
+\contentsline {paragraph}{2. Almacenamiento de datos en red}{17}{section*.13}%
+\contentsline {paragraph}{3. Almacenamiento de datos de objeto}{17}{section*.14}%
+\contentsline {paragraph}{4. Almacenamiento de datos de archivo }{17}{section*.15}%
+\contentsline {paragraph}{5. Almacenamiento de datos por bloque}{17}{section*.16}%
+\contentsline {paragraph}{6. Almacenamiento de datos definido por software }{18}{section*.17}%
+\contentsline {section}{\numberline {2.6} Metodología programación extrema (XP)}{18}{section.2.6}%
+\contentsline {paragraph}{1. Simplicidad }{19}{section*.18}%
+\contentsline {paragraph}{2. Comunicación}{19}{section*.19}%
+\contentsline {paragraph}{3. Comentarios}{20}{section*.20}%
+\contentsline {paragraph}{4. Valentía}{20}{section*.21}%
+\contentsline {paragraph}{5. Respeto }{20}{section*.22}%
+\contentsline {paragraph}{1. Planificación }{21}{section*.23}%
+\contentsline {paragraph}{2. Gestión }{21}{section*.24}%
+\contentsline {paragraph}{3. Diseño }{21}{section*.25}%
+\contentsline {paragraph}{4. Codificación }{21}{section*.26}%
+\contentsline {paragraph}{5. Prueba }{21}{section*.27}%
+\contentsline {section}{\numberline {2.7}Metodología SCRUM}{21}{section.2.7}%
+\contentsline {paragraph}{1. Organiza tu trabajo pendiente.}{22}{section*.28}%
+\contentsline {paragraph}{2. Sprint Planning. Realiza una sesión de planificación del sprint.}{22}{section*.29}%
+\contentsline {paragraph}{3. Comienza tu sprint de Scrum.}{22}{section*.30}%
+\contentsline {paragraph}{4. Daily Stand Up: Organiza reuniones diarias de actualización de Scrum.}{23}{section*.31}%
+\contentsline {paragraph}{2. Artefactos Scrum }{23}{section*.32}%
+\contentsline {paragraph}{3. Roles de Scrum}{23}{section*.33}%
+\contentsline {section}{\numberline {2.8} Reconocimiento óptico de caracteres (OCR)}{24}{section.2.8}%
+\contentsline {section}{\numberline {2.9} Python }{26}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Visual Studio Code}{27}{section.2.10}%
+\contentsline {paragraph}{Edición y desarrollo de código fuente }{27}{section*.34}%
+\contentsline {paragraph}{Depuración de aplicaciones y scripts}{27}{section*.35}%
+\contentsline {paragraph}{Gestión de proyectos y carpetas de trabajo }{28}{section*.36}%
+\contentsline {paragraph}{Integración con control de versiones (Git) }{28}{section*.37}%
+\contentsline {paragraph}{Extensibilidad y uso de extensiones}{28}{section*.38}%
+\contentsline {paragraph}{Trabajo en colaboración con Live Share}{28}{section*.39}%
+\contentsline {paragraph}{Desarrollo web y front-end }{28}{section*.40}%
+\contentsline {paragraph}{Programación en diversos lenguajes }{29}{section*.41}%
+\contentsline {paragraph}{Escritura y edición de documentos Markdown}{29}{section*.42}%
+\contentsline {paragraph}{Automatización de tareas y flujos de trabajo }{29}{section*.43}%
+\contentsline {section}{\numberline {2.11} PyQt5 }{29}{section.2.11}%
+\contentsline {section}{\numberline {2.12}OpenCV }{30}{section.2.12}%
+\contentsline {paragraph}{Amplia gama de funcionalidades }{30}{section*.44}%
+\contentsline {paragraph}{Velocidad y eficiencia}{30}{section*.45}%
+\contentsline {paragraph}{Comunidad y soporte }{31}{section*.46}%
+\contentsline {section}{\numberline {2.13}Tesseract OCR }{31}{section.2.13}%
+\contentsline {section}{\numberline {2.14}Base de datos }{32}{section.2.14}%
+\contentsline {section}{\numberline {2.15}SQLITE }{34}{section.2.15}%
+\contentsline {section}{\numberline {2.16}DB Browser (SQLIite) }{35}{section.2.16}%
+\contentsline {section}{\numberline {2.17}Wireframe }{36}{section.2.17}%
+\contentsline {paragraph}{Estructura de la página}{36}{section*.47}%
+\contentsline {paragraph}{Arquitectura de la información }{37}{section*.48}%
+\contentsline {paragraph}{Flujo de usuarios }{37}{section*.49}%
+\contentsline {paragraph}{Funcionalidad }{37}{section*.50}%
+\contentsline {section}{\numberline {2.18}Mockup }{38}{section.2.18}%
+\contentsline {section}{\numberline {2.19}UML}{39}{section.2.19}%
+\contentsline {section}{\numberline {2.20}Entidad - Relación}{40}{section.2.20}%
+\contentsline {section}{\numberline {2.21}Diccionario de datos}{41}{section.2.21}%
+\contentsline {paragraph}{Claridad en la Estructura de Datos}{42}{section*.51}%
+\contentsline {paragraph}{Facilita la Comunicación }{42}{section*.52}%
+\contentsline {paragraph}{Mantenimiento Eficiente }{42}{section*.53}%
+\contentsline {section}{\numberline {2.22}Diagrama de flujo }{43}{section.2.22}%
+\contentsline {section}{\numberline {2.23}Diagrama de navegación }{44}{section.2.23}%
+\contentsline {chapter}{\numberline {3}Desarrollo}{46}{chapter.3}%
+\contentsline {section}{\numberline {3.1} Diagrama de Bloques.}{46}{section.3.1}%
+\contentsline {paragraph}{Descripción de los Bloques}{46}{section*.55}%
+\contentsline {section}{\numberline {3.2}Metodología SCRUM.}{47}{section.3.2}%
+\contentsline {paragraph}{Fases de Scrum}{48}{section*.57}%
+\contentsline {paragraph}{Planificación del Sprint (Sprint Planning) }{48}{section*.58}%
+\contentsline {paragraph}{Sprint}{49}{section*.59}%
+\contentsline {paragraph}{Scrum Diario (Daily Scrum)}{49}{section*.60}%
+\contentsline {paragraph}{Revisión del Sprint (Sprint Review)}{49}{section*.61}%
+\contentsline {paragraph}{Retrospectiva del Sprint (Sprint Retrospective)}{50}{section*.62}%
+\contentsline {paragraph}{Roles en Scrum }{50}{section*.63}%
+\contentsline {paragraph}{Product Owner (Propietario del Producto) }{50}{section*.64}%
+\contentsline {paragraph}{Scrum Master}{51}{section*.65}%
+\contentsline {paragraph}{Artefactos en Scrum }{51}{section*.66}%
+\contentsline {paragraph}{Backlog del Producto (Product Backlog) }{51}{section*.67}%
+\contentsline {paragraph}{Backlog del Sprint (Sprint Backlog) }{51}{section*.68}%
+\contentsline {paragraph}{Incremento }{52}{section*.69}%
+\contentsline {section}{\numberline {3.3}Metodologia XP.}{52}{section.3.3}%
+\contentsline {paragraph}{1. Planeación (Planning Game) }{53}{section*.71}%
+\contentsline {paragraph}{2. Diseño Simplicado (Simple Design) }{53}{section*.72}%
+\contentsline {paragraph}{3. Desarrollo Iterativo con Pruebas (Test-Driven Development - TDD) }{53}{section*.73}%
+\contentsline {paragraph}{4. Programación en Pares (Pair Programming) }{54}{section*.74}%
+\contentsline {paragraph}{5. Integración Continua (Continuous Integration - CI) }{54}{section*.75}%
+\contentsline {paragraph}{6. Revisión y Retroalimentación (Customer Feedback \& Iteration)}{54}{section*.76}%
+\contentsline {section}{\numberline {3.4}Wireframes.}{55}{section.3.4}%
+\contentsline {paragraph}{La imagen se divide en dos secciones principales: }{55}{section*.78}%
+\contentsline {section}{\numberline {3.5}Mockups.}{56}{section.3.5}%
+\contentsline {paragraph}{Pantalla de Inicio de Sesión (Login)}{56}{section*.80}%
+\contentsline {paragraph}{Pantalla de Registro de Usuarios}{57}{section*.81}%
+\contentsline {paragraph}{Pantalla Principal del Sistema }{57}{section*.82}%
+\contentsline {section}{\numberline {3.6} Diagrama UML.}{57}{section.3.6}%
+\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{58}{section*.84}%
+\contentsline {paragraph}{1. Tabla usuarios}{58}{section*.85}%
+\contentsline {paragraph}{2. Tabla documentos }{58}{section*.86}%
+\contentsline {section}{\numberline {3.7} Diagrama Relacional.}{59}{section.3.7}%
+\contentsline {section}{\numberline {3.8} Diccionario de datos .}{60}{section.3.8}%
+\contentsline {section}{\numberline {3.9} Diagrama de Flujo.}{62}{section.3.9}%
+\contentsline {section}{\numberline {3.10} Diagrama de Navegación.}{63}{section.3.10}%
+\contentsline {section}{\numberline {3.11} Diseño.}{65}{section.3.11}%
+\contentsline {chapter}{\numberline {4}Resultados}{67}{chapter.4}%
+\contentsline {paragraph}{1. Documentación Oficial }{67}{section*.94}%
+\contentsline {paragraph}{2. Marco Legal y Normativo}{67}{section*.95}%
+\contentsline {paragraph}{3.1 Croquis y Bocetos }{67}{section*.96}%
+\contentsline {paragraph}{3.2 Proceso Constructivo }{68}{section*.97}%
+\contentsline {paragraph}{5. Catálogo de Planos y Esquemáticos }{68}{section*.98}%
+\contentsline {paragraph}{6. Memoria Fotográfica del Proyecto}{68}{section*.99}%
+\contentsline {paragraph}{7. Otros Documentos Relevantes }{68}{section*.100}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{70}{chapter.5}%
+\contentsline {section}{\numberline {5.1} Conclusiones y recomendaciones}{70}{section.5.1}%
+\contentsline {paragraph}{Recomendaciones}{70}{section*.101}%
+\contentsline {section}{\numberline {5.2}Trabajo a futuro}{71}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Anexos}{72}{chapter.6}%
+\contentsline {paragraph}{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }{72}{section*.103}%
+\contentsline {paragraph}{OCR para extracción de texto manteniendo privacidad.\blx@tocontentsinit {0}\cite {ocrcomparativa2025} }{73}{section*.104}%
+\contentsline {paragraph}{Cifrado AES para proteger la información sensible.}{73}{section*.105}%
+\contentsline {paragraph}{Filtro por Palabra Clave en Título o Contenido }{73}{section*.106}%

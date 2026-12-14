@@ -1,0 +1,1031 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{stps}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=db301a45571c046db19efe8bfea6cdba}{%
+           family={Trabajo\bibnamedelimb y\bibnamedelimb Previsión\bibnamedelima Social},
+           familyi={T\bibinitperiod\bibinitdelim y\bibinitperiod\bibinitdelim P\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={Secretaría},
+           giveni={S\bibinitperiod},
+           prefix={del},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{db301a45571c046db19efe8bfea6cdba}
+      \strng{fullhash}{db301a45571c046db19efe8bfea6cdba}
+      \strng{bibnamehash}{db301a45571c046db19efe8bfea6cdba}
+      \strng{authorbibnamehash}{db301a45571c046db19efe8bfea6cdba}
+      \strng{authornamehash}{db301a45571c046db19efe8bfea6cdba}
+      \strng{authorfullhash}{db301a45571c046db19efe8bfea6cdba}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.gob.mx/stps/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Sitio web oficial}
+    \endentry
+    \entry{abrancato2021}{article}{}
+      \name{author}{1}{}{%
+        {{hash=bdd337db61caece8f5111c369dc942ef}{%
+           family={Abrancato},
+           familyi={A\bibinitperiod},
+           given={A.\bibnamedelimi G.},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Universidad Torcuato Di Tella}%
+      }
+      \list{location}{1}{%
+        {Ciudad Autónoma de Buenos Aires, Argentina}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{bdd337db61caece8f5111c369dc942ef}
+      \strng{fullhash}{bdd337db61caece8f5111c369dc942ef}
+      \strng{bibnamehash}{bdd337db61caece8f5111c369dc942ef}
+      \strng{authorbibnamehash}{bdd337db61caece8f5111c369dc942ef}
+      \strng{authornamehash}{bdd337db61caece8f5111c369dc942ef}
+      \strng{authorfullhash}{bdd337db61caece8f5111c369dc942ef}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Transformación Digital y Eficiencia: Digitalización de Documentos}
+      \field{type}{Tesis de Maestría}
+      \field{year}{2021}
+    \endentry
+    \entry{sanchez2022}{bachelorsthesis}{}
+      \name{author}{1}{}{%
+        {{hash=abc3a3e9b527be5e8f4e9072d9a8d53e}{%
+           family={Torres},
+           familyi={T\bibinitperiod},
+           given={C.\bibnamedelimi Sánchez},
+           giveni={C\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Universidad Autónoma del Estado de México}%
+      }
+      \list{location}{1}{%
+        {Toluca, México}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{abc3a3e9b527be5e8f4e9072d9a8d53e}
+      \strng{fullhash}{abc3a3e9b527be5e8f4e9072d9a8d53e}
+      \strng{bibnamehash}{abc3a3e9b527be5e8f4e9072d9a8d53e}
+      \strng{authorbibnamehash}{abc3a3e9b527be5e8f4e9072d9a8d53e}
+      \strng{authornamehash}{abc3a3e9b527be5e8f4e9072d9a8d53e}
+      \strng{authorfullhash}{abc3a3e9b527be5e8f4e9072d9a8d53e}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Análisis de las recomendaciones para proyectos de digitalización de documentos diseñadas por el Archivo General de la Nación (México)}
+      \field{type}{Tesina de Licenciatura}
+      \field{year}{2022}
+    \endentry
+    \entry{vega2018}{bachelorsthesis}{}
+      \name{author}{1}{}{%
+        {{hash=f9abf62454e901920eb6d6bf0e48e75f}{%
+           family={Alvarán},
+           familyi={A\bibinitperiod},
+           given={A.\bibnamedelimi D.\bibnamedelimi Vega},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Universidad de Antioquia, Escuela Interamericana de Bibliotecología}%
+      }
+      \list{location}{1}{%
+        {Medellín, Colombia}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{f9abf62454e901920eb6d6bf0e48e75f}
+      \strng{fullhash}{f9abf62454e901920eb6d6bf0e48e75f}
+      \strng{bibnamehash}{f9abf62454e901920eb6d6bf0e48e75f}
+      \strng{authorbibnamehash}{f9abf62454e901920eb6d6bf0e48e75f}
+      \strng{authornamehash}{f9abf62454e901920eb6d6bf0e48e75f}
+      \strng{authorfullhash}{f9abf62454e901920eb6d6bf0e48e75f}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Sistema de Clasificación Documental por Procesos}
+      \field{type}{Trabajo de Grado}
+      \field{year}{2018}
+    \endentry
+    \entry{sanchez2022cuadro}{bachelorsthesis}{}
+      \name{author}{3}{}{%
+        {{hash=5423ba677fc591c65585db354b21733c}{%
+           family={Sánchez},
+           familyi={S\bibinitperiod},
+           given={J.\bibnamedelimi A.},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=fc0218a0c5e7e276b1885f549a67c27f}{%
+           family={Mejía},
+           familyi={M\bibinitperiod},
+           given={J.\bibnamedelimi C.\bibnamedelimi Mancera},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=e2778250344ef20cd81008e394e46eb1}{%
+           family={Ramírez},
+           familyi={R\bibinitperiod},
+           given={D.\bibnamedelimi Cortes},
+           giveni={D\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Universidad Autónoma del Estado de México, Facultad de Humanidades}%
+      }
+      \list{location}{1}{%
+        {Toluca, México}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{00a516fd08e6c43d1a7b35db644a001c}
+      \strng{fullhash}{00a516fd08e6c43d1a7b35db644a001c}
+      \strng{bibnamehash}{00a516fd08e6c43d1a7b35db644a001c}
+      \strng{authorbibnamehash}{00a516fd08e6c43d1a7b35db644a001c}
+      \strng{authornamehash}{00a516fd08e6c43d1a7b35db644a001c}
+      \strng{authorfullhash}{00a516fd08e6c43d1a7b35db644a001c}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México}
+      \field{type}{Tesis de Licenciatura}
+      \field{year}{2022}
+    \endentry
+    \entry{agn2022}{article}{}
+      \name{author}{1}{}{%
+        {{hash=88ba6cfd313a3c6e28fcc477da1731fb}{%
+           family={{Archivo General de la Nación}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{88ba6cfd313a3c6e28fcc477da1731fb}
+      \strng{fullhash}{88ba6cfd313a3c6e28fcc477da1731fb}
+      \strng{bibnamehash}{88ba6cfd313a3c6e28fcc477da1731fb}
+      \strng{authorbibnamehash}{88ba6cfd313a3c6e28fcc477da1731fb}
+      \strng{authornamehash}{88ba6cfd313a3c6e28fcc477da1731fb}
+      \strng{authorfullhash}{88ba6cfd313a3c6e28fcc477da1731fb}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Boletín del AGN}
+      \field{month}{enero-abril}
+      \field{number}{10}
+      \field{title}{Manual de digitalización de documentos}
+      \field{year}{2022}
+      \field{pages}{41\bibrangedash 79}
+      \range{pages}{39}
+    \endentry
+    \entry{ticportal2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{1}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{Nombre del portal}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Digitalización de documentos}
+      \field{year}{2025}
+    \endentry
+    \entry{aefp2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=3f7c1bdaee77386802f27f1b20b6e4d0}{%
+           family={{AEFP}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{3f7c1bdaee77386802f27f1b20b6e4d0}
+      \strng{fullhash}{3f7c1bdaee77386802f27f1b20b6e4d0}
+      \strng{bibnamehash}{3f7c1bdaee77386802f27f1b20b6e4d0}
+      \strng{authorbibnamehash}{3f7c1bdaee77386802f27f1b20b6e4d0}
+      \strng{authornamehash}{3f7c1bdaee77386802f27f1b20b6e4d0}
+      \strng{authorfullhash}{3f7c1bdaee77386802f27f1b20b6e4d0}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://aefp.org.es/guia-completa-sobre-la-gestion-documental-que-es-y-por-que-es-vital/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Guía completa sobre la gestión documental: qué es y por qué es vital}
+      \field{year}{2025}
+    \endentry
+    \entry{definicion2020}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{Nombre del portal}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Definición del concepto: Clasificación documental}
+      \field{year}{2020}
+    \endentry
+    \entry{innovafiles2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{Nombre del portal}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es la clasificación de documentos?}
+    \endentry
+    \entry{cuadro2019}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.gob.mx/cms/uploads/attachment/file/54330/INSTRUCTIVO_PARA_ELABORAR_EL_CUADRO_GENERAL_DE_CLASIFICACION_ARCHIVISTICA.pdf}}
+      \field{month}{abril}
+      \field{note}{Consultado: 12 febrero 2025}
+      \field{title}{PROCEDIMIENTO PARA LA ELABORACIÓN DEL CUADRO DE CLASIFICACIÓN}
+      \field{year}{2019}
+    \endentry
+    \entry{mundoposgrado2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{5}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.mundoposgrado.com/migracion-digital-technology-management/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Migración digital: Technology Management}
+      \field{year}{2025}
+    \endentry
+    \entry{economipedia2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=182b017f4673be4fd84118737e216980}{%
+           family={{Economipedia}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Economipedia}%
+      }
+      \strng{namehash}{182b017f4673be4fd84118737e216980}
+      \strng{fullhash}{182b017f4673be4fd84118737e216980}
+      \strng{bibnamehash}{182b017f4673be4fd84118737e216980}
+      \strng{authorbibnamehash}{182b017f4673be4fd84118737e216980}
+      \strng{authornamehash}{182b017f4673be4fd84118737e216980}
+      \strng{authorfullhash}{182b017f4673be4fd84118737e216980}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://economipedia.com/definiciones/almacenamiento.html}}
+      \field{note}{Consultado: 16 abril 2025}
+      \field{title}{Almacenamiento}
+      \field{year}{2025}
+    \endentry
+    \entry{xpmetodologia2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=e941ddb2e6a8074a31e3695fa9d6c107}{%
+           family={{Sinnaps}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Sinnaps}%
+      }
+      \strng{namehash}{e941ddb2e6a8074a31e3695fa9d6c107}
+      \strng{fullhash}{e941ddb2e6a8074a31e3695fa9d6c107}
+      \strng{bibnamehash}{e941ddb2e6a8074a31e3695fa9d6c107}
+      \strng{authorbibnamehash}{e941ddb2e6a8074a31e3695fa9d6c107}
+      \strng{authornamehash}{e941ddb2e6a8074a31e3695fa9d6c107}
+      \strng{authorfullhash}{e941ddb2e6a8074a31e3695fa9d6c107}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 16 abril 2025}
+      \field{title}{Metodología XP: Qué es y cómo aplicarla en tus proyectos}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.sinnaps.com/blog-gestion-proyectos/metodologia-xp
+      \endverb
+      \verb{url}
+      \verb https://www.sinnaps.com/blog-gestion-proyectos/metodologia-xp
+      \endverb
+    \endentry
+    \entry{imagina_scrum2024}{online}{}
+      \name{author}{1}{}{%
+        {{hash=cb9fe859d270d35b8faa1e8c54d04c15}{%
+           family={{Equipo de Imagina}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{cb9fe859d270d35b8faa1e8c54d04c15}
+      \strng{fullhash}{cb9fe859d270d35b8faa1e8c54d04c15}
+      \strng{bibnamehash}{cb9fe859d270d35b8faa1e8c54d04c15}
+      \strng{authorbibnamehash}{cb9fe859d270d35b8faa1e8c54d04c15}
+      \strng{authornamehash}{cb9fe859d270d35b8faa1e8c54d04c15}
+      \strng{authorfullhash}{cb9fe859d270d35b8faa1e8c54d04c15}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{09}
+      \field{note}{Consultado: 23 abril 2025}
+      \field{title}{Metodología Scrum: ¿Qué es y Para qué Sirve?}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://imaginaformacion.com/tutoriales/que-es-la-metodologia-scrum
+      \endverb
+      \verb{url}
+      \verb https://imaginaformacion.com/tutoriales/que-es-la-metodologia-scrum
+      \endverb
+    \endentry
+    \entry{adobeocr2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=71f698950c9cdadc3d19bb7411177a78}{%
+           family={Adobe},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{71f698950c9cdadc3d19bb7411177a78}
+      \strng{fullhash}{71f698950c9cdadc3d19bb7411177a78}
+      \strng{bibnamehash}{71f698950c9cdadc3d19bb7411177a78}
+      \strng{authorbibnamehash}{71f698950c9cdadc3d19bb7411177a78}
+      \strng{authornamehash}{71f698950c9cdadc3d19bb7411177a78}
+      \strng{authorfullhash}{71f698950c9cdadc3d19bb7411177a78}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{Nombre del portal}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es el OCR? Guía de reconocimiento óptico de caracteres}
+      \field{year}{2025}
+    \endentry
+    \entry{coursera2023}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=06fcfccecaf32d751266ad51dbc9c38c}{%
+           family={{Coursera Staff}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{06fcfccecaf32d751266ad51dbc9c38c}
+      \strng{fullhash}{06fcfccecaf32d751266ad51dbc9c38c}
+      \strng{bibnamehash}{06fcfccecaf32d751266ad51dbc9c38c}
+      \strng{authorbibnamehash}{06fcfccecaf32d751266ad51dbc9c38c}
+      \strng{authornamehash}{06fcfccecaf32d751266ad51dbc9c38c}
+      \strng{authorfullhash}{06fcfccecaf32d751266ad51dbc9c38c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.coursera.org/mx/articles/what-is-python-used-for-a-beginners-guide-to-using-python}}
+      \field{month}{11}
+      \field{note}{Consultado: 2 abril 2025}
+      \field{title}{¿Qué es Python y para qué se usa? Guía para principiantes}
+      \field{year}{2023}
+    \endentry
+    \entry{arsys2024}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=15d31e24d8be45fbd04a79ae0be5c4e4}{%
+           family={Zúñiga},
+           familyi={Z\bibinitperiod},
+           given={F.\bibnamedelimi García},
+           giveni={F\bibinitperiod\bibinitdelim G\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{15d31e24d8be45fbd04a79ae0be5c4e4}
+      \strng{fullhash}{15d31e24d8be45fbd04a79ae0be5c4e4}
+      \strng{bibnamehash}{15d31e24d8be45fbd04a79ae0be5c4e4}
+      \strng{authorbibnamehash}{15d31e24d8be45fbd04a79ae0be5c4e4}
+      \strng{authornamehash}{15d31e24d8be45fbd04a79ae0be5c4e4}
+      \strng{authorfullhash}{15d31e24d8be45fbd04a79ae0be5c4e4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.arsys.es/blog/que-es-visual-studio-code-y-cuales-son-sus-ventajas}}
+      \field{note}{Consultado: 2 abril 2025}
+      \field{title}{¿Qué es Visual Studio Code y cuáles son sus ventajas?}
+      \field{year}{2024}
+    \endentry
+    \entry{unipython2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://unipython.com/pyqt5-interfaces-graficas-con-python/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{PyQt5: Interfaces gráficas con Python}
+      \field{year}{2025}
+    \endentry
+    \entry{openwebinars2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://openwebinars.net/blog/opencv-introduccion-y-su-rol-en-la-vision-por-computadora/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{OpenCV: Introducción y su rol en la visión por computadora}
+      \field{year}{2025}
+    \endentry
+    \entry{updf2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{8}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://updf.com/es/ocr/tesseract-ocr-review/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Tesseract OCR: Revisión y análisis}
+      \field{year}{2025}
+    \endentry
+    \entry{oracle2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{9}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.oracle.com/mx/database/what-is-database/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es una base de datos?}
+      \field{year}{2025}
+    \endentry
+    \entry{softzone2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{10}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.softzone.es/programas/lenguajes/que-es-sqlite/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es SQLite?}
+      \field{year}{2025}
+    \endentry
+    \entry{firebear2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{11}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://firebearstudio.com/blog/es/que-es-sqlite-y-por-que-deberias-usarlo.html}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es SQLite y por qué deberías usarlo?}
+      \field{year}{2025}
+    \endentry
+    \entry{bdsqlite2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{12}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://programacionpython80889555.wordpress.com/sqlite-introduccion-a-bases-de-datos-en-python/}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{SQLite: Introducción a bases de datos en Python}
+      \field{year}{2025}
+    \endentry
+    \entry{historiabd2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{13}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.historyofdatabases.com/es}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Historia y evolución de las bases de datos}
+      \field{year}{2025}
+    \endentry
+    \entry{miro_wireframe2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=902970ad35f67070d4a8d72f018856a5}{%
+           family={{Miro}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{902970ad35f67070d4a8d72f018856a5}
+      \strng{fullhash}{902970ad35f67070d4a8d72f018856a5}
+      \strng{bibnamehash}{902970ad35f67070d4a8d72f018856a5}
+      \strng{authorbibnamehash}{902970ad35f67070d4a8d72f018856a5}
+      \strng{authornamehash}{902970ad35f67070d4a8d72f018856a5}
+      \strng{authorfullhash}{902970ad35f67070d4a8d72f018856a5}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es un wireframe?}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://miro.com/es/wireframe/que-es-wireframe/
+      \endverb
+      \verb{url}
+      \verb https://miro.com/es/wireframe/que-es-wireframe/
+      \endverb
+    \endentry
+    \entry{hubspot_mockup2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=de4bd8ef4675ebb85a055955de76d0ee}{%
+           family={{HubSpot}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{fullhash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{bibnamehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{authorbibnamehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{authornamehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{authorfullhash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Mockup: ¿qué es?}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://blog.hubspot.es/website/mockup-que-es/
+      \endverb
+      \verb{url}
+      \verb https://blog.hubspot.es/website/mockup-que-es/
+      \endverb
+    \endentry
+    \entry{lucidchart_uml2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=0831ebf392685227f29806bf11ade668}{%
+           family={{Lucidchart}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{0831ebf392685227f29806bf11ade668}
+      \strng{fullhash}{0831ebf392685227f29806bf11ade668}
+      \strng{bibnamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authorbibnamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authornamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authorfullhash}{0831ebf392685227f29806bf11ade668}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es el Lenguaje Unificado de Modelado (UML)?}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.lucidchart.com/pages/es/que-es-el-lenguaje-unificado-de-modelado-uml/
+      \endverb
+      \verb{url}
+      \verb https://www.lucidchart.com/pages/es/que-es-el-lenguaje-unificado-de-modelado-uml/
+      \endverb
+    \endentry
+    \entry{lucidchart_er2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=0831ebf392685227f29806bf11ade668}{%
+           family={{Lucidchart}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{0831ebf392685227f29806bf11ade668}
+      \strng{fullhash}{0831ebf392685227f29806bf11ade668}
+      \strng{bibnamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authorbibnamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authornamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authorfullhash}{0831ebf392685227f29806bf11ade668}
+      \field{extraname}{2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es un diagrama entidad-relación?}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.lucidchart.com/pages/es/que-es-un-diagrama-entidad-relacion
+      \endverb
+      \verb{url}
+      \verb https://www.lucidchart.com/pages/es/que-es-un-diagrama-entidad-relacion
+      \endverb
+    \endentry
+    \entry{codigosql_diccionario2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=fdd832bf336b4a6249ab0d5bef203551}{%
+           family={{Código SQL}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{fdd832bf336b4a6249ab0d5bef203551}
+      \strng{fullhash}{fdd832bf336b4a6249ab0d5bef203551}
+      \strng{bibnamehash}{fdd832bf336b4a6249ab0d5bef203551}
+      \strng{authorbibnamehash}{fdd832bf336b4a6249ab0d5bef203551}
+      \strng{authornamehash}{fdd832bf336b4a6249ab0d5bef203551}
+      \strng{authorfullhash}{fdd832bf336b4a6249ab0d5bef203551}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Diccionario de datos}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://codigosql.top/bases-de-datos/diccionario-de-datos/
+      \endverb
+      \verb{url}
+      \verb https://codigosql.top/bases-de-datos/diccionario-de-datos/
+      \endverb
+    \endentry
+    \entry{lucidchart_diagrama2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=0831ebf392685227f29806bf11ade668}{%
+           family={{Lucidchart}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{0831ebf392685227f29806bf11ade668}
+      \strng{fullhash}{0831ebf392685227f29806bf11ade668}
+      \strng{bibnamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authorbibnamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authornamehash}{0831ebf392685227f29806bf11ade668}
+      \strng{authorfullhash}{0831ebf392685227f29806bf11ade668}
+      \field{extraname}{3}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es un diagrama de flujo?}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.lucidchart.com/pages/es/que-es-un-diagrama-de-flujo
+      \endverb
+      \verb{url}
+      \verb https://www.lucidchart.com/pages/es/que-es-un-diagrama-de-flujo
+      \endverb
+    \endentry
+    \entry{hubspot_mapa_navegacion2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=de4bd8ef4675ebb85a055955de76d0ee}{%
+           family={{HubSpot}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{fullhash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{bibnamehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{authorbibnamehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{authornamehash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \strng{authorfullhash}{de4bd8ef4675ebb85a055955de76d0ee}
+      \field{extraname}{2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Mapa de navegación web}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://blog.hubspot.es/website/mapa-navegacion-web
+      \endverb
+      \verb{url}
+      \verb https://blog.hubspot.es/website/mapa-navegacion-web
+      \endverb
+    \endentry
+    \entry{fiscalito_LFPDPPP2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=268732ba4af7599105571bd8d3e6d703}{%
+           family={{Fiscalito}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{268732ba4af7599105571bd8d3e6d703}
+      \strng{fullhash}{268732ba4af7599105571bd8d3e6d703}
+      \strng{bibnamehash}{268732ba4af7599105571bd8d3e6d703}
+      \strng{authorbibnamehash}{268732ba4af7599105571bd8d3e6d703}
+      \strng{authornamehash}{268732ba4af7599105571bd8d3e6d703}
+      \strng{authorfullhash}{268732ba4af7599105571bd8d3e6d703}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)}
+      \field{year}{2025}
+    \endentry
+    \entry{globalsuite_iso27001}{online}{}
+      \name{author}{1}{}{%
+        {{hash=454323d45029fad273014b4cf46311e6}{%
+           family={{GlobalSuite Solutions}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{454323d45029fad273014b4cf46311e6}
+      \strng{fullhash}{454323d45029fad273014b4cf46311e6}
+      \strng{bibnamehash}{454323d45029fad273014b4cf46311e6}
+      \strng{authorbibnamehash}{454323d45029fad273014b4cf46311e6}
+      \strng{authornamehash}{454323d45029fad273014b4cf46311e6}
+      \strng{authorfullhash}{454323d45029fad273014b4cf46311e6}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{¿Qué es la norma ISO 27001 y para qué sirve?}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.globalsuitesolutions.com/es/que-es-la-norma-iso-27001-y-para-que-sirve/
+      \endverb
+      \verb{url}
+      \verb https://www.globalsuitesolutions.com/es/que-es-la-norma-iso-27001-y-para-que-sirve/
+      \endverb
+    \endentry
+    \entry{ocrcomparativa2025}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=92666505ce75444ee14be2ebc2f10a60}{%
+           family={{S.N}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{fullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{bibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorbibnamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authornamehash}{92666505ce75444ee14be2ebc2f10a60}
+      \strng{authorfullhash}{92666505ce75444ee14be2ebc2f10a60}
+      \field{extraname}{14}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://ocrcomparativa.es/tesseract-vs-adobe-vs-others}}
+      \field{note}{Consultado: 21 febrero 2025}
+      \field{title}{Comparativa de herramientas OCR: Tesseract, Adobe y más}
+      \field{year}{2025}
+    \endentry
+    \entry{ciberseguridad_AES2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=9440ec27bc80bcf105620a1aa8b562bd}{%
+           family={{Ciberseguridad.com}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{9440ec27bc80bcf105620a1aa8b562bd}
+      \strng{fullhash}{9440ec27bc80bcf105620a1aa8b562bd}
+      \strng{bibnamehash}{9440ec27bc80bcf105620a1aa8b562bd}
+      \strng{authorbibnamehash}{9440ec27bc80bcf105620a1aa8b562bd}
+      \strng{authornamehash}{9440ec27bc80bcf105620a1aa8b562bd}
+      \strng{authorfullhash}{9440ec27bc80bcf105620a1aa8b562bd}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 2 febrero 2025}
+      \field{title}{Cifrado AES}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://ciberseguridad.com/guias/prevencion-proteccion/criptografia/cifrado-aes/
+      \endverb
+      \verb{url}
+      \verb https://ciberseguridad.com/guias/prevencion-proteccion/criptografia/cifrado-aes/
+      \endverb
+    \endentry
+    \entry{villanueva_keyword_research2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=34c3915f112093319454782eec97a688}{%
+           family={Villanueva},
+           familyi={V\bibinitperiod},
+           given={L.\bibnamedelimi M.},
+           giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{34c3915f112093319454782eec97a688}
+      \strng{fullhash}{34c3915f112093319454782eec97a688}
+      \strng{bibnamehash}{34c3915f112093319454782eec97a688}
+      \strng{authorbibnamehash}{34c3915f112093319454782eec97a688}
+      \strng{authornamehash}{34c3915f112093319454782eec97a688}
+      \strng{authorfullhash}{34c3915f112093319454782eec97a688}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado: 27 marzo 2025}
+      \field{title}{Keyword Research: Filtra, clasifica y prioriza tus palabras clave}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://luismvillanueva.com/guia-keyword-research/keyword-research-filtra-clasifica-prioriza-palabras-clave/
+      \endverb
+      \verb{url}
+      \verb https://luismvillanueva.com/guia-keyword-research/keyword-research-filtra-clasifica-prioriza-palabras-clave/
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
