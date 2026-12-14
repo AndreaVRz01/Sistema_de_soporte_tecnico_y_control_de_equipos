@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -40,6 +41,7 @@ class PublicCatalogController extends Controller
     public function index(Request $request, EquipmentSearchService $searchService, KitInventoryService $kitInventory): View
     {
         $isInternalCatalog = $request->routeIs('portal.catalog');
+        $showInventoryCounts = $isInternalCatalog && Auth::check();
         $catalogRoute = $isInternalCatalog ? 'portal.catalog' : 'public.catalog';
         $includeUnavailable = $request->boolean('include_unavailable');
         $catCode = $request->input('category');
@@ -125,6 +127,7 @@ class PublicCatalogController extends Controller
             'friendlyNames',
             'isFuzzySearch',
             'isInternalCatalog',
+            'showInventoryCounts',
             'catalogRoute',
             'kits',
             'kitEvaluations',
@@ -214,7 +217,7 @@ class PublicCatalogController extends Controller
     {
         $equipment->load('category');
 
-        return response()->json([
+        $payload = [
             'id' => $equipment->id,
             'name' => $equipment->name,
             'inventory_code' => $equipment->inventory_code,
@@ -222,12 +225,17 @@ class PublicCatalogController extends Controller
             'model' => $equipment->model,
             'specifications' => $equipment->specifications,
             'status' => $equipment->status,
-            'stock' => $equipment->stock,
-            'available_stock' => $equipment->available_stock,
             'physical_condition' => $equipment->physical_condition,
             'location' => $equipment->location,
             'category_name' => $equipment->category->name ?? 'General',
-        ]);
+        ];
+
+        if (Auth::check()) {
+            $payload['stock'] = $equipment->stock;
+            $payload['available_stock'] = $equipment->available_stock;
+        }
+
+        return response()->json($payload);
     }
 
     /**

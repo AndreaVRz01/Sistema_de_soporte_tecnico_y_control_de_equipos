@@ -124,9 +124,12 @@
         <div class="max-w-3xl">
             <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-secondary-container">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                Catálogo institucional · {{ $availableEquipmentCount }} unidades disponibles
-                @if ($totalKitsCount > 0)
-                    · {{ $availableKitsCount }}/{{ $totalKitsCount }} kits disponibles
+                Catálogo institucional
+                @if ($showInventoryCounts)
+                    · {{ $availableEquipmentCount }} unidades disponibles
+                    @if ($totalKitsCount > 0)
+                        · {{ $availableKitsCount }}/{{ $totalKitsCount }} kits disponibles
+                    @endif
                 @endif
             </span>
             <h1 class="mt-4 font-headline text-3xl font-bold tracking-tight sm:text-5xl">Encuentra el equipo que necesitas</h1>
@@ -220,7 +223,9 @@
                         <span class="material-symbols-outlined text-lg">apps</span>
                         Todos los equipos
                     </span>
-                    <span class="font-mono text-xs">{{ $availableEquipmentCount }}</span>
+                    @if ($showInventoryCounts)
+                        <span class="font-mono text-xs">{{ $availableEquipmentCount }}</span>
+                    @endif
                 </a>
                 @if ($totalKitsCount > 0)
                     <a
@@ -232,7 +237,9 @@
                             <span class="material-symbols-outlined text-lg shrink-0">inventory_2</span>
                             <span class="min-w-0 truncate">Kits de Préstamo</span>
                         </span>
-                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
+                        @if ($showInventoryCounts)
+                            <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
+                        @endif
                     </a>
                 @endif
                 @foreach ($categories as $cat)
@@ -249,7 +256,9 @@
                             <span class="material-symbols-outlined text-lg shrink-0">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
                             <span class="min-w-0 truncate">{{ $cName }}</span>
                         </span>
-                        <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
+                        @if ($showInventoryCounts)
+                            <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>
@@ -286,9 +295,11 @@
                             <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-secondary">Paquetes completos según inventario en tiempo real</p>
                             <h2 class="font-headline text-2xl font-bold text-primary dark:text-surface">Kits de Préstamo</h2>
                         </div>
-                        <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">
-                            {{ $availableKitsCount }} de {{ $kits->count() }} {{ $kits->count() === 1 ? 'kit completo disponible' : 'kits completos disponibles' }}
-                        </p>
+                        @if ($showInventoryCounts)
+                            <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">
+                                {{ $availableKitsCount }} de {{ $kits->count() }} {{ $kits->count() === 1 ? 'kit completo disponible' : 'kits completos disponibles' }}
+                            </p>
+                        @endif
                     </div>
 
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -308,7 +319,10 @@
                                         @if ($kitAvailable)
                                             <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white shadow-xs">
                                                 <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-                                                Disponible · {{ $kitEval['available_kits'] }} {{ $kitEval['available_kits'] === 1 ? 'kit' : 'kits' }}
+                                                Disponible
+                                                @if ($showInventoryCounts)
+                                                    · {{ $kitEval['available_kits'] }} {{ $kitEval['available_kits'] === 1 ? 'kit' : 'kits' }}
+                                                @endif
                                             </span>
                                         @else
                                             <span class="inline-flex items-center gap-1.5 rounded-full bg-error px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white shadow-xs">
@@ -338,7 +352,11 @@
                                                         <span>{{ $comp['required'] }}× {{ $comp['label'] }}</span>
                                                     </span>
                                                     <span class="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold {{ $comp['is_sufficient'] ? 'siga-badge-green' : 'siga-badge-red' }}">
-                                                        {{ $comp['available'] }} disp.
+                                                        @if ($showInventoryCounts)
+                                                            {{ $comp['available'] }} disp.
+                                                        @else
+                                                            {{ $comp['is_sufficient'] ? 'Disponible' : 'Agotado' }}
+                                                        @endif
                                                     </span>
                                                 </li>
                                             @endforeach
@@ -497,7 +515,10 @@
                             @if ($item->isAvailable())
                                 <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
                                     <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-                                    Disponible · {{ $item->available_stock }} {{ (int) $item->available_stock === 1 ? 'unidad' : 'unidades' }}
+                                    Disponible
+                                    @if ($showInventoryCounts)
+                                        · {{ $item->available_stock }} {{ (int) $item->available_stock === 1 ? 'unidad' : 'unidades' }}
+                                    @endif
                                 </span>
                             @else
                                 <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-error/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
@@ -546,7 +567,7 @@
                                     'condition' => $condInfo['label'],
                                     'location' => $item->location,
                                     'available' => $item->isAvailable(),
-                                    'stock' => $item->available_stock . ' / ' . $item->stock,
+                                    'stock' => $showInventoryCounts ? ($item->available_stock . ' / ' . $item->stock) : null,
                                 ]))"
                                 class="mt-2 inline-flex w-fit items-center gap-1 rounded-lg py-1 text-left text-xs font-bold text-primary underline decoration-outline-variant underline-offset-4 transition hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary dark:text-inverse-primary dark:hover:text-secondary-container cursor-pointer"
                                 aria-label="Ver más características de {{ $catalogTitle }}"
@@ -555,17 +576,19 @@
                                 <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
                             </button>
 
-                            {{-- Datos lógicos: Stock, Ubicación y Estado físico --}}
+                            {{-- Datos lógicos: Stock (solo privado), Ubicación y Estado físico --}}
                             <div class="mt-4 space-y-2 border-t border-outline-variant/40 pt-3">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="text-outline flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">inventory</span>
-                                        Stock disponible:
-                                    </span>
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold {{ $item->isAvailable() ? 'siga-badge-green' : 'siga-badge-red' }}">
-                                        {{ $item->available_stock }} / {{ $item->stock }} {{ (int) $item->stock === 1 ? 'unidad' : 'unidades' }}
-                                    </span>
-                                </div>
+                                @if ($showInventoryCounts)
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="text-outline flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-sm">inventory</span>
+                                            Stock disponible:
+                                        </span>
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold {{ $item->isAvailable() ? 'siga-badge-green' : 'siga-badge-red' }}">
+                                            {{ $item->available_stock }} / {{ $item->stock }} {{ (int) $item->stock === 1 ? 'unidad' : 'unidades' }}
+                                        </span>
+                                    </div>
+                                @endif
                                 <div class="flex items-start justify-between gap-3 text-xs">
                                     <span class="text-outline flex items-center gap-1 shrink-0">
                                         <span class="material-symbols-outlined text-sm">location_on</span>
@@ -597,7 +620,7 @@
                                     @if (Auth::user()->isUsuario())
                                         @if (Auth::user()->canBorrow())
                                             <button type="button"
-                                                onclick="openPublicLoanModal({{ $item->id }}, @js($catalogTitle), @js($item->inventory_code), {{ (int) $item->available_stock }})"
+                                                onclick="openPublicLoanModal({{ $item->id }}, @js($catalogTitle), @js($item->inventory_code), {{ $showInventoryCounts ? (int) $item->available_stock : 1 }})"
                                                 class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
                                                 <span class="material-symbols-outlined text-base">handshake</span>
                                                 <span>Solicitar préstamo</span>
@@ -933,9 +956,9 @@
             equipment.model ? `Modelo ${equipment.model}` : '',
         ].filter(Boolean).join(' · ');
         document.getElementById('equipmentDetailsCode').textContent = equipment.code || 'No registrado';
-        document.getElementById('equipmentDetailsAvailability').textContent = equipment.available
-            ? `Disponible · Stock ${equipment.stock}`
-            : `No disponible · Stock ${equipment.stock}`;
+        document.getElementById('equipmentDetailsAvailability').textContent = equipment.stock
+            ? (equipment.available ? `Disponible · Stock ${equipment.stock}` : `No disponible · Stock ${equipment.stock}`)
+            : (equipment.available ? 'Disponible' : 'No disponible');
         document.getElementById('equipmentDetailsAvailability').className = equipment.available
             ? 'mt-1 text-sm font-bold text-emerald-700 dark:text-emerald-400'
             : 'mt-1 text-sm font-bold text-error';
@@ -1021,12 +1044,15 @@
     });
 
     // Modal de solicitud de préstamo
+    const showInventoryCounts = @js($showInventoryCounts);
     function openPublicLoanModal(id, name, code, availableStock = 1) {
         document.getElementById('publicLoanEquipId').value = id;
         document.getElementById('publicLoanKitId').value = '';
         document.getElementById('publicLoanSelectionType').textContent = 'Equipo Seleccionado:';
         document.getElementById('publicLoanEquipName').textContent = name;
-        document.getElementById('publicLoanEquipCode').textContent = `Código: ${code} · Stock disponible: ${availableStock}`;
+        document.getElementById('publicLoanEquipCode').textContent = showInventoryCounts
+            ? `Código: ${code} · Stock disponible: ${availableStock}`
+            : `Código: ${code}`;
 
         const qtyWrapper = document.getElementById('publicLoanQuantityWrapper');
         const qtyInput = document.getElementById('publicLoanQuantity');

@@ -422,7 +422,7 @@
             @csrf
 
             <p id="returnLoanModalDescription" class="font-body text-xs text-on-surface-variant">
-                Evalúe las condiciones físicas y estéticas con las que retorna cada activo entregado en el acta:
+                Evalúe las condiciones físicas y estéticas con las que retorna cada activo entregado en el acta. Si reporta un equipo dañado o incompleto, se enviará un <strong>reporte de daño</strong> al Supervisor y Administrador para que levanten el ticket y asignen técnico:
             </p>
 
             <div id="returnItemsContainer" class="space-y-3">
@@ -552,8 +552,8 @@
                             <option value="excelente">Excelente Estado</option>
                             <option value="bueno" selected>Bueno / Normal</option>
                             <option value="regular">Regular / Desgaste leve</option>
-                            <option value="dañado">Dañado / Con avería (requiere reporte)</option>
-                            <option value="incompleto">Incompleto / Faltan Piezas</option>
+                            <option value="dañado">Dañado / Con Avería (Enviar reporte de daño)</option>
+                            <option value="incompleto">Incompleto / Faltan Piezas (Enviar reporte de daño)</option>
                         </select>
                     </div>
                     <div>

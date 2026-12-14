@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DamageReport;
 use App\Models\Equipment;
 use App\Models\EquipmentKit;
 use App\Models\DamageReport;
 use App\Models\Loan;
 use App\Models\LoanItem;
 use App\Models\User;
+use App\Notifications\DamageReportSubmitted;
 use App\Notifications\LoanRejected;
 use App\Rules\ValidLoanSchedule;
+use App\Services\ActivityLogService;
 use App\Services\AuditService;
 use App\Services\KitInventoryService;
 use Illuminate\Http\JsonResponse;
@@ -361,7 +364,8 @@ class LoanController extends Controller
 
     /**
      * Registra la recepción física y devolución de los equipos prestados.
-     * Evalúa condición de retorno e ingresa tickets si se detectan anomalías.
+     * Evalúa condición de retorno y, ante daños o fallas, genera únicamente un reporte de daño
+     * dirigido a Supervisor y Administrador para que levanten el ticket y asignen técnico.
      */
     public function receiveReturn(Request $request, Loan $loan): RedirectResponse
     {
@@ -383,8 +387,7 @@ class LoanController extends Controller
                 Rule::exists('loan_items', 'id')->where('loan_id', $loan->id),
             ],
             'items.*.condition_on_return' => ['required', 'in:excelente,bueno,regular,dañado,incompleto'],
-            'items.*.damage_description' => ['required_if:items.*.condition_on_return,dañado,incompleto', 'nullable', 'string', 'max:5000'],
-            'items.*.notes_on_return' => ['nullable', 'string', 'max:5000'],
+            'items.*.notes_on_return' => ['nullable', 'string', 'max:2000'],
         ]);
 
         $expectedItemIds = $loan->items()->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
@@ -402,7 +405,8 @@ class LoanController extends Controller
 
         DB::beginTransaction();
         try {
-            $hasIncidents = false;
+            $hasDamageReports = false;
+            $createdDamageReports = [];
             $operatorId = Auth::id();
 
             foreach ($validated['items'] as $itemData) {
@@ -412,7 +416,12 @@ class LoanController extends Controller
                     ->findOrFail($itemData['loan_item_id']);
                 
                 $condition = $itemData['condition_on_return'];
-                $notes = $itemData['notes_on_return'] ?? 'Devolución rutinaria sin observaciones';
+                $notes = trim((string) ($itemData['notes_on_return'] ?? ''));
+                if ($notes === '') {
+                    $notes = in_array($condition, ['dañado', 'incompleto'], true)
+                        ? "Equipo devuelto con condición [{$condition}] en ventanilla."
+                        : 'Devolución rutinaria sin observaciones';
+                }
 
                 $loanItem->update([
                     'condition_on_return' => $condition,
@@ -421,10 +430,12 @@ class LoanController extends Controller
                     'returned_at' => now(),
                 ]);
 
-                if (in_array($condition, ['dañado', 'incompleto'])) {
-                    $hasIncidents = true;
+                // Si viene dañado o incompleto, levantar únicamente un reporte de daño para Supervisor/Admin
+                // (sin crear ticket técnico ni asignar técnico desde devoluciones).
+                if (in_array($condition, ['dañado', 'incompleto'], true)) {
+                    $hasDamageReports = true;
 
-                    // Cambiar estatus de equipo a en_mantenimiento si no quedan unidades sanas
+                    // Retener unidades dañadas fuera del stock disponible
                     $loanItem->equipment->markDamagedUnits('en_mantenimiento');
                     $loanItem->equipment->update([
                         'status' => 'en_mantenimiento',
@@ -432,21 +443,29 @@ class LoanController extends Controller
                         'physical_condition' => ($condition === 'dañado') ? 'malo' : 'regular',
                     ]);
 
-                    $report = DamageReport::create([
+                    $damageReport = DamageReport::create([
+                        'report_code' => DamageReport::generateCode(),
+                        'loan_id' => $loan->id,
                         'loan_item_id' => $loanItem->id,
+                        'equipment_id' => $loanItem->equipment_id,
                         'reported_by_id' => $operatorId,
-                        'description' => trim($itemData['damage_description']),
-                        'reception_notes' => $itemData['notes_on_return'] ?? null,
+                        'condition' => $condition,
+                        'notes' => $notes,
                         'status' => DamageReport::STATUS_PENDING,
-                        'reported_at' => now(),
                     ]);
+
+                    $createdDamageReports[] = $damageReport;
 
                     AuditService::log(
                         'DamageReport',
-                        $report->id,
-                        'REPORTE_DANO_CREADO',
-                        "Reporte de daño recibido en préstamo {$loan->folio}; pendiente de revisión superior.",
-                        ['loan_item_id' => $loanItem->id, 'condition' => $condition],
+                        $damageReport->id,
+                        'REPORTE_DANO_DEVOLUCION',
+                        "Reporte de daño {$damageReport->report_code} generado en devolución de {$loan->folio} para {$loanItem->equipment->inventory_code}",
+                        [
+                            'report_code' => $damageReport->report_code,
+                            'loan_folio' => $loan->folio,
+                            'condition' => $condition,
+                        ],
                         'advertencia'
                     );
                 } else {
@@ -459,7 +478,7 @@ class LoanController extends Controller
             }
 
             // Marcar estado global del préstamo
-            $finalStatus = $hasIncidents ? 'devuelto_con_observacion' : 'devuelto';
+            $finalStatus = $hasDamageReports ? 'devuelto_con_observacion' : 'devuelto';
             $loan->update([
                 'status' => $finalStatus,
                 'actual_return_date' => now(),
@@ -468,21 +487,48 @@ class LoanController extends Controller
 
             DB::commit();
 
+            // Notificar a Supervisores y Administradores para que levanten el ticket y asignen técnico
+            if ($createdDamageReports !== []) {
+                $reviewers = User::query()
+                    ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_SUPERVISOR])
+                    ->where('status', 'activo')
+                    ->get();
+
+                $activityLog = app(ActivityLogService::class);
+                foreach ($createdDamageReports as $damageReport) {
+                    $activityLog->record(Auth::user(), 'reporte_dano.creado', $damageReport, [
+                        'report_code' => $damageReport->report_code,
+                        'loan_folio' => $loan->folio,
+                        'equipment_id' => $damageReport->equipment_id,
+                        'condition' => $damageReport->condition,
+                    ]);
+
+                    foreach ($reviewers as $reviewer) {
+                        $reviewer->notify(new DamageReportSubmitted($damageReport));
+                    }
+                }
+            }
+
             AuditService::log(
                 'Loan',
                 $loan->id,
                 'PRESTAMO_DEVUELTO',
                 "Devolución concluida para acta {$loan->folio}. Estatus: {$finalStatus}",
-                ['folio' => $loan->folio, 'anomalias' => $hasIncidents],
-                $hasIncidents ? 'advertencia' : 'normal'
+                [
+                    'folio' => $loan->folio,
+                    'anomalias' => $hasDamageReports,
+                    'reportes_dano' => count($createdDamageReports),
+                ],
+                $hasDamageReports ? 'advertencia' : 'normal'
             );
-            app(\App\Services\ActivityLogService::class)->record($loan->user, 'prestamo.devuelto', $loan, [
+            app(ActivityLogService::class)->record($loan->user, 'prestamo.devuelto', $loan, [
                 'status' => $finalStatus,
                 'operator_id' => $operatorId,
             ]);
 
-            $msg = $hasIncidents
-                ? "Devolución registrada con observaciones. Los reportes de daño quedaron pendientes de revisión por supervisión o administración."
+            $reportsCount = count($createdDamageReports);
+            $msg = $hasDamageReports
+                ? "Devolución registrada con observaciones. Se envió {$reportsCount} reporte(s) de daño al Supervisor y Administrador para levantar el ticket y asignar técnico."
                 : "Devolución de activos completada con éxito. Los equipos están disponibles en inventario.";
 
             return redirect()->route('loans.index')->with('success', $msg);

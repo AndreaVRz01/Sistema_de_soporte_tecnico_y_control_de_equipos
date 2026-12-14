@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\DamageReport;
 use App\Models\Equipment;
 use App\Models\DamageReport;
 use App\Models\Loan;
@@ -9,6 +10,7 @@ use App\Models\LoanItem;
 use App\Models\PaymentTicket;
 use App\Models\Sanction;
 use App\Models\User;
+use App\Notifications\DamageReportSubmitted;
 use App\Notifications\LoanApprovalRequired;
 use App\Notifications\LoanRejected;
 use App\Rules\ValidLoanSchedule;
@@ -278,14 +280,14 @@ class LoanService
 
                 if ($damaged) {
                     $report = DamageReport::create([
+                        'report_code' => DamageReport::generateCode(),
+                        'loan_id' => $loan->id,
                         'loan_item_id' => $item->id,
+                        'equipment_id' => $item->equipment_id,
                         'reported_by_id' => $receiver->id,
-                        'description' => filled($data['damage_description'] ?? null)
-                            ? $data['damage_description']
-                            : $data['notes_on_return'],
-                        'reception_notes' => $data['notes_on_return'] ?? null,
+                        'condition' => $condition,
+                        'notes' => $data['notes_on_return'] ?? "Equipo devuelto con condición: {$condition}.",
                         'status' => DamageReport::STATUS_PENDING,
-                        'reported_at' => now(),
                     ]);
                     $this->applySanction(
                         $receiver,
@@ -295,7 +297,17 @@ class LoanService
                         $data['amount_to_pay'] ?? null,
                         $item->id
                     );
-                    $this->activityLog->record($receiver, 'prestamo.reporte_dano_creado', $report);
+                    $this->activityLog->record($receiver, 'reporte_dano.creado', $report, [
+                        'report_code' => $report->report_code,
+                        'loan_folio' => $loan->folio,
+                        'condition' => $condition,
+                    ]);
+
+                    User::query()
+                        ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_SUPERVISOR])
+                        ->where('status', 'activo')
+                        ->get()
+                        ->each(fn (User $reviewer) => $reviewer->notify(new DamageReportSubmitted($report)));
                 }
             }
 

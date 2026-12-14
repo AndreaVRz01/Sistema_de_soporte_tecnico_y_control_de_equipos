@@ -10,23 +10,19 @@ return new class extends Migration
     {
         Schema::create('damage_reports', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('loan_item_id')->unique()->constrained('loan_items')->cascadeOnDelete();
-            $table->foreignId('incident_id')->nullable()->unique()->constrained('incidents')->nullOnDelete();
+            $table->string('report_code', 40)->unique();
+            $table->foreignId('loan_id')->constrained('loans')->cascadeOnDelete();
+            $table->foreignId('loan_item_id')->constrained('loan_items')->cascadeOnDelete();
+            $table->foreignId('equipment_id')->constrained('equipment')->cascadeOnDelete();
             $table->foreignId('reported_by_id')->constrained('users')->restrictOnDelete();
-            $table->foreignId('assigned_by_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->text('description');
-            $table->text('reception_notes')->nullable();
-            $table->enum('status', [
-                'pendiente_asignacion',
-                'ticket_generado',
-                'en_atencion',
-                'resuelto',
-            ])->default('pendiente_asignacion');
-            $table->timestamp('reported_at');
-            $table->timestamp('assigned_at')->nullable();
+            $table->string('condition', 30);
+            $table->text('notes');
+            $table->string('status', 30)->default('pendiente')->index();
+            $table->foreignId('incident_id')->nullable()->constrained('incidents')->nullOnDelete();
+            $table->foreignId('reviewed_by_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('reviewed_at')->nullable();
+            $table->text('review_notes')->nullable();
             $table->timestamps();
-
-            $table->index(['status', 'reported_at']);
         });
     }
 

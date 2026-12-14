@@ -96,7 +96,29 @@ it('muestra el stock de los equipos y marca agotado el kit completo cuando todas
         ->assertOk()
         ->assertSee('Kit Presentación')
         ->assertSee('Kit Presentación Completa')
-        ->assertSee('4 / 4 unidades');
+        ->assertDontSee('4 / 4 unidades')
+        ->assertDontSee('unidades disponibles')
+        ->assertDontSee('kits disponibles')
+        ->assertDontSee('kits completos disponibles')
+        ->assertDontSee('4 disp.');
+
+    $portalUser = User::factory()->create([
+        'role' => User::ROLE_USUARIO,
+        'user_type' => User::TYPE_ALUMNO,
+        'status' => 'activo',
+        'registration_status' => User::REGISTRATION_APPROVED,
+    ]);
+
+    $this->actingAs($portalUser)
+        ->get(route('portal.catalog'))
+        ->assertOk()
+        ->assertSee('Kit Presentación')
+        ->assertSee('Kit Presentación Completa')
+        ->assertSee('4 / 4 unidades')
+        ->assertSee('2 de 2 kits completos disponibles')
+        ->assertSee('4 disp.');
+
+    auth()->logout();
 
     // Prestar la única laptop disponible
     $data['laptop']->reserveUnits(1, 'prestado');
