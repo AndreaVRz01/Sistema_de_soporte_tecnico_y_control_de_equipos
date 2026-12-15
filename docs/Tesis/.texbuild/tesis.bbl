@@ -1,0 +1,916 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{paula2024}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=966dbe1eff678d1b96792847b60d6963}{%
+           family={Polanco},
+           familyi={P\bibinitperiod},
+           given={Paula\bibnamedelimb Andrea\bibnamedelima Figueroa},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{966dbe1eff678d1b96792847b60d6963}
+      \strng{fullhash}{966dbe1eff678d1b96792847b60d6963}
+      \strng{fullhashraw}{966dbe1eff678d1b96792847b60d6963}
+      \strng{bibnamehash}{966dbe1eff678d1b96792847b60d6963}
+      \strng{authorbibnamehash}{966dbe1eff678d1b96792847b60d6963}
+      \strng{authornamehash}{966dbe1eff678d1b96792847b60d6963}
+      \strng{authorfullhash}{966dbe1eff678d1b96792847b60d6963}
+      \strng{authorfullhashraw}{966dbe1eff678d1b96792847b60d6963}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Captura de pantalla de 2026-12-14 20-32-04}
+      \field{number}{---}
+      \field{title}{Implementación de una Arquitectura RESTful para la Gestión de Préstamos de Equipos Tecnológicos en Instituciones de Educación Superior: Caso de Estudio de JIKOO}
+      \field{volume}{-}
+      \field{year}{2024}
+      \field{pages}{426\bibrangedash 433}
+      \range{pages}{8}
+    \endentry
+    \entry{estefano2026}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=f2738de163addc18b6d897728bab6dae}{%
+           family={POSADA},
+           familyi={P\bibinitperiod},
+           given={ESTEFANO\bibnamedelima GUZMAN},
+           giveni={E\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{f2738de163addc18b6d897728bab6dae}
+      \strng{fullhash}{f2738de163addc18b6d897728bab6dae}
+      \strng{fullhashraw}{f2738de163addc18b6d897728bab6dae}
+      \strng{bibnamehash}{f2738de163addc18b6d897728bab6dae}
+      \strng{authorbibnamehash}{f2738de163addc18b6d897728bab6dae}
+      \strng{authornamehash}{f2738de163addc18b6d897728bab6dae}
+      \strng{authorfullhash}{f2738de163addc18b6d897728bab6dae}
+      \strng{authorfullhashraw}{f2738de163addc18b6d897728bab6dae}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{--}
+      \field{number}{--}
+      \field{title}{PRESTAYA - Aplicación web para gestión de inventarios y préstamos de equipos tecnológicos}
+      \field{volume}{--}
+      \field{year}{2026}
+      \field{pages}{45}
+      \range{pages}{1}
+    \endentry
+    \entry{hamilton2025}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=caaa2843eaa4e8a21c06395d7c40eeda}{%
+           family={Villamizar},
+           familyi={V\bibinitperiod},
+           given={Hamilton\bibnamedelima López},
+           giveni={H\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{fullhash}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{fullhashraw}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{bibnamehash}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{authorbibnamehash}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{authornamehash}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{authorfullhash}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \strng{authorfullhashraw}{caaa2843eaa4e8a21c06395d7c40eeda}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{--}
+      \field{title}{Sistema de Gestión para préstamo de recursos tecnológicos y espacios físicos para institución de educación superior}
+      \field{volume}{--}
+      \field{year}{2025}
+      \field{pages}{4}
+      \range{pages}{1}
+    \endentry
+    \entry{etece2025_inventario}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=576648cc723b7b98dec1c6fcd7195f2d}{%
+           family={{Equipo editorial Etecé}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{fullhash}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{fullhashraw}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{bibnamehash}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{authorbibnamehash}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{authornamehash}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{authorfullhash}{576648cc723b7b98dec1c6fcd7195f2d}
+      \strng{authorfullhashraw}{576648cc723b7b98dec1c6fcd7195f2d}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Concepto. \url{https://concepto.de/inventario/}}
+      \field{title}{Inventario - Concepto, tipos, ventajas, desventajas y ejemplos}
+      \field{year}{2025}
+    \endentry
+    \entry{nist2018_18005}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=5600945897bd56c1cd2fa7afa59a9196}{%
+           family={Stone},
+           familyi={S\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=2d766dc1e463418e7b63652630c72534}{%
+           family={Irrechukwu},
+           familyi={I\bibinitperiod},
+           given={Chinedum},
+           giveni={C\bibinitperiod}}}%
+        {{hash=69aabd808a574339bd907c231a644e26}{%
+           family={Perper},
+           familyi={P\bibinitperiod},
+           given={Harry},
+           giveni={H\bibinitperiod}}}%
+        {{hash=1b7000ba08f92c7bb14e1a8fa22014ef}{%
+           family={Wynne},
+           familyi={W\bibinitperiod},
+           given={Devin},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{8d62ed4129b68c9158d24aa17f0f1e3d}
+      \strng{fullhash}{1a6bf9e7de56ebef61b4eebabb4f5c8b}
+      \strng{fullhashraw}{1a6bf9e7de56ebef61b4eebabb4f5c8b}
+      \strng{bibnamehash}{8d62ed4129b68c9158d24aa17f0f1e3d}
+      \strng{authorbibnamehash}{8d62ed4129b68c9158d24aa17f0f1e3d}
+      \strng{authornamehash}{8d62ed4129b68c9158d24aa17f0f1e3d}
+      \strng{authorfullhash}{1a6bf9e7de56ebef61b4eebabb4f5c8b}
+      \strng{authorfullhashraw}{1a6bf9e7de56ebef61b4eebabb4f5c8b}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{National Institute of Standards and Technology (NIST). \url{https://www.nccoe.nist.gov/publication/1800-5/}}
+      \field{title}{IT Asset Management (NIST Special Publication 1800-5)}
+      \field{year}{2018}
+    \endentry
+    \entry{iso2015_9000}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{1}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{ISO. \url{https://www.iso.org/standard/65046.html}}
+      \field{title}{Quality management systems — Fundamentals and vocabulary (ISO 9000:2015)}
+      \field{year}{2015}
+    \endentry
+    \entry{iso2021_18626}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{2}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{ISO. \url{https://www.iso.org/standard/79013.html}}
+      \field{title}{Information and documentation — Interlibrary Loan Transactions (ISO 18626:2021)}
+      \field{year}{2021}
+    \endentry
+    \entry{niso2012_z3983}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=f1363f7d2a3c548632a24a1c04037b7c}{%
+           family={{National Information Standards Organization}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{fullhash}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{fullhashraw}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{bibnamehash}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{authorbibnamehash}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{authornamehash}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{authorfullhash}{f1363f7d2a3c548632a24a1c04037b7c}
+      \strng{authorfullhashraw}{f1363f7d2a3c548632a24a1c04037b7c}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{NISO. \url{https://www.niso.org/publications/z3983-1-2012-ncip}}
+      \field{title}{NISO Circulation Interchange Protocol (NCIP) Part 1: Protocol (ANSI/NISO Z39.83-1-2012)}
+      \field{year}{2012}
+    \endentry
+    \entry{doe2010_om}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7f6cd5b5b184ad5dcf66198edda1fe77}{%
+           family={{U.S. Department of Energy}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{fullhash}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{fullhashraw}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{bibnamehash}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{authorbibnamehash}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{authornamehash}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{authorfullhash}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \strng{authorfullhashraw}{7f6cd5b5b184ad5dcf66198edda1fe77}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Federal Energy Management Program (FEMP). \url{https://www.energy.gov/femp/operations-and-maintenance-best-practices-guide}}
+      \field{title}{Operations and Maintenance Best Practices Guide}
+      \field{year}{2010}
+    \endentry
+    \entry{nist2025_80063b}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=ef9cb61878e61d434507444346b29d1a}{%
+           family={{National Institute of Standards and Technology}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \strng{bibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorbibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authornamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{NIST Computer Security Resource Center. \url{https://csrc.nist.gov/pubs/sp/800/63/b/final}}
+      \field{title}{Digital Identity Guidelines: Authentication and Authenticator Management (NIST Special Publication 800-63B-4)}
+      \field{year}{2025}
+    \endentry
+    \entry{nist_rbac}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=ef9cb61878e61d434507444346b29d1a}{%
+           family={{National Institute of Standards and Technology}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \strng{bibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorbibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authornamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{NIST Computer Security Resource Center. \url{https://csrc.nist.gov/projects/role-based-access-control}}
+      \field{title}{Role Based Access Control (RBAC)}
+      \field{year}{2012}
+    \endentry
+    \entry{kent2006_bitacoras}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=aad5438f43545ab6740148e9aeb5403a}{%
+           family={Kent},
+           familyi={K\bibinitperiod},
+           given={Karen},
+           giveni={K\bibinitperiod}}}%
+        {{hash=ffbf3d2da7973bafe66533b2afd05546}{%
+           family={Souppaya},
+           familyi={S\bibinitperiod},
+           given={Murugiah},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{fullhash}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{fullhashraw}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{bibnamehash}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{authorbibnamehash}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{authornamehash}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{authorfullhash}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \strng{authorfullhashraw}{10fc94d42fb59b0a9c5c95a8a2739c2b}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{National Institute of Standards and Technology (NIST). \url{https://csrc.nist.gov/pubs/sp/800/92/final}}
+      \field{title}{Guide to Computer Security Log Management (NIST Special Publication 800-92)}
+      \field{year}{2006}
+    \endentry
+    \entry{mdn_mvc}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=8f023d217837bb3fa4839c97871b2600}{%
+           family={{MDN Contributors}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{fullhash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{fullhashraw}{8f023d217837bb3fa4839c97871b2600}
+      \strng{bibnamehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authorbibnamehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authornamehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authorfullhash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authorfullhashraw}{8f023d217837bb3fa4839c97871b2600}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{MDN Web Docs. \url{https://developer.mozilla.org/en-US/docs/Glossary/MVC}}
+      \field{title}{MVC - MDN Web Docs Glossary}
+      \field{year}{2024}
+    \endentry
+    \entry{ibm_rdb}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=cbf44511d041dc6d1dd73cc0c033122c}{%
+           family={{IBM}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{bibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorbibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authornamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{IBM Think. \url{https://www.ibm.com/topics/relational-databases}}
+      \field{title}{What is a relational database?}
+      \field{year}{2024}
+    \endentry
+    \entry{postgresql_constraints}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=917cf2b2062aec0c604dbecc106084cd}{%
+           family={{The PostgreSQL Global Development Group}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{bibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorbibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authornamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{PostgreSQL. \url{https://www.postgresql.org/docs/current/ddl-constraints.html}}
+      \field{title}{PostgreSQL Documentation: Constraints}
+      \field{year}{2024}
+    \endentry
+    \entry{postgresql_transactions}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=917cf2b2062aec0c604dbecc106084cd}{%
+           family={{The PostgreSQL Global Development Group}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{bibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorbibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authornamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{PostgreSQL. \url{https://www.postgresql.org/docs/current/tutorial-transactions.html}}
+      \field{title}{PostgreSQL Documentation: Transactions}
+      \field{year}{2024}
+    \endentry
+    \entry{iso1985_5807}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7058e4bd76f877c52b621c942b30613c}{%
+           family={{International Organization for Standardization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{fullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \strng{bibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorbibnamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
+      \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{ISO. \url{https://www.iso.org/standard/11955.html}}
+      \field{title}{Information processing — Documentation symbols and conventions for data, program and system flowcharts, program network charts and system resources charts (ISO 5807:1985)}
+      \field{year}{1985}
+    \endentry
+    \entry{nngroup_wireflows}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=40a029f4cbbe016b8d707030dcea583e}{%
+           family={Laubheimer},
+           familyi={L\bibinitperiod},
+           given={Page},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{fullhash}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{fullhashraw}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{bibnamehash}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{authorbibnamehash}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{authornamehash}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{authorfullhash}{40a029f4cbbe016b8d707030dcea583e}
+      \strng{authorfullhashraw}{40a029f4cbbe016b8d707030dcea583e}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Nielsen Norman Group. \url{https://www.nngroup.com/articles/wireflows/}}
+      \field{title}{Wireflows: A UX Deliverable for Workflows and Apps}
+      \field{year}{2016}
+    \endentry
+    \entry{nngroup_prototypes}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a3c7dfbd9e5de82c4d6b63c5164b2682}{%
+           family={Pernice},
+           familyi={P\bibinitperiod},
+           given={Kara},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{fullhash}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{fullhashraw}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{bibnamehash}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{authorbibnamehash}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{authornamehash}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{authorfullhash}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \strng{authorfullhashraw}{a3c7dfbd9e5de82c4d6b63c5164b2682}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Nielsen Norman Group. \url{https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/}}
+      \field{title}{UX Prototypes: Low Fidelity vs. High Fidelity}
+      \field{year}{2016}
+    \endentry
+    \entry{ibm_er}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=cbf44511d041dc6d1dd73cc0c033122c}{%
+           family={{IBM}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{bibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorbibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authornamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \field{extraname}{2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{IBM Think. \url{https://www.ibm.com/think/topics/entity-relationship-model}}
+      \field{title}{What is an entity-relationship diagram (ERD)?}
+      \field{year}{2024}
+    \endentry
+    \entry{omg2017_uml}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=4d6b6fbad838f7618c462458711482fa}{%
+           family={{Object Management Group}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{4d6b6fbad838f7618c462458711482fa}
+      \strng{fullhash}{4d6b6fbad838f7618c462458711482fa}
+      \strng{fullhashraw}{4d6b6fbad838f7618c462458711482fa}
+      \strng{bibnamehash}{4d6b6fbad838f7618c462458711482fa}
+      \strng{authorbibnamehash}{4d6b6fbad838f7618c462458711482fa}
+      \strng{authornamehash}{4d6b6fbad838f7618c462458711482fa}
+      \strng{authorfullhash}{4d6b6fbad838f7618c462458711482fa}
+      \strng{authorfullhashraw}{4d6b6fbad838f7618c462458711482fa}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Object Management Group (OMG). \url{https://www.omg.org/spec/UML/2.5.1}}
+      \field{title}{OMG Unified Modeling Language (OMG UML) Version 2.5.1}
+      \field{year}{2017}
+    \endentry
+    \entry{usgs_datadict}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=443478d363b15c65a1ee517d1122e79b}{%
+           family={{U.S. Geological Survey}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{443478d363b15c65a1ee517d1122e79b}
+      \strng{fullhash}{443478d363b15c65a1ee517d1122e79b}
+      \strng{fullhashraw}{443478d363b15c65a1ee517d1122e79b}
+      \strng{bibnamehash}{443478d363b15c65a1ee517d1122e79b}
+      \strng{authorbibnamehash}{443478d363b15c65a1ee517d1122e79b}
+      \strng{authornamehash}{443478d363b15c65a1ee517d1122e79b}
+      \strng{authorfullhash}{443478d363b15c65a1ee517d1122e79b}
+      \strng{authorfullhashraw}{443478d363b15c65a1ee517d1122e79b}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{USGS Data Management. \url{https://www.usgs.gov/data-management/data-dictionaries}}
+      \field{title}{Data Dictionaries}
+      \field{year}{2024}
+    \endentry
+    \entry{pressman2010}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=4d3f81788d99cf425c4b6e0a454baab0}{%
+           family={Pressman},
+           familyi={P\bibinitperiod},
+           given={Roger\bibnamedelima S.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {México}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill Interamericana}%
+      }
+      \strng{namehash}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{fullhash}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{fullhashraw}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{bibnamehash}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{authorbibnamehash}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{authornamehash}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{authorfullhash}{4d3f81788d99cf425c4b6e0a454baab0}
+      \strng{authorfullhashraw}{4d3f81788d99cf425c4b6e0a454baab0}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{7}
+      \field{title}{Ingeniería del software: Un enfoque práctico}
+      \field{year}{2010}
+    \endentry
+    \entry{sommerville2011}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=70341b3bfcce7026902f4eb1e4111b58}{%
+           family={Sommerville},
+           familyi={S\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {México}%
+      }
+      \list{publisher}{1}{%
+        {Pearson Educación}%
+      }
+      \strng{namehash}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{fullhash}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{fullhashraw}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{bibnamehash}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{authorbibnamehash}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{authornamehash}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{authorfullhash}{70341b3bfcce7026902f4eb1e4111b58}
+      \strng{authorfullhashraw}{70341b3bfcce7026902f4eb1e4111b58}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{9}
+      \field{title}{Ingeniería de software}
+      \field{year}{2011}
+    \endentry
+    \entry{schwaber2020_scrum}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=ee6f08fcba839e09471a0bc69152b6a5}{%
+           family={Schwaber},
+           familyi={S\bibinitperiod},
+           given={Ken},
+           giveni={K\bibinitperiod}}}%
+        {{hash=6e3f26f6f816a26c6ab36bc7a899bcde}{%
+           family={Sutherland},
+           familyi={S\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{fullhash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{fullhashraw}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{bibnamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorbibnamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authornamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorfullhash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorfullhashraw}{303ea1dc92fd8c772eac56316b2074ef}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Scrum Guides. \url{https://scrumguides.org/}}
+      \field{title}{The Scrum Guide}
+      \field{year}{2020}
+    \endentry
+    \entry{php_manual}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=8891c29d42d5f739b253244425090885}{%
+           family={{The PHP Group}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{8891c29d42d5f739b253244425090885}
+      \strng{fullhash}{8891c29d42d5f739b253244425090885}
+      \strng{fullhashraw}{8891c29d42d5f739b253244425090885}
+      \strng{bibnamehash}{8891c29d42d5f739b253244425090885}
+      \strng{authorbibnamehash}{8891c29d42d5f739b253244425090885}
+      \strng{authornamehash}{8891c29d42d5f739b253244425090885}
+      \strng{authorfullhash}{8891c29d42d5f739b253244425090885}
+      \strng{authorfullhashraw}{8891c29d42d5f739b253244425090885}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{PHP.net. \url{https://www.php.net/manual/en/intro-whatis.php}}
+      \field{title}{What is PHP? - PHP Manual}
+      \field{year}{2024}
+    \endentry
+    \entry{laravel_docs}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a5c95b86291ea299fcbe64458ed12702}{%
+           family={{Laravel}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{bibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorbibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authornamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \field{extraname}{1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Laravel. \url{https://laravel.com/docs/12.x}}
+      \field{title}{Laravel 12.x Documentation}
+      \field{year}{2025}
+    \endentry
+    \entry{laravel_eloquent}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a5c95b86291ea299fcbe64458ed12702}{%
+           family={{Laravel}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{bibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorbibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authornamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Laravel. \url{https://laravel.com/docs/12.x/eloquent}}
+      \field{title}{Eloquent: Getting Started - Laravel 12.x Documentation}
+      \field{year}{2025}
+    \endentry
+    \entry{laravel_blade}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a5c95b86291ea299fcbe64458ed12702}{%
+           family={{Laravel}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{bibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorbibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authornamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \field{extraname}{3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Laravel. \url{https://laravel.com/docs/12.x/blade}}
+      \field{title}{Blade Templates - Laravel 12.x Documentation}
+      \field{year}{2025}
+    \endentry
+    \entry{postgresql_about}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=917cf2b2062aec0c604dbecc106084cd}{%
+           family={{The PostgreSQL Global Development Group}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{bibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorbibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authornamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \field{extraname}{3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{PostgreSQL. \url{https://www.postgresql.org/about/}}
+      \field{title}{About PostgreSQL}
+      \field{year}{2024}
+    \endentry
+    \entry{mdn_js}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=8f023d217837bb3fa4839c97871b2600}{%
+           family={{MDN Contributors}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{fullhash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{fullhashraw}{8f023d217837bb3fa4839c97871b2600}
+      \strng{bibnamehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authorbibnamehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authornamehash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authorfullhash}{8f023d217837bb3fa4839c97871b2600}
+      \strng{authorfullhashraw}{8f023d217837bb3fa4839c97871b2600}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{MDN Web Docs. \url{https://developer.mozilla.org/en-US/docs/Web/JavaScript}}
+      \field{title}{JavaScript - MDN Web Docs}
+      \field{year}{2024}
+    \endentry
+    \entry{tailwindcss_docs}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=115eb058b42d5a622d39c9383748c476}{%
+           family={{Tailwind Labs}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{115eb058b42d5a622d39c9383748c476}
+      \strng{fullhash}{115eb058b42d5a622d39c9383748c476}
+      \strng{fullhashraw}{115eb058b42d5a622d39c9383748c476}
+      \strng{bibnamehash}{115eb058b42d5a622d39c9383748c476}
+      \strng{authorbibnamehash}{115eb058b42d5a622d39c9383748c476}
+      \strng{authornamehash}{115eb058b42d5a622d39c9383748c476}
+      \strng{authorfullhash}{115eb058b42d5a622d39c9383748c476}
+      \strng{authorfullhashraw}{115eb058b42d5a622d39c9383748c476}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Tailwind CSS. \url{https://tailwindcss.com/docs/styling-with-utility-classes}}
+      \field{title}{Styling with utility classes - Tailwind CSS Documentation}
+      \field{year}{2025}
+    \endentry
+    \entry{vite_guide}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=948fdbd75d483dd696a917c9360e6260}{%
+           family={{VoidZero Inc. and Vite Contributors}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{948fdbd75d483dd696a917c9360e6260}
+      \strng{fullhash}{948fdbd75d483dd696a917c9360e6260}
+      \strng{fullhashraw}{948fdbd75d483dd696a917c9360e6260}
+      \strng{bibnamehash}{948fdbd75d483dd696a917c9360e6260}
+      \strng{authorbibnamehash}{948fdbd75d483dd696a917c9360e6260}
+      \strng{authornamehash}{948fdbd75d483dd696a917c9360e6260}
+      \strng{authorfullhash}{948fdbd75d483dd696a917c9360e6260}
+      \strng{authorfullhashraw}{948fdbd75d483dd696a917c9360e6260}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Vite. \url{https://vite.dev/guide/}}
+      \field{title}{Getting Started - Vite Guide}
+      \field{year}{2025}
+    \endentry
+    \entry{docker_overview}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=4bd3b392874c74fba4ed57a24eae0ac1}{%
+           family={{Docker Inc.}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{fullhash}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{fullhashraw}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{bibnamehash}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{authorbibnamehash}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{authornamehash}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{authorfullhash}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \strng{authorfullhashraw}{4bd3b392874c74fba4ed57a24eae0ac1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Docker Docs. \url{https://docs.docker.com/get-started/docker-overview/}}
+      \field{title}{Docker overview}
+      \field{year}{2024}
+    \endentry
+    \entry{nginx_org}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=b909e8d0076fcb762542a045c5a3bea7}{%
+           family={{NGINX}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{fullhash}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{fullhashraw}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{bibnamehash}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{authorbibnamehash}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{authornamehash}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{authorfullhash}{b909e8d0076fcb762542a045c5a3bea7}
+      \strng{authorfullhashraw}{b909e8d0076fcb762542a045c5a3bea7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{nginx.org. \url{https://nginx.org/en/}}
+      \field{title}{nginx}
+      \field{year}{2024}
+    \endentry
+    \entry{schwaber2020scrum}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=ee6f08fcba839e09471a0bc69152b6a5}{%
+           family={Schwaber},
+           familyi={S\bibinitperiod},
+           given={Ken},
+           giveni={K\bibinitperiod}}}%
+        {{hash=6e3f26f6f816a26c6ab36bc7a899bcde}{%
+           family={Sutherland},
+           familyi={S\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{fullhash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{fullhashraw}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{bibnamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorbibnamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authornamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorfullhash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorfullhashraw}{303ea1dc92fd8c772eac56316b2074ef}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish.pdf}}
+      \field{note}{Accedido en diciembre de 2026}
+      \field{title}{La Guía de Scrum: La Guía Definitiva de Scrum: Las Reglas del Juego}
+      \field{year}{2020}
+    \endentry
+  \enddatalist
+  \missing{ciberseguridad_AES2025}
+  \missing{fiscalito_LFPDPPP2025}
+  \missing{globalsuite_iso27001}
+  \missing{imagina_scrum2024}
+  \missing{ocrcomparativa2025}
+  \missing{villanueva_keyword_research2025}
+\endrefsection
+\endinput
+
