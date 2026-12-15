@@ -1,23 +1,24 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is '.texbuild/tesis.blg'
-[146] biber-MSWIN64:342> INFO - === 
-[203] Biber.pm:421> INFO - Reading '.texbuild/tesis.bcf'
-[384] Biber.pm:1002> INFO - Found 42 citekeys in bib section 0
-[405] Biber.pm:4487> INFO - Processing section 0
-[420] Biber.pm:4678> INFO - Looking for bibtex file 'Referencias.bib' for section 0
-[664] bibtex.pm:1713> INFO - LaTeX decoding ...
-[842] bibtex.pm:1519> INFO - Found BibTeX data source 'Referencias.bib'
-[1402] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[1403] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[1403] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[1426] bbl.pm:676> INFO - Writing '.texbuild/tesis.bbl' with encoding 'UTF-8'
-[1445] bbl.pm:779> INFO - Output to .texbuild/tesis.bbl
-[1445] Biber.pm:132> WARN - Duplicate entry key: 'pressman2010' in file 'Referencias.bib', skipping ...
-[1445] Biber.pm:132> WARN - Duplicate entry key: 'sommerville2011' in file 'Referencias.bib', skipping ...
-[1445] Biber.pm:132> WARN - I didn't find a database entry for 'imagina_scrum2024' (section 0)
-[1445] Biber.pm:132> WARN - I didn't find a database entry for 'fiscalito_LFPDPPP2025' (section 0)
-[1445] Biber.pm:132> WARN - I didn't find a database entry for 'globalsuite_iso27001' (section 0)
-[1445] Biber.pm:132> WARN - I didn't find a database entry for 'ocrcomparativa2025' (section 0)
-[1445] Biber.pm:132> WARN - I didn't find a database entry for 'ciberseguridad_AES2025' (section 0)
-[1445] Biber.pm:132> WARN - I didn't find a database entry for 'villanueva_keyword_research2025' (section 0)
-[1445] Biber.pm:134> INFO - WARNINGS: 8
+[156] biber-MSWIN64:342> INFO - === 
+[227] Biber.pm:421> INFO - Reading '.texbuild/tesis.bcf'
+[417] Biber.pm:1002> INFO - Found 49 citekeys in bib section 0
+[436] Biber.pm:4487> INFO - Processing section 0
+[450] Biber.pm:4678> INFO - Looking for bibtex file 'Referencias.bib' for section 0
+[529] bibtex.pm:1713> INFO - LaTeX decoding ...
+[731] bibtex.pm:1519> INFO - Found BibTeX data source 'Referencias.bib'
+[966] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[966] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[966] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[1001] bbl.pm:676> INFO - Writing '.texbuild/tesis.bbl' with encoding 'UTF-8'
+[1024] bbl.pm:779> INFO - Output to .texbuild/tesis.bbl
+[1024] Biber.pm:132> WARN - Duplicate entry key: 'postgresql_about' in file 'Referencias.bib', skipping ...
+[1024] Biber.pm:132> WARN - Duplicate entry key: 'postgresql_transactions' in file 'Referencias.bib', skipping ...
+[1024] Biber.pm:132> WARN - Duplicate entry key: 'pressman2010' in file 'Referencias.bib', skipping ...
+[1024] Biber.pm:132> WARN - Duplicate entry key: 'sommerville2011' in file 'Referencias.bib', skipping ...
+[1024] Biber.pm:132> WARN - I didn't find a database entry for 'fiscalito_LFPDPPP2025' (section 0)
+[1024] Biber.pm:132> WARN - I didn't find a database entry for 'globalsuite_iso27001' (section 0)
+[1024] Biber.pm:132> WARN - I didn't find a database entry for 'ocrcomparativa2025' (section 0)
+[1024] Biber.pm:132> WARN - I didn't find a database entry for 'ciberseguridad_AES2025' (section 0)
+[1024] Biber.pm:132> WARN - I didn't find a database entry for 'villanueva_keyword_research2025' (section 0)
+[1024] Biber.pm:134> INFO - WARNINGS: 9

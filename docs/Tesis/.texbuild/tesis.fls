@@ -382,19 +382,19 @@ OUTPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\capitulos\capitulo2.aux
 INPUT .\capitulos\capitulo2.tex
 INPUT .\capitulos\capitulo2.tex
 INPUT capitulos\capitulo2.tex
+INPUT C:\Users\uriyu\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
 INPUT .\capitulos\capitulo3.tex
 INPUT .\capitulos\capitulo3.tex
 OUTPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\capitulos\capitulo3.aux
 INPUT .\capitulos\capitulo3.tex
 INPUT .\capitulos\capitulo3.tex
 INPUT capitulos\capitulo3.tex
-INPUT .\imagenes\Diagrma de bloques.png
-INPUT .\imagenes\Diagrma de bloques.png
-INPUT .\imagenes\Diagrma de bloques.png
-INPUT .\imagenes\Diagrma de bloques.png
-INPUT .\imagenes\Diagrma de bloques.png
-INPUT .\imagenes\Diagrma de bloques.png
-INPUT .\imagenes\Diagrma de bloques.png
+INPUT .\imagenes\diagrama de bloques.jpeg
+INPUT .\imagenes\diagrama de bloques.jpeg
+INPUT .\imagenes\diagrama de bloques.jpeg
+INPUT .\imagenes\diagrama de bloques.jpeg
+INPUT .\imagenes\diagrama de bloques.jpeg
+INPUT .\imagenes\diagrama de bloques.jpeg
 INPUT .\imagenes\SCRUM.png
 INPUT .\imagenes\SCRUM.png
 INPUT .\imagenes\SCRUM.png
@@ -479,7 +479,6 @@ INPUT .\imagenes\cronograma.png
 INPUT .\imagenes\cronograma.png
 INPUT .\imagenes\cronograma.png
 INPUT .\imagenes\cronograma.png
-INPUT C:\Users\uriyu\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
 INPUT C:\Users\uriyu\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm0800.tfm
 INPUT C:\Users\uriyu\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm0600.tfm
 INPUT .\imagenes\codigo.png
@@ -510,6 +509,7 @@ INPUT .\imagenes\codigo 3.png
 INPUT .\imagenes\codigo 3.png
 INPUT .\imagenes\codigo 3.png
 INPUT .\imagenes\codigo 3.png
+INPUT C:\Users\uriyu\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\eccc1200.tfm
 INPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\tesis.aux
 INPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\capitulos\capitulo1.aux
 INPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\capitulos\capitulo1.aux
@@ -530,16 +530,18 @@ INPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\tesis.out
 INPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\tesis.out
 INPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\tesis.run.xml
 OUTPUT c:\Users\uriyu\Downloads\v5\docs\Tesis\.texbuild\tesis.run.xml
+INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1200.pk
+INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1200.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm0600.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm0600.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm0800.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm0800.pk
-INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
-INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm1200.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm1200.pk
+INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
+INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1095.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1095.pk
 INPUT C:\Users\uriyu\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbx1095.pk

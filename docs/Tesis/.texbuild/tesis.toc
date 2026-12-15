@@ -15,66 +15,61 @@
 \contentsline {section}{\numberline {2.3}Mesa de ayuda, tickets técnicos y reportes de daño}{12}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Control de acceso basado en roles y auditoría}{13}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Aplicaciones web, arquitectura y persistencia de datos}{14}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Herramientas de diseño y modelado del sistema}{14}{section.2.6}%
-\contentsline {section}{\numberline {2.7}Enfoque metodológico de desarrollo de software}{16}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Metodología en Cascada (Waterfall).}{16}{section.2.8}%
-\contentsline {section}{\numberline {2.9}Metodología SCRUM.}{17}{section.2.9}%
-\contentsline {section}{\numberline {2.10}Metodología SCRUM}{18}{section.2.10}%
-\contentsline {paragraph}{1. Organiza tu trabajo pendiente.}{19}{section*.10}%
-\contentsline {paragraph}{2. Sprint Planning. Realiza una sesión de planificación del sprint.}{19}{section*.11}%
-\contentsline {paragraph}{3. Comienza tu sprint de Scrum.}{19}{section*.12}%
-\contentsline {paragraph}{4. Daily Stand Up: Organiza reuniones diarias de actualización de Scrum.}{19}{section*.13}%
-\contentsline {section}{\numberline {2.11}Tecnologías de desarrollo e infraestructura}{21}{section.2.11}%
-\contentsline {chapter}{\numberline {3}Desarrollo}{23}{chapter.3}%
-\contentsline {section}{\numberline {3.1} Diagrama de Bloques.}{23}{section.3.1}%
-\contentsline {paragraph}{Descripción de los Bloques}{23}{section*.15}%
-\contentsline {section}{\numberline {3.2}Metodología en Cascada (Waterfall).}{24}{section.3.2}%
-\contentsline {paragraph}{1. Análisis de Requerimientos}{25}{section*.16}%
-\contentsline {paragraph}{2. Diseño del Sistema y Base de Datos}{25}{section*.17}%
-\contentsline {paragraph}{3. Implementación y Codificación Base}{26}{section*.18}%
-\contentsline {paragraph}{4. Verificación y Pruebas Iniciales}{26}{section*.19}%
-\contentsline {section}{\numberline {3.3}Metodología SCRUM.}{27}{section.3.3}%
-\contentsline {paragraph}{Fases de Scrum}{27}{section*.21}%
-\contentsline {paragraph}{Planificación del Sprint (Sprint Planning)}{27}{section*.22}%
-\contentsline {paragraph}{Sprint}{28}{section*.23}%
-\contentsline {paragraph}{Scrum Diario (Daily Scrum)}{28}{section*.24}%
-\contentsline {paragraph}{Revisión del Sprint (Sprint Review)}{29}{section*.25}%
-\contentsline {paragraph}{Retrospectiva del Sprint (Sprint Retrospective)}{29}{section*.26}%
-\contentsline {paragraph}{Roles en Scrum}{29}{section*.27}%
-\contentsline {paragraph}{Product Owner (Propietario del Producto)}{30}{section*.28}%
-\contentsline {paragraph}{Scrum Master}{30}{section*.29}%
-\contentsline {paragraph}{Equipo de Desarrollo}{30}{section*.30}%
-\contentsline {paragraph}{Artefactos en Scrum}{30}{section*.31}%
-\contentsline {paragraph}{Backlog del Producto (Product Backlog)}{30}{section*.32}%
-\contentsline {paragraph}{Backlog del Sprint (Sprint Backlog)}{31}{section*.33}%
-\contentsline {paragraph}{Incremento}{31}{section*.34}%
-\contentsline {section}{\numberline {3.4}Mockups.}{31}{section.3.4}%
-\contentsline {paragraph}{Pantalla de Inicio de Sesión (Login)}{32}{section*.36}%
-\contentsline {paragraph}{Pantalla de Registro de Usuarios}{32}{section*.37}%
-\contentsline {paragraph}{Pantalla Principal del Sistema }{33}{section*.38}%
-\contentsline {section}{\numberline {3.5} Diagrama UML.}{33}{section.3.5}%
-\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{33}{section*.40}%
-\contentsline {paragraph}{1. Tabla usuarios}{34}{section*.41}%
-\contentsline {paragraph}{2. Tabla documentos }{34}{section*.42}%
-\contentsline {section}{\numberline {3.6} Diagrama Relacional.}{34}{section.3.6}%
-\contentsline {section}{\numberline {3.7} Diccionario de datos .}{36}{section.3.7}%
-\contentsline {section}{\numberline {3.8} Diagrama de Flujo.}{37}{section.3.8}%
-\contentsline {section}{\numberline {3.9} Diagrama de Navegación.}{38}{section.3.9}%
-\contentsline {section}{\numberline {3.10} Diseño.}{40}{section.3.10}%
-\contentsline {chapter}{\numberline {4}Resultados}{42}{chapter.4}%
-\contentsline {paragraph}{1. Documentación Oficial }{42}{section*.50}%
-\contentsline {paragraph}{2. Marco Legal y Normativo}{42}{section*.51}%
-\contentsline {paragraph}{3.1 Croquis y Bocetos }{42}{section*.52}%
-\contentsline {paragraph}{3.2 Proceso Constructivo }{43}{section*.53}%
-\contentsline {paragraph}{5. Catálogo de Planos y Esquemáticos }{43}{section*.54}%
-\contentsline {paragraph}{6. Memoria Fotográfica del Proyecto}{43}{section*.55}%
-\contentsline {paragraph}{7. Otros Documentos Relevantes }{43}{section*.56}%
-\contentsline {chapter}{\numberline {5}Conclusiones}{45}{chapter.5}%
-\contentsline {section}{\numberline {5.1} Conclusiones y recomendaciones}{45}{section.5.1}%
-\contentsline {paragraph}{Recomendaciones}{45}{section*.57}%
-\contentsline {section}{\numberline {5.2}Trabajo a futuro}{46}{section.5.2}%
-\contentsline {chapter}{\numberline {6}Anexos}{47}{chapter.6}%
-\contentsline {paragraph}{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }{47}{section*.59}%
-\contentsline {paragraph}{OCR para extracción de texto manteniendo privacidad.\blx@tocontentsinit {0}\cite {ocrcomparativa2025} }{48}{section*.60}%
-\contentsline {paragraph}{Cifrado AES para proteger la información sensible.}{48}{section*.61}%
-\contentsline {paragraph}{Filtro por Palabra Clave en Título o Contenido }{48}{section*.62}%
+\contentsline {section}{\numberline {2.6}Herramientas de diseño y modelado del sistema}{18}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Enfoque metodológico de desarrollo de software}{21}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Metodología en Cascada (Waterfall).}{22}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Metodología SCRUM.}{24}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Tecnologías de desarrollo e infraestructura}{26}{section.2.10}%
+\contentsline {chapter}{\numberline {3}Desarrollo}{31}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Diagrama de Bloques.}{31}{section.3.1}%
+\contentsline {paragraph}{Descripción de los Bloques}{32}{section*.11}%
+\contentsline {section}{\numberline {3.2}Metodología en Cascada (Waterfall).}{33}{section.3.2}%
+\contentsline {paragraph}{1. Análisis de Requerimientos}{33}{section*.12}%
+\contentsline {paragraph}{2. Diseño del Sistema y Base de Datos}{33}{section*.13}%
+\contentsline {paragraph}{3. Implementación y Codificación Base}{34}{section*.14}%
+\contentsline {paragraph}{4. Verificación y Pruebas Iniciales}{34}{section*.15}%
+\contentsline {section}{\numberline {3.3}Metodología SCRUM.}{35}{section.3.3}%
+\contentsline {paragraph}{Fases de Scrum}{35}{section*.17}%
+\contentsline {paragraph}{Planificación del Sprint (Sprint Planning)}{35}{section*.18}%
+\contentsline {paragraph}{Sprint}{36}{section*.19}%
+\contentsline {paragraph}{Scrum Diario (Daily Scrum)}{36}{section*.20}%
+\contentsline {paragraph}{Revisión del Sprint (Sprint Review)}{37}{section*.21}%
+\contentsline {paragraph}{Retrospectiva del Sprint (Sprint Retrospective)}{37}{section*.22}%
+\contentsline {paragraph}{Roles en Scrum}{38}{section*.23}%
+\contentsline {paragraph}{Product Owner (Propietario del Producto)}{38}{section*.24}%
+\contentsline {paragraph}{Scrum Master}{38}{section*.25}%
+\contentsline {paragraph}{Equipo de Desarrollo}{38}{section*.26}%
+\contentsline {paragraph}{Artefactos en Scrum}{38}{section*.27}%
+\contentsline {paragraph}{Backlog del Producto (Product Backlog)}{39}{section*.28}%
+\contentsline {paragraph}{Backlog del Sprint (Sprint Backlog)}{39}{section*.29}%
+\contentsline {paragraph}{Incremento}{39}{section*.30}%
+\contentsline {section}{\numberline {3.4}Mockups.}{40}{section.3.4}%
+\contentsline {paragraph}{Pantalla de Inicio de Sesión (Login)}{40}{section*.32}%
+\contentsline {paragraph}{Pantalla de Registro de Usuarios}{40}{section*.33}%
+\contentsline {paragraph}{Pantalla Principal del Sistema }{41}{section*.34}%
+\contentsline {section}{\numberline {3.5} Diagrama UML.}{41}{section.3.5}%
+\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{42}{section*.36}%
+\contentsline {paragraph}{1. Tabla usuarios}{42}{section*.37}%
+\contentsline {paragraph}{2. Tabla documentos }{42}{section*.38}%
+\contentsline {section}{\numberline {3.6} Diagrama Relacional.}{43}{section.3.6}%
+\contentsline {section}{\numberline {3.7} Diccionario de datos .}{44}{section.3.7}%
+\contentsline {section}{\numberline {3.8} Diagrama de Flujo.}{45}{section.3.8}%
+\contentsline {section}{\numberline {3.9} Diagrama de Navegación.}{46}{section.3.9}%
+\contentsline {section}{\numberline {3.10} Diseño.}{48}{section.3.10}%
+\contentsline {chapter}{\numberline {4}Resultados}{50}{chapter.4}%
+\contentsline {paragraph}{1. Documentación Oficial }{50}{section*.46}%
+\contentsline {paragraph}{2. Marco Legal y Normativo}{50}{section*.47}%
+\contentsline {paragraph}{3.1 Croquis y Bocetos }{50}{section*.48}%
+\contentsline {paragraph}{3.2 Proceso Constructivo }{51}{section*.49}%
+\contentsline {paragraph}{5. Catálogo de Planos y Esquemáticos }{51}{section*.50}%
+\contentsline {paragraph}{6. Memoria Fotográfica del Proyecto}{51}{section*.51}%
+\contentsline {paragraph}{7. Otros Documentos Relevantes }{51}{section*.52}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{53}{chapter.5}%
+\contentsline {section}{\numberline {5.1} Conclusiones y recomendaciones}{53}{section.5.1}%
+\contentsline {paragraph}{Recomendaciones}{53}{section*.53}%
+\contentsline {section}{\numberline {5.2}Trabajo a futuro}{54}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Anexos}{55}{chapter.6}%
+\contentsline {paragraph}{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }{55}{section*.55}%
+\contentsline {paragraph}{OCR para extracción de texto manteniendo privacidad.\blx@tocontentsinit {0}\cite {ocrcomparativa2025} }{56}{section*.56}%
+\contentsline {paragraph}{Cifrado AES para proteger la información sensible.}{56}{section*.57}%
+\contentsline {paragraph}{Filtro por Palabra Clave en Título o Contenido }{56}{section*.58}%
