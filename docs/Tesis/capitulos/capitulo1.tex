@@ -46,77 +46,58 @@ También se incluye la definición de roles de usuario, como administrador, supe
 
 Limitaciones.  
 
-Dicho sistema se crea con la limitacion de ser usable para una escuela de media superior en el municipio de Texcoco, quien requiere de la funionalidad y facilidad para la transformacion de estos documentos a PDF.
-
+El presente trabajo presenta ciertas limitaciones al alcance académico y técnico del proyecto. En primer lugar, el sistema se desarrolla como una solución funcional de tipo prototipo, orientada a validar la lógica de negocio, la estructura de la base de datos y la experiencia de usuario en un entorno controlado. Por lo tanto, no se pretende cubrir un despliegue a nivel institucional completo ni una implementación con infraestructura de producción de gran escala.
+Otra limitación relevante es que la solución no incluye integración con sensores, lectores RFID, etiquetado físico automatizado, por lo que la gestión de inventario se basa en registros digitales y procesos administrativos en la plataforma web.
+Asimismo, el sistema no incorpora módulos de análisis predictivo, inteligencia artificial ni automatización avanzada del mantenimiento, ya que estos requerirían un estudio más amplio, así como herramientas y recursos adicionales que exceden los límites del presente proyecto. Por otra parte, la solución está enfocada principalmente a la gestión de préstamos y mantenimiento de equipos dentro de una organización educativa, por lo que no se considera una plataforma generalizada para la administración de múltiples sedes, distintos tipos de inventario o complejos procesos financieros.
+En consecuencia, las limitaciones del proyecto están relacionadas con el nivel de desarrollo, el contexto institucional de validación, la ausencia de integración con sistemas externos y la naturaleza funcional del prototipo, pero aun así la propuesta aporta una base sólida para la administración eficiente y trazable de activos dentro de una organización.
 
 
 \section{Estado del Arte} 
 \
-\textbf{TRANSFORMACION DIGITAL Y EFICIENCIA: DIGITALIZACION DE DOCUMENTOS (2021)}
+\textbf{Implementación de una Arquitectura RESTful para la Gestión de Préstamos de Equipos Tecnológicos en Instituciones de Educación Superior: Caso de Estudio de JIKOO (2024)}
 
- La tesis "Innovación digital y eficiencia: documentos digitales" investiga cómo la digitalización de documentos y la innovación digital pueden implementar soluciones tecnológicas para aumentar la eficiencia de la organización\cite{abrancato2021}. La metodología cualitativa basada en ejemplos de investigación analiza un escenario con procesos de producción de determinación técnica digital y correcto. Por ejemplo, puede obtener rápidamente la distribución de energía y la toma de decisiones de las operaciones utilizando el escáner inteligente y el software de indexación que puede acceder rápidamente a los datos. Los resultados muestran que se logran más productividad, ahorros y gestión más eficiente mediante la implementación de la tecnología apropiada. 
+ La sistematización de procesos en las Instituciones de Educación Superior (IES) ha emergido como un componente fundamental para mejorar la eficiencia operativa y garantizar una gestión precisa de recursos, en un entorno académico caracterizado por su evolución constante. La gestión eficiente de los recursos tecnológicos, como tablets, computadoras y SIM cards, se vuelve cada vez más crucial para respaldar tanto las actividades académicas como las administrativa \cite{paula2024}. El desarrollo del proyecto se llevó a cabo bajo la metodología ágil Scrum ágil en el desarrollo del sistema, permitiendo ajustes y mejoras continuas basadas en las necesidades emergentes. La versión final del sistema es significativamente más robusta y cuenta con una gama ampliada de funcionalidades. Estas mejoras se diseñaron para satisfacer las demandas operativas y garantizar una gestión eficiente de los recursos tecnológicos.
+
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=4cm]{imagenes/proceso ind.png}
-    \caption{Proceso de Indexación de documentos digitalizados.}
+    \includegraphics[width=10cm, height=8cm]{imagenes/paula2024.png}
+    \caption{nterfaz para verificar el estado de los préstamos.}
     \label{fig: tipos de modelo}
     
 \end{figure}
 
 \textbf{Análisis de las “recomendaciones para proyectos de digitalización de documentos” diseñadas por el Archivo General de la Nación (México) en el contexto de la preservación digital de los documentos de Archivo, (2019 2020)} 
 
- El análisis de consejos sobre el proyecto de digitalización diseñado por el Archivo General (México) del Archivo de "Ensayo" del ensayo (2019-2020) de México (2019-2020) está dirigido al país de México (cebo).\cite{sanchez2022} Y como UNESCO e IFLA. Se ocupa de la importancia de la preservación digital, la tecnología y las tareas imaginativas y sugiere una mejora de las políticas digitales para garantizar la preservación y el acceso de la aprobación de Legacy. En análisis teórico y casos prácticos, la investigación enfatiza la necesidad de equipos interdisciplinarios, estándares de calidad y cooperación institucional para lograr proyectos digitales efectivos. 
+ La aplicación PRESTAYA puede generar beneficios sociales relevantes porque mejora el control sobre los préstamos de equipos tecnológicos y facilita que más personas accedan a estos recursos en condiciones organizadas y trazables. Esto favorece la inclusión digital, especialmente en instituciones donde parte de la población estudiantil no dispone de equipo propio y depende del préstamo institucional para desarrollar actividades académicas. \cite{estefano2026}   metodología ágil Scrum de manera
+ adaptada. Esta elección se justifica porque el proyecto corresponde a un producto de software con entregas incrementales, donde las funcionalidades pueden refinarse progresivamente conforme avanza la construcción del sistema. Debido a que el proyecto se ejecutó en un contexto académico y con un único desarrollador, no se aplicaron todos los roles formales de Scrum de manera estricta; sin embargo, sí se conservaron sus principios fundamentales: planeación de actividades, priorización del trabajo, desarrollo iterativo y validación continua de funcionalidades.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/multimedia.png}
-    \caption{Multimedia del Archivo General de la Nación.}
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/estefano2026.png}
+    \caption{Interfaz de prestamos, de PRESTAYA.}
     \label{fig: tipos de modelo}
     
 \end{figure}
 
 \textbf{PROYECTO DE INVESTIGACIÓN: SISTEMA DE CLASIFICACIÓN DOCUMENTAL POR PROCESOS}
 
- Investigación titulada "Sistema de Clasificación Documental por Procesos" establece el estudio de la viabilidad de la clasificación documental de la empresa Global Mensajería S.A.S a partir de su modelo de gestión administrativa, que se encuentra diseñado a partir de los procesos que ha impactado el Sistema de Gestión de la Calidad, SGC.\cite{vega2018} La metodología utilizada es cualitativa y analiza las limitaciones de los tipos de tipos de clasificación documental tradicionales para proponer una clasificación basado en procesos en vez de la estructura orgánico-funcional de la empresa, siendo el resultado su clasificación documental por procesos mediante un análisis de caso a partir de la implementación. Las indicaciones que da en la clasificación por procesos se recomiendan a ser utilizada por cualquier tipo de proceso en la medida en que la selección de procesos a partir del modelo administrativo de Global Mensajería S.A.S.   
+ Diseño, desarrollo e implementación de una aplicación informática para la gestión de recursos tecnológicos y físicos en una institución de educación superior. Este sistema tiene como finalidad facilitar el acceso tanto a estudiantes como a funcionarios, permitiéndoles realizar solicitudes de préstamo de dichos recursos. El software contempla funcionalidades específicas para los funcionarios con rol administrativo, quienes pueden gestionar los recursos asociados a su dependencia. El proyecto incluye el diseño de la interfaz gráfica, la arquitectura del sistema y la estructura de la base de datos, así como el desarrollo integral de la solución, todo adaptado a los requerimientos del cliente o usuario final, asegurando el cumplimiento de sus expectativas y su posterior implementación en un entorno virtual. \cite{hamilton2025}. Ls metodologia agil utilizada crum, la elección de la metodología es importante para asegurar el éxito del proyecto, ya que influye en la forma de gestionar los recursos, tiempos y cambios que surjan durante la ejecución. En este contexto, la flexibilidad y adaptabilidad que ofrecen las metodologías ágiles se destacan como la opción ideal, ya que permiten responder de manera rápida y eficiente a los cambios y necesidades que surjan, también se debe tomar en cuenta que es un proyecto desarrollado por una única persona, lo cual se adapta muy bien a la metodología ágil.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=7cm]{imagenes/portada.png}
-    \caption{Portada del proyecto.}
+    \includegraphics[width=\textwidth, height=7cm]{imagenes/hamilton2025.png}
+    \caption{Interfaz de recursos.}
     \label{fig: tipos de modelo}
     
 \end{figure}
 
 
+El presente estado del arte tiene como finalidad identificar, analizar y comparar iniciativas y estudios relacionados con la gestión de préstamos, el control de inventarios y el mantenimiento de equipos informáticos, especialmente en instituciones educativas. En estos entornos, administrar adecuadamente los recursos tecnológicos es esencial para facilitar su disponibilidad, conocer su estado y asegurar que estudiantes y personal puedan utilizarlos de manera ordenada. Por ello, resulta importante conocer las soluciones y enfoques existentes para mejorar estos procesos.
 
-\textbf{Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México}
+La selección de los proyectos incluidos en este análisis se fundamenta en su relación con las necesidades de las instituciones educativas y en la variedad de metodologías y tecnologías utilizadas. Los estudios revisados abordan aspectos como el registro y seguimiento de préstamos, la administración de inventarios, el control de entregas y devoluciones, la gestión de incidencias y el mantenimiento preventivo o correctivo de los equipos. También se consideran mecanismos de trazabilidad y control de acceso que contribuyen a proteger la información y a ordenar las responsabilidades de los usuarios.
 
-La tesis "Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México" tiene como objetivo desarrollar un sistema eficiente de organización documental para esta institución.\cite{sanchez2022cuadro} La investigación analiza la situación actual de los archivos de trámite dentro de la Secretaría, identificando problemas como el desorden documental y la falta de aplicación de metodologías archivísticas. A través de un enfoque basado en principios archivísticos y normatividad vigente, se propone un Cuadro General de Clasificación Archivística (CGCA) que facilite la recuperación de información, garantice la transparencia y optimice la gestión documental. 
+El objetivo de este resumen es ofrecer una visión general y comparativa de las soluciones existentes, identificando sus fortalezas y oportunidades de mejora como referencia para el diseño del sistema web propuesto. Este análisis permitirá fundamentar el desarrollo de una plataforma para gestionar los préstamos y el mantenimiento de equipos informáticos, con funcionalidades de control de inventario, seguimiento de solicitudes, registro de devoluciones e incidencias, y consulta del historial de cada activo. De esta manera, se busca contribuir a una administración más eficiente, organizada y trazable de los recursos tecnológicos de la institución.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=7cm]{imagenes/portada 2.png}
-    \caption{Portada del proyecto.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-\textbf{Manual de digitalización de documentos}
-
-El Manual de digitalización de documentos del Archivo General de la Nación (AGN) de México establece lineamientos y procedimientos para la digitalización de documentos históricos y administrativos. \cite{agn2022} Su objetivo principal es garantizar la preservación digital de la memoria institucional mediante la implementación de estándares técnicos y normativos. El manual cubre aspectos como criterios de selección de documentos, procesos de digitalización, metadatos, control de calidad, protocolos de almacenamiento y seguridad, así como estrategias para la gestión y preservación de archivos digitales. Además, se apoya en normativas nacionales e internacionales para asegurar la autenticidad, integridad y disponibilidad de los documentos digitalizados. 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/interfaz.png}
-    \caption{Interfaz del sistema.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-
-El presente estado del arte tiene como finalidad identificar, analizar y comparar diversas iniciativas y estudios centrados en la digitalización documental, la preservación de archivos y la eficiencia organizacional, especialmente en el ámbito institucional y gubernamental mexicano. En un contexto donde la gestión efectiva de la información resulta esencial para la transparencia, la modernización administrativa y el acceso ciudadano, comprender los avances, enfoques y herramientas disponibles se vuelve una necesidad prioritaria.
-
-La selección de los proyectos incluidos en este análisis se fundamenta en su relevancia temática, su aplicabilidad al entorno nacional y la diversidad de metodologías y tecnologías empleadas. Estos estudios abordan aspectos como la digitalización masiva, el uso de estándares internacionales, la preservación a largo plazo, la clasificación documental por procesos y la implementación de normativas archivísticas.
-
-El objetivo de este resumen es proporcionar una visión general y comparativa de las prácticas actuales, identificando tanto fortalezas como oportunidades de mejora que sirvan como referencia para el diseño e implementación de nuevas estrategias de digitalización. Asimismo, este análisis permitirá fundamentar teóricamente el desarrollo de un sistema integral de gestión documental que responda a los requerimientos contemporáneos de eficiencia, conservación, accesibilidad y cumplimiento normativo.
 \section{Resumen del Estado del Arte}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
     \begin{table}[H]
@@ -165,7 +146,7 @@ El objetivo de este resumen es proporcionar una visión general y comparativa de
 
 \section{Planteamiento del Problema}
 
-En la Universidad Politécnica de Texcoco, el registro de préstamos mediante libretas y formatos físicos puede ocasionar errores, demoras y dificultades para consultar los antecedentes. Una devolución que no se anota correctamente puede generar reclamos por equipos ya entregados, y los cambios de responsables o de periodo escolar pueden provocar la pérdida de registros. Además, la atención presencial obliga a alumnos y docentes a trasladarse para consultar disponibilidad; la falta de coordinación entre solicitudes puede causar reservas duplicadas o dejar a otros grupos sin equipo, especialmente cuando se requieren varias unidades para una práctica.
+En la Universidad Politécnica de Texcoco, el registro de préstamos mediante libretas y formatos físicos puede ocasionar errores, demoras y dificultades para consultar los antecedentes. Una devolución que no se anota correctamente puede generar reclamos por equipos ya entregados, y los cambios de responsables o de periodo escolar pueden provocar la pérdida de registros. Además, la falta de coordinación entre solicitudes puede causar reservas duplicadas
 
 La dependencia de trámites presenciales puede incluir la retención de credenciales físicas como garantía. A esto se suma la dificultad de identificar quién autorizó, entregó o recibió un equipo y quién atendió una falla. Cuando las decisiones se comunican verbalmente, pueden quedar sin registro los motivos de rechazo, el resultado de una solicitud de registro o préstamo, o la aplicación y resolución de una sanción. 
 
