@@ -43,269 +43,230 @@ E n la imagen 3.1 se observa el diagrama de bloques, representa el sistema de di
     Opción para respaldar los documentos, asegurando su disponibilidad y seguridad.
 \end{itemize}
 
-\section{Metodología SCRUM.}
-En la siguiente imagen que corresponde a la figura 3.2 se muestra la metodología Scrum representada de forma circular, destacando sus elementos clave. En el centro se encuentra la palabra “SCRUM”, rodeada por un anillo que ilustra el ciclo de trabajo iterativo. Este ciclo incluye etapas como el Sprint, el Scrum Diario (Daily Scrum), la Revisión del Sprint (Sprint Review) y la Retrospectiva del Sprint (Sprint Retrospective). También se menciona la Planificación del Sprint (Sprint Planning) como parte del proceso.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=7cm]{imagenes/SCRUM.png}
-    \caption{Metodologia Scrum.}
-    \label{fig: tipos de modelo}
+\section{Metodología de Desarrollo Híbrida (Cascada y Scrum).}
 
-\end{figure}
+Para el desarrollo del sistema **SIGA-UPTEX** (Sistema Integral de Gestión y Asignación de Equipos y Soporte Técnico de la Universidad Politécnica de Texcoco) se implementó una metodología híbrida que integra el enfoque secuencial del modelo en **Cascada (Waterfall)** con la adaptabilidad iterativa del marco ágil **Scrum**. Esta combinación permitió establecer una base arquitectónica sólida desde las etapas iniciales de análisis, diseño de base de datos y roles institucionales, mientras que en la fase posterior facilitó la corrección rápida de errores, el ajuste de reglas de negocio y la incorporación continua de mejoras funcionales sin comprometer la estabilidad de la plataforma.
 
-\paragraph{Fases de Scrum}
+\textbf{Etapa 1: Desarrollo Base mediante la Metodología en Cascada}
 
-\paragraph{Planificación del Sprint (Sprint Planning) }
+En la primera fase del proyecto se empleó el modelo en cascada debido a que los requerimientos centrales de **SIGA-UPTEX** —control de inventario de equipos, solicitudes de préstamo en línea, horarios institucionales, sistema de sanciones y gestión de reportes de soporte técnico— estaban claramente definidos desde el inicio. El desarrollo siguió una secuencia lineal dividida en las siguientes etapas:
+
+\paragraph{1. Análisis de Requerimientos}
 
 \begin{itemize}
-    \item Descripción:
-
-    Al inicio de cada sprint, el equipo se reúne para planificar el trabajo que se realizará. Se seleccionan elementos del backlog del producto (por ejemplo, funcionalidades de digitalización, clasificación, interfaz y seguridad) y se definen las tareas necesarias para completarlos.
+    \item Descripción: En esta fase se estudiaron las necesidades operativas del área de préstamos y soporte técnico de la Universidad Politécnica de Texcoco, delimitando el alcance funcional y técnico de la aplicación web.
 
     \item Actividades:
 
-    Selección de elementos del backlog del producto relacionados con la digitalización y clasificación.
+    Identificación de los problemas derivados del registro manual en bitácoras físicas y retención de credenciales para el préstamo de equipos.
 
-    Definición del objetivo del sprint (por ejemplo, implementar el módulo OCR o mejorar la interfaz).
+    Definición de los siete roles de usuario, horarios de atención (lunes a viernes de 7:00 a 20:00 horas y sábados de 9:00 a 13:00 horas) y reglas de negocio, como el límite de diez equipos por solicitud y la suspensión automatizada tras acumular cuatro reportes de retraso o no devolución.
 
-    \item Creación del backlog del sprint: elaboración de una lista detallada de tareas a realizar durante el sprint.
+    Establecimiento de la arquitectura tecnológica basada en contenedores Docker, backend en Laravel, base de datos relacional en MySQL e interfaz web responsiva.
+
+    Documentación de las historias de usuario y políticas de validación mediante cuentas institucionales.
 \end{itemize}
+
+\paragraph{2. Diseño del Sistema y Arquitectura}
+
+\begin{itemize}
+    \item Descripción: Se diseñó la estructura interna de la plataforma web, las pantallas de usuario y el modelo relacional de datos antes de iniciar la programación de los módulos.
+
+    \item Actividades:
+
+    Elaboración del diagrama de bloques para definir la interacción entre el cliente web, el servidor de aplicaciones y el gestor de base de datos.
+
+    Diseño de wireframes y mockups para establecer la navegación entre el inicio de sesión, el catálogo de equipos, el panel de solicitudes y el módulo de soporte técnico.
+
+    Modelado de la base de datos mediante diagramas UML, diagrama entidad-relación y diccionario de datos en MySQL para gestionar usuarios, roles, equipos, préstamos, devoluciones, sanciones y tickets de mantenimiento.
+
+    Definición de los estados visuales del inventario y los flujos de aprobación para solicitudes especiales.
+\end{itemize}
+
+\paragraph{3. Implementación y Codificación Base}
+
+\begin{itemize}
+    \item Descripción: Se tradujeron los diseños previos a código fuente funcional, construyendo el núcleo operativo de **SIGA-UPTEX** dentro de un entorno aislado con Docker.
+
+    \item Actividades:
+
+    Desarrollo de las vistas y componentes de interfaz web con soporte para modo claro y oscuro.
+
+    Programación del sistema de autenticación institucional, control de permisos por rol y bitácora de auditoría.
+
+    Implementación de la lógica de negocio en Laravel para verificar disponibilidad en tiempo real, evitar reservas duplicadas, validar horarios permitidos y registrar entregas y devoluciones en el Módulo de Préstamos.
+
+    Codificación del módulo de soporte técnico para canalizar equipos dañados hacia mantenimiento o gestión de garantías.
+\end{itemize}
+
+\paragraph{4. Verificación y Pruebas Iniciales}
+
+\begin{itemize}
+    \item Descripción: Una vez completada la versión base de la plataforma, se ejecutaron pruebas técnicas para validar el funcionamiento individual de cada módulo.
+
+    \item Actividades:
+
+    Pruebas unitarias en el inicio de sesión, asignación de permisos y validaciones de formularios de préstamo.
+
+    Verificación de integridad referencial, migraciones y consultas en la base de datos MySQL.
+
+    Evaluación inicial del ciclo completo de solicitud, aprobación, entrega y devolución de equipos.
+
+    Identificación de detalles de interfaz, validaciones de cruce de horarios y ajustes de usabilidad para su posterior refinamiento.
+\end{itemize}
+
+\textbf{Etapa 2: Optimización y Corrección Continua mediante Scrum}
+
+Una vez consolidada la arquitectura base de **SIGA-UPTEX** mediante el enfoque en cascada, el equipo adoptó el marco ágil **Scrum** para trabajar de forma iterativa e incremental en la corrección de errores, el ajuste de validaciones y la integración de nuevas funcionalidades.
+
+\paragraph{Fases de Scrum Aplicadas}
+
+\paragraph{Planificación del Sprint (Sprint Planning)}
+
+\begin{itemize}
+    \item Descripción: Al inicio de cada iteración, el equipo se reunió para seleccionar las tareas prioritarias pendientes y definir el objetivo técnico del ciclo de trabajo.
+
+    \item Actividades:
+
+    Selección de elementos del backlog relacionados con mejoras en el control de inventario, alertas de estado y optimización de consultas.
+
+    Definición del objetivo del sprint (por ejemplo, automatizar las alertas de sanción o refinar los filtros del historial entre cuatrimestres).
+
+    Creación del backlog del sprint con la asignación de tareas específicas para backend, frontend y documentación.
+\end{itemize}
+
 \paragraph{Sprint}
+
 \begin{itemize}
-    \item Descripción:
-    Un sprint es un período de tiempo fijo (generalmente de 2 a 4 semanas) en el que se desarrolla un incremento funcional del sistema. Durante este tiempo, el equipo se centra en completar las tareas planificadas.
+    \item Descripción: Periodos cortos de trabajo fijo (de 1 a 2 semanas) enfocados en desarrollar y depurar incrementos funcionales de **SIGA-UPTEX**.
 
     \item Actividades:
 
-    Desarrollo de nuevas funcionalidades (p.ej., integración de OCR, clasificación automatizada, conversión de documentos).
+    Ajuste de reglas de validación en Laravel para evitar traslapes de horarios y reforzar el control de devoluciones tardías.
 
-    Realización de pruebas unitarias, de integración y funcionales para garantizar la calidad del software.
+    Implementación de mejoras en el panel de visualización de equipos disponibles, estados por color y seguimiento de reportes técnicos.
 
-    Documentación y revisión de código para asegurar que el incremento cumpla con la definición de terminado.
+    Ejecución de pruebas de integración dentro de los contenedores Docker y corrección de errores detectados.
 \end{itemize}
+
 \paragraph{Scrum Diario (Daily Scrum)}
+
 \begin{itemize}
-    \item  Descripción:
-    Una reunión breve de 15 minutos que se realiza cada día durante el sprint, en la que el equipo revisa el progreso, planifica el siguiente día y discute cualquier impedimento.
+    \item Descripción: Reuniones breves de seguimiento realizadas de manera constante durante cada sprint para sincronizar el avance del equipo y resolver bloqueos técnicos.
 
     \item Actividades:
 
-    Cada miembro responde a:
+    Revisión de los avances logrados en los módulos de préstamos, soporte técnico, base de datos e interfaz web.
 
-    ¿Qué hice ayer?
+    Identificación de impedimentos técnicos (como conflictos de ramas en GitHub, ajustes en migraciones de MySQL o configuración de contenedores).
 
-    ¿Qué haré hoy?
-
-    ¿Existe algún impedimento que esté afectando mi trabajo?
-
-    Ajuste rápido de las tareas y coordinación entre los miembros del equipo.
+    Reorganización rápida de tareas para mantener el ritmo de entrega.
 \end{itemize}
+
 \paragraph{Revisión del Sprint (Sprint Review)}
+
 \begin{itemize}
-    \item Descripción:
-    Al final de cada sprint, el equipo se reúne con los stakeholders para revisar el trabajo completado y demostrar el incremento del producto. Se recoge feedback y se ajusta el backlog del producto según las nuevas prioridades.
+    \item Descripción: Al finalizar cada sprint, el equipo evaluó el incremento funcional desarrollado realizando pruebas operativas para validar las mejoras implementadas.
 
     \item Actividades:
 
-    Demostración de las nuevas funcionalidades implementadas (por ejemplo, mostrar el proceso de digitalización y clasificación de documentos).
+    Demostración del flujo completo de solicitud en línea, autorización de préstamos mayores a diez equipos, registro de devolución y generación de alertas.
 
-    Recopilación de feedback de los usuarios y stakeholders.
+    Verificación de tiempos de respuesta y correcta actualización del inventario total.
 
-    Actualización del backlog del producto, incluyendo nuevas historias de usuario o cambios en las prioridades.
+    Actualización del backlog con nuevos ajustes detectados durante las pruebas funcionales.
 \end{itemize}
+
 \paragraph{Retrospectiva del Sprint (Sprint Retrospective)}
+
 \begin{itemize}
-    \item Descripción:
-    Después de la revisión del sprint, el equipo se reúne para analizar lo que funcionó bien y lo que se puede mejorar. Se desarrollan planes de acción para optimizar el proceso en el próximo sprint.
+    \item Descripción: Espacio de análisis interno al cierre de cada iteración para evaluar la forma de trabajo del equipo y optimizar el siguiente ciclo.
 
     \item Actividades:
 
-    Identificación de aspectos positivos y negativos del sprint.
+    Identificación de las prácticas técnicas que mejoraron la estabilidad del código y la integración mediante Git y GitHub.
 
-    Discusión sobre problemas, desafíos y obstáculos encontrados.
+    Análisis de los errores recurrentes durante las pruebas y definición de acciones preventivas.
 
-    Desarrollo de un plan de mejora continua para el próximo sprint.
+    Establecimiento de mejoras en la documentación técnica y sincronización del equipo para el siguiente sprint.
 \end{itemize}
-\paragraph{Roles en Scrum }
 
-\paragraph{Product Owner (Propietario del Producto) }
+\paragraph{Roles en Scrum}
+
+\paragraph{Product Owner (Andrea)}
+
 \begin{itemize}
     \item Responsabilidades:
 
-    Definir y gestionar el backlog del producto.
+    Definir y gestionar el backlog del producto de acuerdo con las necesidades operativas de **SIGA-UPTEX**.
 
-    Priorizar los elementos del backlog basándose en el valor para la organización.
+    Priorizar las funcionalidades y correcciones según su impacto en la gestión de préstamos y soporte técnico.
 
-    Asegurar que el equipo entienda los requisitos y objetivos del sistema de digitalización y clasificación.
+    Validar que cada incremento cumpla con los requisitos funcionales y de usabilidad establecidos.
 \end{itemize}
-\paragraph{Scrum Master}
+
+\paragraph{Scrum Master (Felipe)}
+
 \begin{itemize}
     \item Responsabilidades:
 
-    Facilitar las reuniones de Scrum (planificación, Daily Scrum, revisión y retrospectiva).
+    Coordinar las sesiones de planificación, seguimiento diario, revisión y retrospectiva de cada sprint.
 
-    Eliminar impedimentos que afecten al equipo.
+    Facilitar la resolución de bloqueos técnicos y conflictos en la integración del repositorio.
 
-    Guiar y ayudar al equipo a seguir las prácticas ágiles y mejorar continuamente.
+    Velar por el cumplimiento de las buenas prácticas ágiles y la comunicación continua del equipo.
+\end{itemize}
 
-    Equipo de Desarrollo
+\paragraph{Equipo de Desarrollo (Ivan Jonathan, Andrea y Felipe)}
 
+\begin{itemize}
     \item Responsabilidades:
 
-    Desarrollar y entregar incrementos funcionales del sistema.
+    Desarrollar, depurar e integrar los módulos de backend en Laravel, base de datos MySQL, contenedores Docker e interfaz web.
 
-    Autogestionarse y organizarse para cumplir con los objetivos del sprint.
+    Autogestionarse para cumplir con las tareas comprometidas dentro de cada sprint.
 
-    Colaborar efectivamente y comunicarse constantemente para garantizar la calidad del producto.
+    Ejecutar pruebas funcionales y documentar los cambios técnicos realizados en la plataforma.
 \end{itemize}
-\paragraph{Artefactos en Scrum }
 
-\paragraph{Backlog del Producto (Product Backlog) }
+\paragraph{Artefactos en Scrum}
+
+\paragraph{Backlog del Producto (Product Backlog)}
+
 \begin{itemize}
-    \item Descripción:
-    Una lista priorizada de todas las funcionalidades, mejoras y correcciones necesarias para el sistema.
+    \item Descripción: Lista dinámica y priorizada que concentra todas las mejoras, correcciones de errores y nuevas características identificadas para **SIGA-UPTEX**.
 
     \item Características:
 
-    Evoluciona continuamente a medida que se agregan nuevos requerimientos.
+    Se actualiza continuamente a partir de los resultados de las pruebas y revisiones de avance.
 
-    Contiene historias de usuario, tareas, y cambios basados en el feedback.
+    Contiene tareas técnicas específicas como validaciones de horarios, notificaciones de estado, historial de préstamos y control de garantías.
 \end{itemize}
-\paragraph{Backlog del Sprint (Sprint Backlog) }
+
+\paragraph{Backlog del Sprint (Sprint Backlog)}
 
 \begin{itemize}
-    \item Descripción:
-    La lista de tareas que el equipo se compromete a completar durante el sprint, seleccionadas del Product Backlog.
+    \item Descripción: Conjunto de tareas seleccionadas del Product Backlog que el equipo se compromete a completar durante el sprint en curso.
 
     \item Características:
 
-    Detallado y ajustable a diario durante el Daily Scrum.
+    Desglosa cada mejora en actividades técnicas concretas y medibles.
 
-    Permite visualizar el progreso y el trabajo pendiente.
+    Permite monitorear diariamente el progreso y las tareas pendientes antes del cierre de la iteración.
 \end{itemize}
-\paragraph{Incremento }
+
+\paragraph{Incremento}
+
 \begin{itemize}
-    \item Descripción:
-    La suma de todos los elementos del Product Backlog completados durante el sprint y los sprints anteriores, que deben estar en un estado utilizable y cumplir con la definición de terminado (Definition of Done).
+    \item Descripción: Versión funcional y probada de la plataforma que integra todas las mejoras y correcciones completadas en el sprint actual junto con las iteraciones anteriores.
 
     \item Características:
 
-    Funcional y listo para ser presentado a los stakeholders.
+    Totalmente operativo, libre de errores críticos y listo para su validación en escenarios reales de uso.
 
-    Representa un avance tangible hacia la visión final del producto.
-
-\end{itemize}
-\section{Metodologia XP.}
-La Figura 3.3 representa la metodología XP aplicada al desarrollo de un Sistema de Digitalización y Clasificación Documental. El proceso se estructura en fases de planificación, diseño, codificación, programación en pares, integración continua y revisión, permitiendo una mejora constante mediante retroalimentación y optimización. Además, se destacan actividades específicas como el desarrollo de módulos de escaneo, OCR y clasificación de documentos, así como la implementación de la interfaz gráfica y el almacenamiento de datos.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/Metodologia xp.png}
-    \caption{Metodologia XP.}
-    \label{fig: tipos de modelo}
-
-\end{figure}
-
-\textbf{Fases de la Metodología XP }
-
-
-
-\paragraph{1. Planeación (Planning Game) }
-
-\begin{itemize}
-    \item Descripción: En esta fase se definen los requerimientos del sistema en conjunto con los stakeholders. Se priorizan las funcionalidades según su importancia y complejidad.
-
-    \item Actividades:
-
-    Identificación de requerimientos del usuario.
-
-    Creación de historias de usuario para definir funcionalidades.
-
-    Estimación del tiempo y esfuerzo requerido por cada funcionalidad.
-
-    Priorización de tareas para el primer ciclo de desarrollo.
-
+    Representa un avance tangible hacia la versión final del sistema **SIGA-UPTEX**.
 \end{itemize}
 
-\paragraph{2. Diseño Simplicado (Simple Design) }
-
-\begin{itemize}
-    \item Descripción: Se enfoca en diseñar soluciones simples y funcionales que se puedan mejorar conforme avanza el desarrollo.
-
-    \item Actividades:
-
-    Creación de diagramas de arquitectura del sistema.
-
-    Definición de clases y estructuras de datos necesarias.
-
-    Diseño modular para facilitar cambios futuros.
-
-    Implementación de pruebas unitarias para cada módulo.
-
-\end{itemize}
-
-\paragraph{3. Desarrollo Iterativo con Pruebas (Test-Driven Development - TDD) }
-\begin{itemize}
-    \item Descripción: Se utiliza un enfoque de desarrollo guiado por pruebas (TDD), donde primero se escriben las pruebas antes del código funcional.
-
-    \item Actividades:
-
-    Creación de pruebas unitarias antes de implementar funcionalidades.
-
-    Desarrollo de código hasta que las pruebas se pasen exitosamente.
-
-    Refactorización del código para mejorar eficiencia y legibilidad.
-
-    Integración continua del código en el repositorio.
-\end{itemize}
-
-
-\paragraph{4. Programación en Pares (Pair Programming) }
-
-
-\begin{itemize}
-    \item Descripción: Dos desarrolladores trabajan juntos en una misma tarea: uno escribe el código mientras el otro revisa y sugiere mejoras.
-
-    \item Actividades:
-
-    Asignación de tareas en parejas para mejorar la calidad del código.
-
-    Revisión constante para detectar errores tempranos.
-
-    Alternancia de roles entre desarrolladores para mejorar la colaboración.
-
-\end{itemize}
-
-\paragraph{5. Integración Continua (Continuous Integration - CI) }
-
-\begin{itemize}
-    \item Descripción: El código desarrollado se integra con el sistema varias veces al día para evitar errores acumulativos.
-
-    \item Actividades:
-
-    Implementación de un sistema de control de versiones (Git).
-
-    Ejecución automática de pruebas al integrar código nuevo.
-
-    Resolución rápida de conflictos entre desarrolladores.
-
-\end{itemize}
-
-\paragraph{6. Revisión y Retroalimentación (Customer Feedback \& Iteration)}
-
-\begin{itemize}
-    \item Descripción: Al finalizar cada iteración, los usuarios prueban el sistema y brindan retroalimentación para realizar mejoras.
-
-    \item Actividades:
-
-    Presentación de las nuevas funcionalidades a los usuarios.
-
-    Recopilación de comentarios sobre el uso del sistema.
-
-    Ajustes y mejoras en función de la retroalimentación.
-
-    Planificación de nuevas iteraciones.
-\end{itemize}
 \section{Wireframes.}
 En la Figura 3.4, se da a conocer la creación de los wireframes del sistema, los cuales representan el diseño visual y la distribución de los elementos en la interfaz de usuario.
 \begin{figure}[H]
