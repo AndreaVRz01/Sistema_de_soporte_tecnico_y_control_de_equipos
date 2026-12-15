@@ -20,10 +20,10 @@ En los sistemas de circulación y préstamo de recursos, el ciclo de vida de una
 
 La trazabilidad se define como la capacidad de reconstruir el historial, la aplicación o la ubicación de un objeto mediante registros relacionados y ordenados temporalmente \cite{iso2015_9000}. En la gestión de préstamos, este principio permite vincular un activo con su solicitud, periodo de uso y responsables de autorización, entrega y recepción \cite{nist2018_18005}. La conservación de estos antecedentes ayuda a aclarar discrepancias y a documentar el estado del bien al finalizar la custodia:
 \begin{itemize}
-	\item Identificar el bien, el solicitante y las personas responsables de cada etapa.
-	\item Registrar las fechas y los cambios de estado del préstamo.
-	\item Documentar la recepción y las condiciones observadas.
-	\item Conservar los antecedentes de los bienes aunque dejen de estar disponibles para préstamo.
+    \item Identificar el bien, el solicitante y las personas responsables de cada etapa.
+    \item Registrar las fechas y los cambios de estado del préstamo.
+    \item Documentar la recepción y las condiciones observadas.
+    \item Conservar los antecedentes de los bienes aunque dejen de estar disponibles para préstamo.
 \end{itemize}
 
 \section{Mesa de ayuda, tickets técnicos y reportes de daño}
@@ -94,92 +94,79 @@ La selección de una metodología de desarrollo debe responder a la estabilidad 
 
 \section{Metodología en Cascada (Waterfall).}
 
-El modelo en cascada, también conocido como ciclo de vida clásico o secuencial, es un enfoque tradicional de ingeniería de software que estructura el desarrollo de un sistema en fases lineales y ordenadas \cite{pressman2010}. En esta metodología, cada etapa debe completarse y documentarse en su totalidad antes de avanzar a la siguiente, lo que permite establecer una base arquitectónica clara, reducir ambigüedades técnicas desde el inicio y mantener un control riguroso sobre los requerimientos del proyecto \cite{sommerville2011}.
+\textbf{2.8.1 Definición y fundamentos}
 
-Las fases principales que componen el desarrollo bajo el modelo en cascada son:
+El modelo en cascada, también conocido como ciclo de vida clásico o secuencial, es un enfoque tradicional de la ingeniería de software que estructura el desarrollo de un sistema en fases lineales, rígidas y ordenadas \cite{pressman2010}. Propuesto originalmente por Winston W. Royce en 1970, este modelo establece que el proceso de construcción debe fluir de manera descendente, de forma similar a una cascada, donde cada etapa genera entregables formales que sirven como entrada obligatoria para la siguiente fase \cite{sommerville2011}.
+
+En esta metodología, ninguna etapa puede iniciarse sin haber concluido, revisado y documentado en su totalidad la fase precedente. Esta característica resulta fundamental en proyectos institucionales donde se requiere una definición arquitectónica clara desde el comienzo, un control riguroso de los requerimientos operativos y un respaldo documental sólido antes de iniciar la codificación \cite{pressman2010}.
+
+\textbf{2.8.2 Fases del modelo en cascada}
+
+El ciclo de vida bajo el enfoque en cascada se compone de cinco etapas principales claramente delimitadas:
 
 \begin{itemize}
-	\item \textbf{Análisis de requerimientos:} Se recopilan, documentan y validan las necesidades funcionales y no funcionales del sistema junto con las reglas de negocio y el alcance operativo del software.
-	\item \textbf{Diseño del sistema:} Se define la arquitectura técnica, el modelo relacional de la base de datos, los flujos de información y los prototipos de interfaz de usuario antes de iniciar la programación.
-	\item \textbf{Implementación y codificación:} Se traduce el diseño arquitectónico a código fuente funcional utilizando las tecnologías y entornos definidos para el proyecto.
-	\item \textbf{Verificación y pruebas:} Se evalúa el funcionamiento individual e integrado de cada módulo para comprobar el cumplimiento de los requerimientos establecidos.
-	\item \textbf{Despliegue y mantenimiento:} Se libera la versión operativa del sistema en su entorno de ejecución y se atienden ajustes posteriores.
+    \item \textbf{Análisis y definición de requerimientos:} En esta primera fase se establecen los servicios, restricciones y objetivos del sistema mediante entrevistas y levantamiento de información con los usuarios finales y responsables del área. Los requerimientos funcionales y no funcionales se documentan de manera detallada para constituir la especificación formal del sistema \cite{sommerville2011}.
+
+    \item \textbf{Diseño del sistema y del software:} A partir de los requerimientos aprobados, se establece la arquitectura global del sistema, dividiendo las responsabilidades entre componentes de hardware y software. Durante esta etapa se diseña el esquema relacional de la base de datos, los diagramas de flujo y modelado UML, los protocolos de seguridad y los prototipos de interfaz de usuario antes de escribir código fuente.
+
+    \item \textbf{Implementación y pruebas unitarias:} El diseño técnico se traduce en un conjunto de programas o módulos funcionales utilizando los lenguajes de programación, frameworks y entornos de ejecución seleccionados. Cada unidad desarrollada se somete a pruebas individuales para verificar que cumpla con su especificación lógica.
+
+    \item \textbf{Integración y pruebas del sistema:} Los distintos módulos construidos se integran como un sistema completo y se someten a pruebas funcionales, de rendimiento y de seguridad para garantizar que la interacción entre componentes opere sin fallos y satisfaga todos los requerimientos planteados al inicio \cite{pressman2010}.
+
+    \item \textbf{Operación y mantenimiento:} Una vez validado, el sistema se despliega en su entorno de producción para su uso cotidiano. Esta fase suele ser la más prolongada del ciclo de vida, ya que contempla la corrección de errores no detectados previamente, la adaptación ante cambios en el entorno operativo y la incorporación de mejoras posteriores.
 \end{itemize}
 
-Este enfoque resulta especialmente adecuado en proyectos donde los requerimientos iniciales son estables y bien conocidos, aunque presenta poca flexibilidad cuando surgen cambios frecuentes durante la etapa de construcción \cite{pressman2010}.
+\textbf{2.8.3 Ventajas y limitaciones del enfoque secuencial}
 
+Entre las principales ventajas del modelo en cascada destacan la claridad en la planificación, la facilidad para medir el avance mediante hitos documentales concretos y la solidez estructural que aporta al diseño de bases de datos y arquitectura base. No obstante, su principal limitación radica en su baja tolerancia al cambio durante las etapas intermedias: cuando surgen nuevos requerimientos o ajustes operativos una vez iniciada la implementación, retroceder a fases anteriores resulta costoso en tiempo y esfuerzo \cite{sommerville2011}.
 
 \section{Metodología SCRUM.}
 
-Scrum es un marco de trabajo ágil, iterativo e incremental diseñado para gestionar el desarrollo de proyectos complejos mediante entregas frecuentes de valor y adaptación continua al cambio \cite{schwaber2020_scrum}. A diferencia de los modelos estrictamente secuenciales, Scrum divide el trabajo en ciclos cortos de duración fija denominados \textit{Sprints}, permitiendo inspeccionar el avance del producto al cierre de cada iteración, corregir errores de manera temprana e incorporar mejoras de forma progresiva.
+\textbf{2.9.1 Definición y pilares de Scrum}
 
-El funcionamiento de Scrum se sustenta en tres pilares fundamentales —transparencia, inspección y adaptación— y se organiza a través de roles, eventos y artefactos específicos \cite{schwaber2020_scrum}:
+Scrum es un marco de trabajo ágil, ligero, iterativo e incremental diseñado para ayudar a personas, equipos y organizaciones a generar valor a través de soluciones adaptativas para problemas complejos \cite{schwaber2020scrum}. A diferencia de los modelos estrictamente secuenciales, Scrum reconoce que en el desarrollo de software moderno los requerimientos y las condiciones técnicas evolucionan constantemente, por lo que propone ciclos cortos de trabajo y retroalimentación continua con los usuarios.
 
-\begin{itemize}
-	\item \textbf{Roles:} El \textit{Product Owner} define y prioriza los requerimientos en la lista del producto; el \textit{Scrum Master} facilita la aplicación del marco ágil y elimina impedimentos técnicos; y el \textit{Equipo de Desarrollo} se autogestiona para construir, probar e integrar los incrementos funcionales.
-	\item \textbf{Eventos:} Cada ciclo contempla la Planificación del Sprint (\textit{Sprint Planning}), el seguimiento diario (\textit{Daily Scrum}), la Revisión del Sprint (\textit{Sprint Review}) para validar el incremento construido y la Retrospectiva del Sprint (\textit{Sprint Retrospective}) para optimizar el proceso de trabajo del equipo.
-	\item \textbf{Artefactos:} El trabajo se gestiona mediante el \textit{Product Backlog} (lista priorizada de funcionalidades y mejoras), el \textit{Sprint Backlog} (tareas comprometidas para la iteración actual) y el \textit{Incremento} (versión funcional y probada del software al finalizar cada sprint).
-\end{itemize}
+El funcionamiento de Scrum se fundamenta en el empirismo y el pensamiento esbelto (\textit{lean thinking}), sustentándose en tres pilares esenciales: \textbf{transparencia} (el proceso y el trabajo emergente deben ser visibles tanto para quienes realizan el trabajo como para quienes lo reciben), \textbf{inspección} (los artefactos y el progreso hacia los objetivos deben revisarse con frecuencia para detectar desviaciones indeseadas) y \textbf{adaptación} (si algún aspecto del proceso se desvía de los límites aceptables, el ajuste debe realizarse cuanto antes para minimizar impactos mayores) \cite{schwaber2020scrum}.
 
-La integración del modelo en Cascada con el marco ágil Scrum da lugar a un enfoque híbrido que aprovecha la solidez estructural y documental del desarrollo secuencial en las etapas iniciales, combinándola con la rapidez de respuesta, depuración continua y flexibilidad iterativa de Scrum durante la refinación del sistema.
+\textbf{2.9.2 Roles del Equipo Scrum}
 
-\section{Metodología SCRUM}
-
-Scrum es una metodología para la gestión de proyectos complejos en los que se necesita obtener un resultado rápido en entornos muy cambiantes.\cite{imagina_scrum2024} Desarrollo de software, productos o ingeniería, también puedes aprovechar las ventajas de la metodología Scrum. Se trata de una de las metodologías de gestión de proyectos más modernas junto con Agile y el modelo Canvas. Scrum es un marco de trabajo ágil a través del cual las personas pueden abordar problemas complejos adaptativos a la vez que se entregan productos de forma eficiente y creativa con el máximo valor. Así, Scrum es una metodología que ayuda a los equipos a colaborar y realizar un trabajo de alto impacto. La metodología Scrum proporciona un plan de valores, roles y pautas para ayudar a tu equipo a concentrarse en la iteración y la mejora continua en proyectos complejos. Por otra parte, deberás saber que en Scrum se trabaja con equipos pequeños multidisciplinares en ciclos iterativos centrados en el cliente y se crea un producto de forma incremental.
-
-
-\textbf{2.9.1 Como funciona SCRUM}
-
-La metodología Scrum se basa, como veíamos anteriormente, en tres pilares: los eventos, los roles y los artefactos. Además, en la metodología Scrum se trabaja en sprints de una duración determinada que suele fijarse entre una semana y un mes. ¿Y por qué los sprints no pueden durar más de un mes? El motivo es porque si aumenta este período también aumenta el riesgo de que tanto los requerimientos de lo que estamos desarrollando como el contexto cambien. Al final de cada sprint se genera un incremento que se suma al resto de producto desarrollado.
-
-\textbf{2.9.2 Eventos típicos de la metodología Scrum}
-
-
-\paragraph{1. Organiza tu trabajo pendiente.} Para comenzar un sprint de Scrum, el líder del equipo (también conocido como Scrum Master) identificará qué trabajo extraer de la lista de tareas pendientes, es decir, el trabajo que debe realizarse. Para llevar a cabo el mejor sprint de Scrum posible, asegúrate de que el trabajo pendiente para el producto esté claramente documentado en un solo lugar.
-
-\paragraph{2. Sprint Planning. Realiza una sesión de planificación del sprint.} Antes de que puedas comenzar el sprint de Scrum, necesitas saber en qué te enfocarás. Durante tu sesión de planificación del sprint, evaluarás en qué parte del trabajo pendiente se centrará tu equipo durante este sprint de Scrum específico.
-
-
-
-\paragraph{3. Comienza tu sprint de Scrum.} Por lo general, un sprint dura dos semanas, aunque puedes tener sprints más cortos o largos dependiendo de lo que funcione mejor para tu equipo.
-
-
-
-\paragraph{4. Daily Stand Up: Organiza reuniones diarias de actualización de Scrum.} La Daily Stand Up es una reunión diaria para el equipo de desarrollo durante 15 minutos. Las reuniones de actualización diarias son tu oportunidad para informar con respecto al trabajo que se está realizando e identificar cualquier obstáculo inesperado que haya surgido. El objetivo fundamental de estas reuniones son planificar el trabajo de las siguientes horas e inspeccionar el avance del trabajo.
-
-\textbf{2.9.3 Artefactos Scrum}
-
-Los artefactos Scrum son herramientas imprescindibles de lo que es Scrum. En Scrum, un artefacto es algo que creas, como una herramienta para resolver un problema. Existen tres artefactos que definen qué es Scrum: la pila de producto o product backlog, la pila de sprint o sprint backlog y el incremento del producto.
-
-\textbf{2.9.4 Roles de Scrum}
-
-Al estudiar qué es Scrum es necesario comprender bien cuáles son los roles principales que la metodología Scrum identifica ya que éstos son claves a la hora de poner en práctica este proceso ágil:
+Dentro de este marco de trabajo no existen jerarquías tradicionales, sino tres responsabilidades claramente definidas dentro de un equipo multidisciplinario y autogestionado:
 
 \begin{itemize}
-	\item Scrum Master
-	      El Scrum Master es la persona que dirige los distintos eventos de Scrum. Considéralo el gerente del proyecto y facilitador de Scrum. El Scrum Master debe promover las reuniones diarias de actualización y organizar las reuniones de planificación, revisión y análisis retrospectivo del sprint.
-	\item Equipo Scrum
+    \item \textbf{Product Owner (Propietario del Producto):} Es el responsable de maximizar el valor del producto resultante del trabajo del equipo. Entre sus funciones principales se encuentra gestionar eficazmente el \textit{Product Backlog}, expresando claramente los elementos de trabajo, ordenándolos según su prioridad operativa y asegurando que todo el equipo comprenda el alcance de cada funcionalidad \cite{schwaber2020scrum}.
+
+    \item \textbf{Scrum Master:} Es el encargado de establecer Scrum tal como se define en la guía oficial, ayudando a que todos los involucrados comprendan su teoría y práctica. Actúa como líder facilitador que elimina impedimentos técnicos u organizacionales, fomenta la mejora continua y vela por la correcta ejecución de los eventos del marco ágil.
+
+    \item \textbf{Developers (Equipo de Desarrollo):} Son los profesionales encargados de crear cualquier aspecto de un incremento utilizable en cada iteración. Se autoorganizan para decidir cómo transformar los elementos del \textit{Product Backlog} en funcionalidades probadas, manteniendo altos estándares de calidad técnica y responsabilidad compartida.
 \end{itemize}
 
-El equipo de Scrum son todos los que están trabajando en el sprint. Los miembros del equipo deben auto-organizarse y ser colaborativos para lograr el objetivo de Scrum de mejora continua.
+\textbf{2.9.3 Eventos de Scrum}
 
-\textbf{2.9.5 Principios de la metodología Scrum}
+Scrum estructura el trabajo en iteraciones de duración fija denominadas \textit{Sprints} (con una duración máxima de un mes, habitualmente de una a dos semanas), dentro de los cuales se llevan a cabo cuatro eventos formales diseñados para habilitar la inspección y adaptación periódica:
 
 \begin{itemize}
-	\item Existen seis principios de Scrum que ayudan a definir qué es Scrum y a aplicar la metodología Scrum para aprovechar sus beneficios. Son los siguientes:
+    \item \textbf{Sprint Planning (Planificación del Sprint):} Evento con el que inicia cada iteración, donde todo el equipo colabora para definir el objetivo del Sprint, seleccionar los elementos prioritarios del \textit{Product Backlog} que se abordarán y trazar el plan técnico para construirlos \cite{schwaber2020scrum}.
 
-	\item Control sobre el proceso empírico. Los equipos Scrum creen en la transparencia, la inspección y la adaptación.
+    \item \textbf{Daily Scrum (Reunión Diaria):} Encuentro breve de 15 minutos realizado cada día por los desarrolladores para inspeccionar el progreso hacia el objetivo del Sprint, sincronizar actividades para las siguientes 24 horas e identificar posibles bloqueos técnicos.
 
-	\item Autoorganización. Aunque tu equipo Scrum tendrá roles y reglas, cada miembro Scrum está facultado para asumir la responsabilidad de sus tareas y su trabajo. En Scrum se cree que la responsabilidad compartida produce equipos más creativos y dinámicos.
+    \item \textbf{Sprint Review (Revisión del Sprint):} Sesión realizada al cierre de la iteración en la que el equipo presenta el incremento funcional construido a los interesados, recabando retroalimentación directa para ajustar las prioridades futuras del producto.
 
-	\item Colaboración. Tu equipo obtendrá los mejores resultados si trabaja en conjunto durante y después del sprint de Scrum.
-
-	\item Priorización basada en valores. El objetivo del sprint de Scrum es ofrecer el mayor valor comercial. Para hacer eso, debes dar prioridad a tu trabajo desde el inicio del proceso Scrum.
-
-	\item Duración limitada (timeboxing). El proceso Scrum tiene varias actividades basadas en el tiempo, como el sprint en sí, las reuniones diarias de actualización y el análisis retrospectivo. Debido a que Scrum se basa en la creencia de la mejora continua, es importante establecer una duración limitada para el trabajo para pasar a la siguiente tarea y mejorar el trabajo futuro.
-
-	\item Desarrollo iterativo. En Scrum, tu primer producto no será perfecto. Pero al construir de manera iterativa, tu equipo podrá adaptarse mejor a las necesidades del cliente y modificar el producto y sus resultados en función de la priorización basada en el valor.
+    \item \textbf{Sprint Retrospective (Retrospectiva del Sprint):} Evento final del ciclo cuyo propósito es planificar formas de aumentar la calidad y eficacia del equipo, analizando qué funcionó bien durante el Sprint, qué problemas surgieron y cómo se resolvieron \cite{schwaber2020scrum}.
 \end{itemize}
+
+\textbf{2.9.4 Artefactos y enfoque híbrido (Cascada -- Scrum)}
+
+Los artefactos de Scrum representan trabajo o valor y están diseñados para maximizar la transparencia de la información clave:
+
+\begin{itemize}
+    \item \textbf{Product Backlog (Pila del Producto):} Es una lista emergente y ordenada de todo lo que se necesita para mejorar el producto, constituyendo la única fuente de trabajo realizada por el Equipo Scrum. Su compromiso asociado es el \textit{Objetivo del Producto}.
+
+    \item \textbf{Sprint Backlog (Pila del Sprint):} Se compone del objetivo del Sprint (el porqué), el conjunto de elementos seleccionados para la iteración (el qué) y un plan accionable para entregar el incremento (el cómo). Su compromiso es el \textit{Objetivo del Sprint}.
+
+    \item \textbf{Incremento:} Es un peldaño concreto hacia el objetivo del producto. Cada incremento se suma a todos los incrementos anteriores y se verifica exhaustivamente para asegurar que funcione en conjunto y cumpla con la \textit{Definición de Terminado} (\textit{Definition of Done}) \cite{schwaber2020scrum}.
+\end{itemize}
+
+La integración del modelo en Cascada con el marco ágil Scrum da lugar a una metodología híbrida que aprovecha las fortalezas de ambos paradigmas. Mientras que el enfoque en cascada garantiza una base sólida en las etapas iniciales de análisis, especificación de requerimientos, diseño relacional de la base de datos y documentación formal del sistema, la incorporación de Scrum permite ejecutar la construcción iterativa, corregir errores de forma temprana, realizar pruebas continuas y adaptar las funcionalidades a las necesidades reales de los usuarios sin comprometer la estabilidad arquitectónica del proyecto.
 
 \section{Tecnologías de desarrollo e infraestructura}
 

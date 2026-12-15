@@ -1,46 +1,36 @@
 \chapter{Desarrollo}
-\section{ Diagrama de Bloques.}
-E n la imagen 3.1 se observa el diagrama de bloques, representa el sistema de digitalización y clasificación de documentos. Se divide en componentes de hardware (en verde) y software (en azul), mostrando el flujo de procesamiento de documentos desde su captura hasta su almacenamiento.
+
+\section{Diagrama de Bloques.}
+
+En la Figura \ref{fig:diagrama_bloques} se observa el diagrama de bloques general del Sistema de Soporte Técnico y Control de Equipos (\textbf{SIGA-UPTEX}). La arquitectura se divide en componentes de infraestructura y hardware (en verde) y módulos de software (en azul), ilustrando el flujo de operación desde la solicitud del usuario hasta el procesamiento lógico y el almacenamiento persistente de la información.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/Diagrma de bloques.png}
-    \caption{Diagrama de bloques.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth, height=8cm, keepaspectratio]{imagenes/diagrama de bloques}
+    \caption{Diagrama de bloques de la arquitectura de SIGA-UPTEX.}
+    \label{fig:diagrama_bloques}
 \end{figure}
 
 \paragraph{Descripción de los Bloques}
 
 \begin{itemize}
-    \item Escáner / Cámara (Hardware - Verde)
+    \item \textbf{Dispositivos Cliente (Hardware - Verde):}
+    Equipos de cómputo o dispositivos móviles con acceso a navegador web desde los cuales los estudiantes, docentes, técnicos y administradores interactúan con el sistema.
 
+    \item \textbf{Interfaz Web / Frontend (Software - Azul):}
+    Capa de presentación desarrollada con Blade, Tailwind CSS y JavaScript que proporciona formularios responsivos y paneles diferenciados según el rol del usuario para consultar el catálogo, solicitar préstamos o reportar fallas.
 
-    Captura imágenes o documentos físicos y los envía a la PC para su procesamiento.
+    \item \textbf{Servidor Web y Contenedores Docker (Infraestructura - Verde):}
+    Entorno virtualizado compuesto por Nginx como servidor web y proxy inverso, encargado de recibir las solicitudes HTTP de los clientes y canalizarlas de forma segura hacia la aplicación.
 
-    \item PC (Hardware - Verde)
+    \item \textbf{Núcleo Backend en Laravel (Software - Azul):}
+    Motor lógico desarrollado en PHP y Laravel que controla la autenticación, el inventario de activos, la validación de horarios de préstamo, las aprobaciones de solicitudes mayores a diez equipos, el seguimiento de tickets de soporte y el bloqueo automático al acumular cuatro amonestaciones.
 
-    Actúa como el centro de procesamiento, conectando los módulos de digitalización, clasificación, almacenamiento y sincronización.
+    \item \textbf{Base de Datos Relacional (Software - Azul):}
+    Sistema gestor de base de datos (MySQL / PostgreSQL) conectado mediante Eloquent ORM, encargado de estructurar y mantener la integridad de los registros de usuarios, equipos, préstamos, reportes técnicos y bitácoras de auditoría.
 
-    \item OCR (Reconocimiento Óptico de Caracteres) (Software - Azul)
-
-    Convierte los documentos escaneados en texto digital para facilitar su análisis y clasificación.
-
-    \item Clasificador de Documentos (Software - Azul)
-
-    Analiza el texto extraído y lo clasifica en categorías como INE, CURP, Actas de Nacimiento, Documentos Académicos, etc.
-
-    \item Interfaz Gráfica (GUI) (Software - Azul)
-
-    Permite a los usuarios visualizar, buscar y gestionar los documentos digitalizados.
-
-    \item Almacenamiento (Hardware - Verde)
-
-    Guarda los documentos organizados por generación (2019-2024) y categoría.
-
-    \item Almacenamiento y Respaldo en Servidor (Hardware - Verde)
-
-    Resguarda los archivos del sistema y copias de seguridad de la base de datos, asegurando su disponibilidad y seguridad.
+    \item \textbf{Almacenamiento y Respaldo en Servidor (Hardware - Verde):}
+    Volúmenes persistentes encargados de resguardar los archivos del sistema, evidencias digitales y copias de seguridad de la base de datos para garantizar la disponibilidad y recuperación de la información.
 \end{itemize}
 
 \section{Metodología en Cascada (Waterfall).}
