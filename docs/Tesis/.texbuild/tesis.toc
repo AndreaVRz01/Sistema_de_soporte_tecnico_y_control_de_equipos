@@ -7,7 +7,7 @@
 \contentsline {section}{\numberline {1.3}Justificación}{2}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Alcance y Limitaciones}{3}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Estado del Arte}{4}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Resumen del Estado del Arte}{8}{section.1.6}%
+\contentsline {section}{\numberline {1.6}Resumen del Estado del Arte}{9}{section.1.6}%
 \contentsline {section}{\numberline {1.7}Planteamiento del Problema}{9}{section.1.7}%
 \contentsline {chapter}{\numberline {2}Marco Teórico}{11}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Gestión de inventario y activos tecnológicos}{11}{section.2.1}%
@@ -28,48 +28,48 @@
 \contentsline {paragraph}{2. Diseño del Sistema y Base de Datos}{33}{section*.13}%
 \contentsline {paragraph}{3. Implementación y Codificación Base}{34}{section*.14}%
 \contentsline {paragraph}{4. Verificación y Pruebas Iniciales}{34}{section*.15}%
-\contentsline {section}{\numberline {3.3}Metodología SCRUM.}{35}{section.3.3}%
+\contentsline {section}{\numberline {3.3}Metodología SCRUM.}{34}{section.3.3}%
 \contentsline {paragraph}{Fases de Scrum}{35}{section*.17}%
 \contentsline {paragraph}{Planificación del Sprint (Sprint Planning)}{35}{section*.18}%
-\contentsline {paragraph}{Sprint}{36}{section*.19}%
+\contentsline {paragraph}{Sprint}{35}{section*.19}%
 \contentsline {paragraph}{Scrum Diario (Daily Scrum)}{36}{section*.20}%
-\contentsline {paragraph}{Revisión del Sprint (Sprint Review)}{37}{section*.21}%
-\contentsline {paragraph}{Retrospectiva del Sprint (Sprint Retrospective)}{37}{section*.22}%
-\contentsline {paragraph}{Roles en Scrum}{38}{section*.23}%
-\contentsline {paragraph}{Product Owner (Propietario del Producto)}{38}{section*.24}%
-\contentsline {paragraph}{Scrum Master}{38}{section*.25}%
-\contentsline {paragraph}{Equipo de Desarrollo}{38}{section*.26}%
-\contentsline {paragraph}{Artefactos en Scrum}{38}{section*.27}%
-\contentsline {paragraph}{Backlog del Producto (Product Backlog)}{39}{section*.28}%
-\contentsline {paragraph}{Backlog del Sprint (Sprint Backlog)}{39}{section*.29}%
-\contentsline {paragraph}{Incremento}{39}{section*.30}%
-\contentsline {section}{\numberline {3.4}Mockups.}{40}{section.3.4}%
-\contentsline {paragraph}{Pantalla de Inicio de Sesión (Login)}{40}{section*.32}%
-\contentsline {paragraph}{Pantalla de Registro de Usuarios}{40}{section*.33}%
-\contentsline {paragraph}{Pantalla Principal del Sistema }{41}{section*.34}%
-\contentsline {section}{\numberline {3.5} Diagrama UML.}{41}{section.3.5}%
-\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{42}{section*.36}%
-\contentsline {paragraph}{1. Tabla usuarios}{42}{section*.37}%
-\contentsline {paragraph}{2. Tabla documentos }{42}{section*.38}%
-\contentsline {section}{\numberline {3.6} Diagrama Relacional.}{43}{section.3.6}%
-\contentsline {section}{\numberline {3.7} Diccionario de datos .}{44}{section.3.7}%
-\contentsline {section}{\numberline {3.8} Diagrama de Flujo.}{45}{section.3.8}%
-\contentsline {section}{\numberline {3.9} Diagrama de Navegación.}{46}{section.3.9}%
-\contentsline {section}{\numberline {3.10} Diseño.}{48}{section.3.10}%
-\contentsline {chapter}{\numberline {4}Resultados}{50}{chapter.4}%
-\contentsline {paragraph}{1. Documentación Oficial }{50}{section*.46}%
-\contentsline {paragraph}{2. Marco Legal y Normativo}{50}{section*.47}%
-\contentsline {paragraph}{3.1 Croquis y Bocetos }{50}{section*.48}%
-\contentsline {paragraph}{3.2 Proceso Constructivo }{51}{section*.49}%
-\contentsline {paragraph}{5. Catálogo de Planos y Esquemáticos }{51}{section*.50}%
-\contentsline {paragraph}{6. Memoria Fotográfica del Proyecto}{51}{section*.51}%
-\contentsline {paragraph}{7. Otros Documentos Relevantes }{51}{section*.52}%
-\contentsline {chapter}{\numberline {5}Conclusiones}{53}{chapter.5}%
-\contentsline {section}{\numberline {5.1} Conclusiones y recomendaciones}{53}{section.5.1}%
-\contentsline {paragraph}{Recomendaciones}{53}{section*.53}%
-\contentsline {section}{\numberline {5.2}Trabajo a futuro}{54}{section.5.2}%
-\contentsline {chapter}{\numberline {6}Anexos}{55}{chapter.6}%
-\contentsline {paragraph}{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }{55}{section*.55}%
-\contentsline {paragraph}{OCR para extracción de texto manteniendo privacidad.\blx@tocontentsinit {0}\cite {ocrcomparativa2025} }{56}{section*.56}%
-\contentsline {paragraph}{Cifrado AES para proteger la información sensible.}{56}{section*.57}%
-\contentsline {paragraph}{Filtro por Palabra Clave en Título o Contenido }{56}{section*.58}%
+\contentsline {paragraph}{Revisión del Sprint (Sprint Review)}{36}{section*.21}%
+\contentsline {paragraph}{Retrospectiva del Sprint (Sprint Retrospective)}{36}{section*.22}%
+\contentsline {paragraph}{Roles en Scrum}{37}{section*.23}%
+\contentsline {paragraph}{Product Owner (Propietario del Producto)}{37}{section*.24}%
+\contentsline {paragraph}{Scrum Master}{37}{section*.25}%
+\contentsline {paragraph}{Equipo de Desarrollo}{37}{section*.26}%
+\contentsline {paragraph}{Artefactos en Scrum}{37}{section*.27}%
+\contentsline {paragraph}{Backlog del Producto (Product Backlog)}{38}{section*.28}%
+\contentsline {paragraph}{Backlog del Sprint (Sprint Backlog)}{38}{section*.29}%
+\contentsline {paragraph}{Incremento}{38}{section*.30}%
+\contentsline {section}{\numberline {3.4}Mockups.}{38}{section.3.4}%
+\contentsline {paragraph}{Pantalla de Inicio de Sesión (Login)}{39}{section*.32}%
+\contentsline {paragraph}{Pantalla de Registro de Usuarios}{39}{section*.33}%
+\contentsline {paragraph}{Pantalla Principal del Sistema }{40}{section*.34}%
+\contentsline {section}{\numberline {3.5} Diagrama UML.}{40}{section.3.5}%
+\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{40}{section*.36}%
+\contentsline {paragraph}{1. Tabla usuarios}{41}{section*.37}%
+\contentsline {paragraph}{2. Tabla documentos }{41}{section*.38}%
+\contentsline {section}{\numberline {3.6} Diagrama Relacional.}{41}{section.3.6}%
+\contentsline {section}{\numberline {3.7} Diccionario de datos .}{43}{section.3.7}%
+\contentsline {section}{\numberline {3.8} Diagrama de Flujo.}{44}{section.3.8}%
+\contentsline {section}{\numberline {3.9} Diagrama de Navegación.}{45}{section.3.9}%
+\contentsline {section}{\numberline {3.10} Diseño.}{47}{section.3.10}%
+\contentsline {chapter}{\numberline {4}Resultados}{49}{chapter.4}%
+\contentsline {paragraph}{1. Documentación Oficial }{49}{section*.46}%
+\contentsline {paragraph}{2. Marco Legal y Normativo}{49}{section*.47}%
+\contentsline {paragraph}{3.1 Croquis y Bocetos }{49}{section*.48}%
+\contentsline {paragraph}{3.2 Proceso Constructivo }{50}{section*.49}%
+\contentsline {paragraph}{5. Catálogo de Planos y Esquemáticos }{50}{section*.50}%
+\contentsline {paragraph}{6. Memoria Fotográfica del Proyecto}{50}{section*.51}%
+\contentsline {paragraph}{7. Otros Documentos Relevantes }{50}{section*.52}%
+\contentsline {chapter}{\numberline {5}Conclusiones}{52}{chapter.5}%
+\contentsline {section}{\numberline {5.1} Conclusiones y recomendaciones}{52}{section.5.1}%
+\contentsline {paragraph}{Recomendaciones}{52}{section*.53}%
+\contentsline {section}{\numberline {5.2}Trabajo a futuro}{53}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Anexos}{54}{chapter.6}%
+\contentsline {paragraph}{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }{54}{section*.55}%
+\contentsline {paragraph}{OCR para extracción de texto manteniendo privacidad.\blx@tocontentsinit {0}\cite {ocrcomparativa2025} }{55}{section*.56}%
+\contentsline {paragraph}{Cifrado AES para proteger la información sensible.}{55}{section*.57}%
+\contentsline {paragraph}{Filtro por Palabra Clave en Título o Contenido }{55}{section*.58}%
