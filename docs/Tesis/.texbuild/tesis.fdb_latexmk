@@ -1,24 +1,24 @@
 # Fdb version 4
-["biber .texbuild/tesis"] 1797385624.51101 ".texbuild/tesis.bcf" ".texbuild/tesis.bbl" ".texbuild/tesis" 1797385659.85992 0
-  ".texbuild/tesis.bcf" 1797385659.1597 114271 64d4631994d1828540139e357781e092 "pdflatex"
+["biber .texbuild/tesis"] 1797385624.51101 ".texbuild/tesis.bcf" ".texbuild/tesis.bbl" ".texbuild/tesis" 1797386335.27472 0
+  ".texbuild/tesis.bcf" 1797386334.71763 114271 64d4631994d1828540139e357781e092 "pdflatex"
   "Referencias.bib" 1797385624.15149 37455 ea48c2c47509f9bf724eb848afeda0b8 ""
   (generated)
   ".texbuild/tesis.bbl"
   ".texbuild/tesis.blg"
   (rewritten before read)
-["pdflatex"] 1797385649.28845 "tesis.tex" ".texbuild/tesis.pdf" "tesis" 1797385659.86084 0
-  ".texbuild/capitulos/capitulo1.aux" 1797385653.94267 6623 38412c8297ded2c8c928580c22a254d2 "pdflatex"
-  ".texbuild/capitulos/capitulo2.aux" 1797385655.95968 6177 c197910941f9359b95b2bd7e8e4aeb16 "pdflatex"
-  ".texbuild/capitulos/capitulo3.aux" 1797385657.34169 11280 f5c8909341ae6c5d4ca339e08105e724 "pdflatex"
-  ".texbuild/capitulos/capitulo4.aux" 1797385657.38069 5527 a19befd34a2d4bdc8498b5f3c8756f9c "pdflatex"
-  ".texbuild/capitulos/capitulo5.aux" 1797385658.56969 7012 b057ca8de9926772e0f1d787e7d71d51 "pdflatex"
-  ".texbuild/tesis.aux" 1797385659.1037 11253 674591252937a05302d0f69a768aab2b "pdflatex"
+["pdflatex"] 1797386324.65309 "tesis.tex" ".texbuild/tesis.pdf" "tesis" 1797386335.27552 0
+  ".texbuild/capitulos/capitulo1.aux" 1797386329.06467 6623 d56774d315881fdf7e1e456020f987df "pdflatex"
+  ".texbuild/capitulos/capitulo2.aux" 1797386331.43165 6177 a765a45c40becb16056798a6f83d0615 "pdflatex"
+  ".texbuild/capitulos/capitulo3.aux" 1797386333.05727 11280 5c3a49a335db0310fb7006cbeaaec420 "pdflatex"
+  ".texbuild/capitulos/capitulo4.aux" 1797386333.11807 5527 8776ac00ae2de54ecb3dd1a298901a63 "pdflatex"
+  ".texbuild/capitulos/capitulo5.aux" 1797386334.18514 7012 bfd986940b41efa472ab943840d8528b "pdflatex"
+  ".texbuild/tesis.aux" 1797386334.64663 11253 2ee0bbdf187a0eac9da97050611d1f0e "pdflatex"
   ".texbuild/tesis.bbl" 1797385628.70848 47667 51e6f54fb2360bbdf6542ae26345c872 "biber .texbuild/tesis"
-  ".texbuild/tesis.lof" 1797385659.1627 2031 5134c2a586224d84ee60b349404be85f "pdflatex"
-  ".texbuild/tesis.lot" 1797385659.1627 376 a8db5c91497e721aa63ceee739ce8430 "pdflatex"
-  ".texbuild/tesis.out" 1797385659.1547 6694 4d204319232745e73689e3c5b39871d2 "pdflatex"
-  ".texbuild/tesis.run.xml" 1797385659.1627 2313 2ea69cd1793f75cb23a1d9216acaf29d "pdflatex"
-  ".texbuild/tesis.toc" 1797385659.1627 6041 a384e04c7c150c049c375b35661380b4 "pdflatex"
+  ".texbuild/tesis.lof" 1797386334.72104 2031 52c990617e2b5cacae80f793fc014d05 "pdflatex"
+  ".texbuild/tesis.lot" 1797386334.72104 376 1aab44ea590eb1575abe798c65b07e56 "pdflatex"
+  ".texbuild/tesis.out" 1797386334.71363 6694 4d204319232745e73689e3c5b39871d2 "pdflatex"
+  ".texbuild/tesis.run.xml" 1797386334.72104 2313 2ea69cd1793f75cb23a1d9216acaf29d "pdflatex"
+  ".texbuild/tesis.toc" 1797386334.72104 6041 1b7b2e32b813ef00627897066ee26b83 "pdflatex"
   "/etc/texmf/web2c/texmf.cnf" 1793733504.60203 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbi1200.tfm" 1136768653 3072 ccae1a240ab272417e4399fe942df546 ""
@@ -193,7 +193,7 @@
   "capitulos/_autorizacion.tex" 1797384140.69365 433 dece3ac03802b9acec0d76eba6d86cba ""
   "capitulos/_resumen.tex" 1797384140.69365 1247 b21095a61439b2c97233b3326026e564 ""
   "capitulos/_resumen2.tex" 1797384140.69365 1015 b328a62d4d6a48070319a14a695461bb ""
-  "capitulos/capitulo1.tex" 1797384998.4306 19119 f68b2070f6d7a3bca51e39ae25384f6b ""
+  "capitulos/capitulo1.tex" 1797386309.78178 19031 26754e68121a3fba4b40be934d815ffc ""
   "capitulos/capitulo2.tex" 1797384140.69365 47082 21125a6ebb82deefda223a1e1598958c ""
   "capitulos/capitulo3.tex" 1797384140.69365 22253 748de891917923431ed16936dd00bb1c ""
   "capitulos/capitulo4.tex" 1797384140.69365 3209 f36d6deae090c405821817b51267c17f ""
