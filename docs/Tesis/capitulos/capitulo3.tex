@@ -434,95 +434,82 @@ La tabla Documentos maneja rutas de almacenamiento para imágenes y PDFs, lo que
 
 Se implementa tecnología OCR para extraer texto de documentos digitalizados.
 
-\section{ Diagrama de Flujo.}
-El diagrama de flujo presentado en la figura 3.9 representa el funcionamiento del sistema de digitalización y clasificación de documentos, desde el inicio de sesión hasta la gestión de documentos en la base de datos.
+\section{Diagrama de Flujo.}
+El diagrama de flujo presentado en la figura 3.9 representa el funcionamiento del Sistema Integral de Gestión de Activos (SIGA-UPTEX), desde el inicio de la solicitud hasta el cierre del ciclo de préstamo en la base de datos.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/flujo.png}
-    \caption{Diagrama flujo.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/44d06117-fc8c-4698-81bb-e8436e05e358}
+    \caption{Diagrama de flujo: Ciclo de vida de préstamos.}
+    \label{fig: diagrama_flujo}
 \end{figure}
 
+\textbf{Solicitud y Validación}
 
-\textbf{Inicio de Sesión y Registro }
+El alumno o docente consulta el catálogo, crea su cuenta y registra una solicitud de préstamo.
 
-Si el usuario tiene cuenta, ingresa su usuario y contraseña.
+Se valida la cuenta, el rol, la disponibilidad de los equipos y posibles bloqueos.
 
-Si las credenciales son incorrectas, se muestra un error y se solicita nuevamente.
+Si se solicitan más de 3 equipos, se requiere consulta y autorización con el supervisor.
 
-Si son correctas, se accede a la pantalla principal.
+\textbf{Entrega y Préstamo}
 
-Si el usuario no tiene cuenta, se redirige a la ventana de registro para crear una.
+Tras la validación, se realiza la asignación física, revisión del estado inicial y registro de entrega.
 
+Si la solicitud no es aprobada, se marca como rechazada y finaliza el proceso.
 
+Si es aprobada, pasa al estado de en préstamo, con monitoreo de tiempo límite y alertas.
 
-\textbf{Gestión de Documentos}
+\textbf{Devolución y Cierre}
 
-El usuario puede cargar un documento.
+Al devolver el equipo, se realiza la recepción en el módulo junto con una revisión física y técnica.
 
-Se extrae el texto con OCR y se clasifica automáticamente.
+Si presenta algún fallo, se reporta el daño y se envía a mantenimiento.
 
-Se genera un PDF y se guarda en la base de datos.
-
-
-
-\textbf{Búsqueda de Documentos }
-
-Si se busca un documento, se ingresa un ID.
-
-Si el documento existe en la base de datos, se muestra.
-
-Si no existe, se muestra un error.
+Finalmente, se libera el equipo en el inventario, se aplican sanciones si corresponde y se cierra el trámite.
 
 
-\section{ Diagrama de Navegación.}
-EL Diagrama de Navegación presentado en la figura 3.10 representa el flujo de un sistema de digitalización y clasificación de documentos con autenticación de usuarios. Se compone de tres secciones principales: Inicio de Sesión, Registro de Usuario y Dashboard (panel principal).
+\section{Diagrama de Navegación.}
+El Diagrama de Navegación presentado en la figura 3.10 representa el flujo del Sistema Integral de Gestión de Activos (SIGA-UPTEX) con autenticación de usuarios. Se compone de tres secciones principales a partir del Portal Público / Login: Inicio de Sesión, Dashboard (panel principal) y Registro de Usuario.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/navegacion.png}
+    \includegraphics[width=\textwidth, height=8cm]{imagenes/diagrama}
     \caption{Diagrama de navegación.}
-    \label{fig: tipos de modelo}
-
+    \label{fig: diagrama_navegacion}
 \end{figure}
 
+\textbf{1. Inicio de Sesión}
 
-\textbf{1. Inicio de Sesión }
+Los usuarios ingresan sus credenciales (correo electrónico y contraseña).
 
-Los usuarios ingresan sus credenciales.
-
-Se validan en la base de datos (BD).
+Se validan los datos y el rol en la base de datos (BD).
 
 Si las credenciales son incorrectas, el acceso es denegado y se muestra la opción de registro.
 
 Si las credenciales son correctas, el acceso es concedido y se redirige al Dashboard.
 
-\textbf{2. Registro de Usuari}o
+\textbf{2. Dashboard (Panel Principal)}
 
-Se permite el ingreso de un nuevo usuario y contraseña.
+Permite consultar el catálogo de activos disponible en tiempo real.
 
-Se guarda la información en la BD con hash de la contraseña.
+Permite registrar nuevas solicitudes de préstamo y validar su disponibilidad o bloqueos.
 
-Si el usuario ya existe, se muestra un error.
+Gestiona la entrega física, revisión inicial y el envío a soporte técnico en caso de daño.
 
-Si el registro es exitoso, se permite el acceso al sistema.
+Registra la devolución y revisión final del equipo.
 
-\textbf{3. Dashboard (Panel Principal) }
+Actualiza el estado en el inventario (disponible o en mantenimiento) y aplica sanciones si existe retraso o daño.
 
-Permite cargar documentos.
+\textbf{3. Registro de Usuario}
 
-Utiliza OCR para extraer texto de los documentos.
+Se permite el ingreso de los datos del nuevo usuario y su contraseña institucional.
 
-Clasifica automáticamente los documentos en categorías.
+Se guarda la información en la BD con cifrado (hash) de la contraseña.
 
-Genera y guarda los documentos en formato PDF.
+Si el usuario ya existe, se muestra un error y se solicita corregir los datos.
 
-Permite buscar palabras clave dentro de los documentos.
-
-Muestra los documentos almacenados por medio de la imagen y permite editar los PDFS de los documentos y guardar los cambios que requiera el usuario.
-
-
+Si el registro es exitoso, se habilita el acceso al sistema mediante inicio de sesión.
 
 \section{ Diseño.}
 
