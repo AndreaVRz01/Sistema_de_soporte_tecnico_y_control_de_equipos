@@ -218,8 +218,9 @@ it('valida las mismas restricciones de fecha y horario en solicitudes del catál
     ])->assertSessionHasErrors('expected_return_date');
 
     // Exactamente 30 días permitido dentro del horario operativo (26 dic = sábado 10:00)
+    $limitEquipment = scheduleTestEquipment('PUB-002');
     $this->actingAs($requester)->post(route('public.catalog.request'), [
-        'equipment_id' => $equipment->id,
+        'equipment_id' => $limitEquipment->id,
         'purpose' => 'Práctica en límite 30 días',
         'location_of_use' => 'Aula 2',
         'expected_return_date' => '2026-12-26T10:00',

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\DamageReport;
 use App\Models\Equipment;
-use App\Models\DamageReport;
 use App\Models\Incident;
 use App\Models\IncidentLog;
 use App\Models\Refaccion;
@@ -500,6 +499,8 @@ class IncidentController extends Controller
                 'incident_id' => $incident->id,
                 'reviewed_by_id' => Auth::id(),
                 'reviewed_at' => now(),
+                'assigned_by_id' => $hasTech ? Auth::id() : null,
+                'assigned_at' => $hasTech ? now() : null,
             ]);
 
             DB::commit();

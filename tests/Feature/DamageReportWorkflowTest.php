@@ -82,8 +82,8 @@ it('registra una devolución dañada como reporte pendiente sin emitir ticket', 
     expect($report->status)->toBe(DamageReport::STATUS_PENDING)
         ->and($report->reported_by_id)->toBe($context['receiver']->id)
         ->and($report->description)->toBe('La pantalla presenta una fractura visible.')
-        ->and($report->reception_notes)->toBe('Se recibió con el cargador.')
-        ->and($report->reported_at)->not->toBeNull()
+        ->and($report->notes)->toBe('Se recibió con el cargador.')
+        ->and($report->created_at)->not->toBeNull()
         ->and(Incident::count())->toBe(0);
 });
 
@@ -108,7 +108,9 @@ it('permite a supervisor y administrador asignar reportes y genera un ticket enl
     $incident = Incident::sole();
     expect($report->fresh()->status)->toBe(DamageReport::STATUS_TICKET_GENERATED)
         ->and($report->fresh()->incident_id)->toBe($incident->id)
+        ->and($report->fresh()->reviewed_by_id)->toBe($reviewer->id)
         ->and($report->fresh()->assigned_by_id)->toBe($reviewer->id)
+        ->and($report->fresh()->assigned_at)->not->toBeNull()
         ->and($incident->assigned_technician_id)->toBe($technician->id)
         ->and($incident->loan_item_id)->toBe($context['loanItem']->id)
         ->and($incident->status)->toBe('asignado');

@@ -39,16 +39,18 @@
             @php
                 $loanItem = $report->loanItem;
                 $statusLabels = [
-                    'pendiente_asignacion' => 'Pendiente de asignación',
-                    'ticket_generado' => 'Ticket generado',
-                    'en_atencion' => 'En atención',
-                    'resuelto' => 'Resuelto',
+                    \App\Models\DamageReport::STATUS_PENDING => 'Pendiente de asignación',
+                    \App\Models\DamageReport::STATUS_TICKET_GENERATED => 'Ticket generado',
+                    \App\Models\DamageReport::STATUS_IN_PROGRESS => 'En atención',
+                    \App\Models\DamageReport::STATUS_RESOLVED => 'Resuelto',
+                    \App\Models\DamageReport::STATUS_DISMISSED => 'Descartado',
                 ];
                 $statusStyles = [
-                    'pendiente_asignacion' => 'siga-badge-yellow',
-                    'ticket_generado' => 'siga-badge-gray',
-                    'en_atencion' => 'siga-badge-orange',
-                    'resuelto' => 'siga-badge-green',
+                    \App\Models\DamageReport::STATUS_PENDING => 'siga-badge-yellow',
+                    \App\Models\DamageReport::STATUS_TICKET_GENERATED => 'siga-badge-gray',
+                    \App\Models\DamageReport::STATUS_IN_PROGRESS => 'siga-badge-orange',
+                    \App\Models\DamageReport::STATUS_RESOLVED => 'siga-badge-green',
+                    \App\Models\DamageReport::STATUS_DISMISSED => 'siga-badge-gray',
                 ];
             @endphp
             <article class="neu-raised rounded-2xl p-4 sm:p-5 space-y-4">
@@ -68,7 +70,7 @@
                         <p class="font-mono text-[11px] text-secondary">
                             {{ $loanItem?->equipment?->inventory_code ?? 'Sin código' }}
                             · {{ ucfirst((string) $loanItem?->condition_on_return) }}
-                            · {{ $report->reported_at->format('d/m/Y H:i') }}
+                            · {{ $report->created_at->format('d/m/Y H:i') }}
                         </p>
                         <p class="font-body text-xs text-on-surface-variant">
                             Custodio: {{ $loanItem?->loan?->user?->name ?? 'No disponible' }}
@@ -90,7 +92,7 @@
                     </div>
                     <div class="neu-inset rounded-xl p-3">
                         <span class="font-mono text-[10px] text-outline uppercase font-bold">Notas de recepción</span>
-                        <p class="font-body text-xs text-on-surface mt-1 whitespace-pre-line">{{ $report->reception_notes ?: 'Sin notas adicionales.' }}</p>
+                        <p class="font-body text-xs text-on-surface mt-1 whitespace-pre-line">{{ $report->notes ?: 'Sin notas adicionales.' }}</p>
                     </div>
                 </div>
 

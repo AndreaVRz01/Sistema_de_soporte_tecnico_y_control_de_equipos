@@ -5,6 +5,7 @@ use App\Models\User;
 use App\Notifications\RegistrationStatusNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -164,17 +165,18 @@ it('filters registration requests and explains the scope of bulk actions', funct
 it('approves every pending registration matching the active filters and notifies the applicants', function (): void {
     Notification::fake();
     $reviewer = User::factory()->create(['role' => User::ROLE_ADMIN]);
-    $matchingStudent = pendingRegistration(['name' => 'Ana Alumna']);
+    $search = 'Aprobacion-' . Str::uuid()->toString();
+    $matchingStudent = pendingRegistration(['name' => "{$search} Alumna"]);
     $otherStudent = pendingRegistration(['name' => 'Beatriz Alumna']);
     $teacher = pendingRegistration([
-        'name' => 'Ana Docente',
+        'name' => "{$search} Docente",
         'user_type' => User::TYPE_DOCENTE,
     ]);
 
     $this->actingAs($reviewer)
         ->post(route('users.registrations.approve-all'), [
             'user_type' => User::TYPE_ALUMNO,
-            'search' => 'Ana',
+            'search' => $search,
             'expected_count' => 1,
         ])
         ->assertRedirect()

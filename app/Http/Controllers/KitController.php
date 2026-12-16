@@ -73,8 +73,8 @@ class KitController extends Controller
             foreach ($validated['components'] as $component) {
                 $kit->items()->create([
                     'label' => trim($component['label']),
-                    'category_id' => $component['category_id'] ?: null,
-                    'equipment_id' => $component['equipment_id'] ?: null,
+                    'category_id' => $component['category_id'] ?? null,
+                    'equipment_id' => $component['equipment_id'] ?? null,
                     'match_keyword' => filled($component['match_keyword'] ?? null) ? trim((string) $component['match_keyword']) : null,
                     'quantity' => (int) $component['quantity'],
                 ]);

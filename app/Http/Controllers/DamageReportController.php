@@ -25,7 +25,7 @@ class DamageReportController extends Controller
             'reportedBy',
             'assignedBy',
             'incident.technician',
-        ])->latest('reported_at')->paginate(15);
+        ])->latest('created_at')->paginate(15);
 
         $counts = [
             'total' => DamageReport::count(),
@@ -79,11 +79,11 @@ class DamageReportController extends Controller
                 'reported_by_id' => $report->reported_by_id,
                 'assigned_technician_id' => $technician->id,
                 'title' => "Atención por devolución con daño del préstamo {$loanItem->loan->folio}",
-                'description' => $report->description,
+                'description' => $report->description ?: $report->notes,
                 'type' => $condition === 'incompleto' ? 'perdida_accesorio' : 'daño_fisico',
                 'priority' => 'alta',
                 'status' => 'asignado',
-                'reported_at' => $report->reported_at,
+                'reported_at' => $report->created_at,
             ]);
 
             $equipment->update([
@@ -95,13 +95,15 @@ class DamageReportController extends Controller
                 'incident_id' => $incident->id,
                 'technician_id' => Auth::id(),
                 'activity' => "Ticket generado desde reporte de daño y asignado a {$technician->name}",
-                'notes' => "Préstamo {$loanItem->loan->folio}. " . ($report->reception_notes ?? ''),
-                'status_before' => 'pendiente_asignacion',
+                'notes' => "Préstamo {$loanItem->loan->folio}. " . $report->notes,
+                'status_before' => DamageReport::STATUS_PENDING,
                 'status_after' => 'asignado',
             ]);
 
             $report->update([
                 'incident_id' => $incident->id,
+                'reviewed_by_id' => Auth::id(),
+                'reviewed_at' => now(),
                 'assigned_by_id' => Auth::id(),
                 'assigned_at' => now(),
                 'status' => DamageReport::STATUS_TICKET_GENERATED,

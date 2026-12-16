@@ -113,7 +113,9 @@ it('el encargado de préstamos solo levanta reporte de daño en devolución y su
         ->and($incident->status)->toBe('asignado')
         ->and($report->status)->toBe(DamageReport::STATUS_TICKET_CREATED)
         ->and($report->incident_id)->toBe($incident->id)
-        ->and($report->reviewed_by_id)->toBe($supervisor->id);
+        ->and($report->reviewed_by_id)->toBe($supervisor->id)
+        ->and($report->assigned_by_id)->toBe($supervisor->id)
+        ->and($report->assigned_at)->not->toBeNull();
 });
 
 it('oculta stock, unidades y cantidades de kits en la página pública y las mantiene visibles solo en privado', function (): void {

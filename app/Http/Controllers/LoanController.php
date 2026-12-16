@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\DamageReport;
 use App\Models\Equipment;
 use App\Models\EquipmentKit;
-use App\Models\DamageReport;
 use App\Models\Loan;
 use App\Models\LoanItem;
 use App\Models\User;
@@ -22,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class LoanController extends Controller
@@ -329,34 +329,40 @@ class LoanController extends Controller
      */
     public function dispatch(Request $request, Loan $loan): RedirectResponse
     {
-        if (!in_array($loan->status, ['solicitado', 'aprobado'])) {
-            return back()->with('error', 'El préstamo no se encuentra listo para entrega.');
-        }
-
-        DB::beginTransaction();
         try {
-            $loan->update([
-                'status' => 'entregado',
-                'dispatched_by_id' => Auth::id(),
-                'loan_date' => now(),
-            ]);
+            $dispatchedLoan = DB::transaction(function () use ($loan): ?Loan {
+                $lockedLoan = Loan::query()->lockForUpdate()->findOrFail($loan->id);
 
-            // Poner los equipos como prestados (o descontar stock si no estaba reservado)
-            foreach ($loan->items as $item) {
-                $asset = Equipment::query()->lockForUpdate()->findOrFail($item->equipment_id);
-                $asset->dispatchReservedUnits(max(1, (int) ($item->quantity ?? 1)));
+                if ($lockedLoan->status !== 'aprobado') {
+                    return null;
+                }
+
+                $lockedLoan->load('items');
+                $lockedLoan->update([
+                    'status' => 'entregado',
+                    'dispatched_by_id' => Auth::id(),
+                    'loan_date' => now(),
+                ]);
+
+                foreach ($lockedLoan->items as $item) {
+                    $asset = Equipment::query()->lockForUpdate()->findOrFail($item->equipment_id);
+                    $asset->dispatchReservedUnits(max(1, (int) ($item->quantity ?? 1)));
+                }
+
+                return $lockedLoan;
+            });
+
+            if (!$dispatchedLoan) {
+                return back()->with('error', 'Solo se pueden entregar préstamos aprobados.');
             }
 
-            DB::commit();
-
-            AuditService::log('Loan', $loan->id, 'PRESTAMO_DESPACHADO', "Equipos entregados físicamente para el folio {$loan->folio}", null, 'normal');
-            app(\App\Services\ActivityLogService::class)->record($loan->user, 'prestamo.entregado', $loan, [
+            AuditService::log('Loan', $dispatchedLoan->id, 'PRESTAMO_DESPACHADO', "Equipos entregados físicamente para el folio {$dispatchedLoan->folio}", null, 'normal');
+            app(\App\Services\ActivityLogService::class)->record($dispatchedLoan->user, 'prestamo.entregado', $dispatchedLoan, [
                 'operator_id' => Auth::id(),
             ]);
 
-            return back()->with('success', "Activos entregados al custodio. Préstamo {$loan->folio} activo.");
+            return back()->with('success', "Activos entregados al custodio. Préstamo {$dispatchedLoan->folio} activo.");
         } catch (\Throwable $e) {
-            DB::rollBack();
             report($e);
             return back()->with('error', 'Error al despachar el equipo: ' . $e->getMessage());
         }
@@ -388,7 +394,20 @@ class LoanController extends Controller
             ],
             'items.*.condition_on_return' => ['required', 'in:excelente,bueno,regular,dañado,incompleto'],
             'items.*.notes_on_return' => ['nullable', 'string', 'max:2000'],
+            'items.*.damage_description' => ['nullable', 'string', 'max:5000'],
         ]);
+
+        foreach ($validated['items'] as $index => $itemData) {
+            if (
+                in_array($itemData['condition_on_return'], ['dañado', 'incompleto'], true)
+                && blank($itemData['damage_description'] ?? null)
+                && blank($itemData['notes_on_return'] ?? null)
+            ) {
+                throw ValidationException::withMessages([
+                    "items.{$index}.damage_description" => 'Describe el daño o la pieza faltante.',
+                ]);
+            }
+        }
 
         $expectedItemIds = $loan->items()->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
         $submittedItemIds = collect($validated['items'])
@@ -450,6 +469,7 @@ class LoanController extends Controller
                         'equipment_id' => $loanItem->equipment_id,
                         'reported_by_id' => $operatorId,
                         'condition' => $condition,
+                        'description' => $itemData['damage_description'] ?? null,
                         'notes' => $notes,
                         'status' => DamageReport::STATUS_PENDING,
                     ]);

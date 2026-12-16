@@ -1045,13 +1045,14 @@
 
     // Modal de solicitud de préstamo
     const showInventoryCounts = @js($showInventoryCounts);
+    const inventoryCountLabel = @js($showInventoryCounts ? ' · Stock disponible: ' : '');
     function openPublicLoanModal(id, name, code, availableStock = 1) {
         document.getElementById('publicLoanEquipId').value = id;
         document.getElementById('publicLoanKitId').value = '';
         document.getElementById('publicLoanSelectionType').textContent = 'Equipo Seleccionado:';
         document.getElementById('publicLoanEquipName').textContent = name;
         document.getElementById('publicLoanEquipCode').textContent = showInventoryCounts
-            ? `Código: ${code} · Stock disponible: ${availableStock}`
+            ? `Código: ${code}${inventoryCountLabel}${availableStock}`
             : `Código: ${code}`;
 
         const qtyWrapper = document.getElementById('publicLoanQuantityWrapper');

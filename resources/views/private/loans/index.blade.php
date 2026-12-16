@@ -246,7 +246,7 @@
                                     @endif
 
                                     <!-- Si está aprobado: Despachar / Entregar -->
-                                    @if (in_array($loan->status, ['solicitado', 'aprobado']))
+                                    @if ($loan->status === 'aprobado')
                                         <form method="POST" action="{{ route('loans.dispatch', $loan) }}" class="inline" data-confirm-title="Entregar préstamo" data-confirm-message="Confirma que los activos de este préstamo se entregarán físicamente." data-confirm-label="Entregar">
                                             @csrf
                                             <button type="submit" class="p-1 rounded-lg hover:bg-blue-50 text-blue-700 transition-colors" title="Entregar activos físicamente">

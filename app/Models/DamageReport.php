@@ -3,15 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 class DamageReport extends Model
 {
+    use HasFactory;
+
     public const STATUS_PENDING = 'pendiente';
-    public const STATUS_TICKET_CREATED = 'ticket_creado';
+    public const STATUS_TICKET_GENERATED = 'ticket_generado';
+    public const STATUS_TICKET_CREATED = self::STATUS_TICKET_GENERATED;
     public const STATUS_DISMISSED = 'descartado';
+    public const STATUS_IN_PROGRESS = 'en_atencion';
+    public const STATUS_RESOLVED = 'resuelto';
 
     protected $fillable = [
         'report_code',
@@ -20,34 +26,14 @@ class DamageReport extends Model
         'equipment_id',
         'reported_by_id',
         'condition',
+        'description',
         'notes',
         'status',
         'incident_id',
         'reviewed_by_id',
         'reviewed_at',
         'review_notes',
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
-class DamageReport extends Model
-{
-    use HasFactory;
-
-    public const STATUS_PENDING = 'pendiente_asignacion';
-    public const STATUS_TICKET_GENERATED = 'ticket_generado';
-    public const STATUS_IN_PROGRESS = 'en_atencion';
-    public const STATUS_RESOLVED = 'resuelto';
-
-    protected $fillable = [
-        'loan_item_id',
-        'incident_id',
-        'reported_by_id',
         'assigned_by_id',
-        'description',
-        'reception_notes',
-        'status',
-        'reported_at',
         'assigned_at',
     ];
 
@@ -55,6 +41,7 @@ class DamageReport extends Model
     {
         return [
             'reviewed_at' => 'datetime',
+            'assigned_at' => 'datetime',
         ];
     }
 
@@ -86,6 +73,11 @@ class DamageReport extends Model
     public function reviewedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by_id');
+    }
+
+    public function assignedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_by_id');
     }
 
     public function scopePending(Builder $query): Builder

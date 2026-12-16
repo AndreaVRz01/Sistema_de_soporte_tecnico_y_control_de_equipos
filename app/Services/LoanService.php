@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\DamageReport;
 use App\Models\Equipment;
-use App\Models\DamageReport;
 use App\Models\Loan;
 use App\Models\LoanItem;
 use App\Models\PaymentTicket;
@@ -286,6 +285,7 @@ class LoanService
                         'equipment_id' => $item->equipment_id,
                         'reported_by_id' => $receiver->id,
                         'condition' => $condition,
+                        'description' => $data['damage_description'] ?? null,
                         'notes' => $data['notes_on_return'] ?? "Equipo devuelto con condición: {$condition}.",
                         'status' => DamageReport::STATUS_PENDING,
                     ]);
