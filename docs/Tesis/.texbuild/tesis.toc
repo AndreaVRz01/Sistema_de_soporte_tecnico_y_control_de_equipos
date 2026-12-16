@@ -7,32 +7,32 @@
 \contentsline {section}{\numberline {1.3}Justificación}{2}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Alcance y Limitaciones}{3}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Estado del Arte}{4}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Resumen del Estado del Arte}{8}{section.1.6}%
+\contentsline {section}{\numberline {1.6}Resumen del Estado del Arte}{9}{section.1.6}%
 \contentsline {section}{\numberline {1.7}Planteamiento del Problema}{9}{section.1.7}%
-\contentsline {chapter}{\numberline {2}Marco Teórico}{11}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Gestión de inventario y activos tecnológicos}{11}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Gestión de préstamos y trazabilidad de activos}{11}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Mesa de ayuda, tickets técnicos y reportes de daño}{12}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Control de acceso basado en roles y auditoría}{13}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Aplicaciones web, arquitectura y persistencia de datos}{14}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Herramientas de diseño y modelado del sistema}{18}{section.2.6}%
-\contentsline {section}{\numberline {2.7}Enfoque metodológico de desarrollo de software}{21}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Metodología en Cascada (Waterfall).}{22}{section.2.8}%
-\contentsline {section}{\numberline {2.9}Metodología SCRUM.}{24}{section.2.9}%
-\contentsline {section}{\numberline {2.10}Tecnologías de desarrollo e infraestructura}{26}{section.2.10}%
-\contentsline {chapter}{\numberline {3}Desarrollo}{31}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Diagrama de Bloques.}{31}{section.3.1}%
-\contentsline {paragraph}{Descripción de los Bloques}{32}{section*.11}%
-\contentsline {section}{\numberline {3.2}Metodología en Cascada (Waterfall).}{33}{section.3.2}%
-\contentsline {paragraph}{1. Análisis de Requerimientos}{33}{section*.12}%
-\contentsline {paragraph}{2. Diseño del Sistema y Base de Datos}{33}{section*.13}%
-\contentsline {paragraph}{3. Implementación y Codificación Base}{34}{section*.14}%
-\contentsline {paragraph}{4. Verificación y Pruebas Iniciales}{34}{section*.15}%
+\contentsline {chapter}{\numberline {2}Marco Teórico}{12}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Gestión de inventario y activos tecnológicos}{12}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Gestión de préstamos y trazabilidad de activos}{12}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Mesa de ayuda, tickets técnicos y reportes de daño}{13}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Control de acceso basado en roles y auditoría}{14}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Aplicaciones web, arquitectura y persistencia de datos}{15}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Herramientas de diseño y modelado del sistema}{19}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Enfoque metodológico de desarrollo de software}{22}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Metodología en Cascada (Waterfall).}{23}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Metodología SCRUM.}{25}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Tecnologías de desarrollo e infraestructura}{27}{section.2.10}%
+\contentsline {chapter}{\numberline {3}Desarrollo}{32}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Diagrama de Bloques.}{32}{section.3.1}%
+\contentsline {paragraph}{Descripción de los Bloques}{33}{section*.11}%
+\contentsline {section}{\numberline {3.2}Metodología en Cascada (Waterfall).}{34}{section.3.2}%
+\contentsline {paragraph}{1. Análisis de Requerimientos}{34}{section*.12}%
+\contentsline {paragraph}{2. Diseño del Sistema y Base de Datos}{34}{section*.13}%
+\contentsline {paragraph}{3. Implementación y Codificación Base}{35}{section*.14}%
+\contentsline {paragraph}{4. Verificación y Pruebas Iniciales}{35}{section*.15}%
 \contentsline {section}{\numberline {3.3}Metodología SCRUM.}{35}{section.3.3}%
-\contentsline {paragraph}{Fases de Scrum}{35}{section*.17}%
-\contentsline {paragraph}{Planificación del Sprint (Sprint Planning)}{35}{section*.18}%
+\contentsline {paragraph}{Fases de Scrum}{36}{section*.17}%
+\contentsline {paragraph}{Planificación del Sprint (Sprint Planning)}{36}{section*.18}%
 \contentsline {paragraph}{Sprint}{36}{section*.19}%
-\contentsline {paragraph}{Scrum Diario (Daily Scrum)}{36}{section*.20}%
+\contentsline {paragraph}{Scrum Diario (Daily Scrum)}{37}{section*.20}%
 \contentsline {paragraph}{Revisión del Sprint (Sprint Review)}{37}{section*.21}%
 \contentsline {paragraph}{Retrospectiva del Sprint (Sprint Retrospective)}{37}{section*.22}%
 \contentsline {paragraph}{Roles en Scrum}{38}{section*.23}%
@@ -43,15 +43,15 @@
 \contentsline {paragraph}{Backlog del Producto (Product Backlog)}{39}{section*.28}%
 \contentsline {paragraph}{Backlog del Sprint (Sprint Backlog)}{39}{section*.29}%
 \contentsline {paragraph}{Incremento}{39}{section*.30}%
-\contentsline {section}{\numberline {3.4}Mockups.}{40}{section.3.4}%
+\contentsline {section}{\numberline {3.4}Mockups.}{39}{section.3.4}%
 \contentsline {paragraph}{Pantalla de Inicio de Sesión (Login)}{40}{section*.32}%
 \contentsline {paragraph}{Pantalla de Registro de Usuarios}{40}{section*.33}%
 \contentsline {paragraph}{Pantalla Principal del Sistema }{41}{section*.34}%
 \contentsline {section}{\numberline {3.5} Diagrama UML.}{41}{section.3.5}%
-\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{42}{section*.36}%
+\contentsline {paragraph}{Descripción del Diagrama UML de la Base de Datos}{41}{section*.36}%
 \contentsline {paragraph}{1. Tabla usuarios}{42}{section*.37}%
 \contentsline {paragraph}{2. Tabla documentos }{42}{section*.38}%
-\contentsline {section}{\numberline {3.6} Diagrama Relacional.}{43}{section.3.6}%
+\contentsline {section}{\numberline {3.6} Diagrama Relacional.}{42}{section.3.6}%
 \contentsline {section}{\numberline {3.7} Diccionario de datos .}{44}{section.3.7}%
 \contentsline {section}{\numberline {3.8} Diagrama de Flujo.}{45}{section.3.8}%
 \contentsline {section}{\numberline {3.9} Diagrama de Navegación.}{46}{section.3.9}%
