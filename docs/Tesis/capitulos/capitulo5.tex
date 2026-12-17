@@ -284,58 +284,48 @@ docker compose --env-file .env.docker exec bd sh -c 'psql -U "$POSTGRES_USER" "$
 \noindent El comando \texttt{docker compose down} detiene los servicios sin borrar los volúmenes. No use \texttt{docker compose down -v} durante el mantenimiento ordinario: elimina los volúmenes y puede borrar permanentemente la base de datos y los archivos persistentes.
 
 \clearpage
-\noindent\textbf{Anexos IV Partes del código.}
+\noindent\textbf{Anexo IV. Fragmentos de código del sistema}
+
+\noindent Las figuras siguientes presentan extractos de la implementación de control de acceso, préstamos, relaciones entre modelos y auditoría. El fragmento de la vista Blade se acompaña con la captura visual del módulo para facilitar su correspondencia.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=6cm]{imagenes/codigo.png}
-    \caption{Parte de Código 1.}
-    \label{fig:parte_codigo_1}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo1.png}
-    \caption{Parte de Código 2.}
-    \label{fig:parte_codigo_2}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 2.png}
-    \caption{Parte de Código 3.}
-    \label{fig:parte_codigo_3}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 3.png}
-    \caption{Parte de Código 4.}
-    \label{fig:parte_codigo_4}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{imagenes/anexoIV_rbac.png}
+    \caption{Extractos de \texttt{routes/web.php} con autenticación y restricciones para administrador, supervisor, encargado de activos, encargado de préstamos, técnico y solicitantes con rol \texttt{usuario}; el campo \texttt{user\_type} distingue alumnos y docentes.}
+    \label{fig:anexo_iv_rbac}
 \end{figure}
 
-
-\textbf{Anexos IV Partes del codigo. }
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=6cm]{imagenes/codigo.png}
-    \caption{Parte de Codigo 1.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{imagenes/anexoIV_devolucion_prestamo.png}
+    \caption{Fragmento de \texttt{LoanService.php} que valida la devolución, restringe los estados permitidos y ejecuta la operación dentro de una transacción.}
+    \label{fig:anexo_iv_devolucion}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo1.png}
-    \caption{ Parte de Codigo 2.}
-    \label{fig: tipos de modelo}
 
-\end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 2.png}
-    \caption{Parte de Codigo 3.}
-    \label{fig: tipos de modelo}
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{imagenes/anexoIV_relaciones_eloquent.png}
+    \caption{Relaciones Eloquent \texttt{belongsTo} y \texttt{hasMany} definidas en el modelo \texttt{Loan}.}
+    \label{fig:anexo_iv_relaciones}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 3.png}
-    \caption{Parte de Codigo 4.}
-    \label{fig: tipos de modelo}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{imagenes/anexoIV_auditoria_baja_logica.png}
+    \caption{Baja lógica de un activo en \texttt{EquipmentController}: se actualiza su estado y se registra el movimiento de auditoría sin eliminar el registro.}
+    \label{fig:anexo_iv_auditoria}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.72\textheight, keepaspectratio]{imagenes/anexoIV_vista_prestamos_blade.png}
+    \caption{Fragmento de la vista Blade que presenta el listado de préstamos y sus datos principales.}
+    \label{fig:anexo_iv_blade}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, height=0.58\textheight, keepaspectratio]{imagenes/DiseñoPrestamo.png}
+    \caption{Captura visual del módulo de préstamos, complementaria al fragmento Blade de la Figura~\ref{fig:anexo_iv_blade}.}
+    \label{fig:anexo_iv_interfaz_prestamos}
 \end{figure}
