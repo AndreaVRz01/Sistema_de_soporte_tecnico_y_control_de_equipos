@@ -1,57 +1,53 @@
 \chapter{Resultados}
-Para sustentar la experiencia reportada en el desarrollo del sistema SIGA-UPTEX (Sistema de Gestión de Soporte Técnico y Control de Préstamos de Equipos), se presentan las siguientes evidencias, organizadas de manera cronológica y en congruencia con las etapas del proyecto.
 
-\paragraph{1. Documentación Oficial}
+\noindent Para sustentar la experiencia reportada en el desarrollo del sistema \textbf{SIGA-UPTEX} (Sistema de Gestión de Soporte Técnico y Control de Préstamos de Equipos), se presentan las siguientes evidencias, organizadas de manera cronológica y en congruencia con las etapas del proyecto.
 
-Registro y documentación del desarrollo de la plataforma web, incluyendo requerimientos funcionales y no funcionales enfocados en el control de inventario, gestión de préstamos y tickets de soporte técnico.
-
-Evidencia del vínculo de los alumnos con el proyecto en la Universidad Politécnica de Texcoco (UPTex), ya sea mediante acuerdos institucionales, informes de avance o respaldos de comunicación con asesores y colaboradores del equipo.
-
-\paragraph{2. Marco Legal y Normativo}
-
-Las decisiones tomadas en el desarrollo del sistema están alineadas con normativas legales vigentes relacionadas con la gestión y protección de datos personales e institucionales, tales como:
-
-Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPSO), aplicable al resguardo de los datos de alumnos, docentes y personal administrativo registrados en el sistema de préstamos y soporte.
-
-Lineamientos y políticas internas de uso de infraestructura y resguardo de equipos de la Universidad Politécnica de Texcoco, garantizando la trazabilidad, responsabilidad y autenticidad de cada solicitud, entrega y devolución de equipo.
-
-\textbf{3. Desarrollo del Proyecto}
-
-\paragraph{3.1 Croquis y Bocetos}
-
-Se incluyeron esquemas iniciales sobre la arquitectura cliente-servidor del sistema, la organización de la interfaz de usuario (Portal Público/Login, Dashboard y módulos de registro) y la estructura de la base de datos relacional.
-Diagramas UML y de flujo que representan los módulos del sistema, como el ciclo de vida del préstamo (Solicitud, Validación, Entrega, En Préstamo, Devolución y Cierre) y el seguimiento de tickets de soporte técnico.
-
-\paragraph{3.2 Proceso Constructivo}
-
+\section*{1. Documentación Oficial}
 \begin{itemize}
-    \item Fase de planificación: Identificación de requerimientos del área de TI y selección de herramientas de desarrollo (Laravel 13, PHP, MySQL, Blade, Tailwind CSS, JavaScript, Docker y Nginx).
-    \item Fase de diseño: Creación de prototipos de la interfaz gráfica con diseño en modo oscuro y alto contraste, así como el modelado de la base de datos relacional y diagramas de navegación.
-    \item Fase de implementación: Desarrollo del backend y frontend en módulos independientes (control de usuarios, inventario, préstamos, reportes de daño y soporte técnico) e integración mediante control de versiones con Git y GitHub.
-    \item Fase de pruebas y validación: Ejecución de pruebas funcionales y de integración para validar el registro de solicitudes, la actualización de estados de equipos y la generación de reportes.
+    \item Registro y documentación del desarrollo de la plataforma web, incluyendo requerimientos funcionales y no funcionales enfocados en el control de inventario, gestión de préstamos y tickets de soporte técnico.
+    \item Evidencia del vínculo de los alumnos con el proyecto en la Universidad Politécnica de Texcoco (UPTex), mediante acuerdos institucionales, informes de avance y respaldos de comunicación con asesores y colaboradores del equipo.
 \end{itemize}
-\textbf{4. Autorización para la Difusión de Información}
 
-Dado que el proyecto fue desarrollado en colaboración con la Universidad Politécnica de Texcoco (UPTex), se obtuvo la autorización correspondiente para la presentación de la documentación, capturas y evidencias en este informe.
-
-\paragraph{5. Catálogo de Planos y Esquemáticos}
-
-Diagramas de arquitectura de software e infraestructura (dispositivos cliente, servidor web Nginx/Docker, backend Laravel y base de datos relacional con respaldo).
-Diagrama relacional de la base de datos y esquemas de interacción entre los usuarios, los módulos de préstamo y el inventario de equipos.
-Diagrama UML y de navegación general del sistema, con la estructura de rutas y claves de identificación de cada módulo.
-
-\paragraph{6. Memoria Fotográfica del Proyecto}
-
-Capturas de pantalla de las diferentes versiones de la interfaz de usuario (Portal de acceso, panel principal/Dashboard y formularios de solicitud).
-
-Evidencia visual de pruebas realizadas con distintos roles de usuario (solicitantes y administradores/técnicos) para validar el flujo de préstamos y tickets.
-
-Capturas del sistema en funcionamiento mostrando ejemplos de registros de equipos, historial de préstamos y reportes de daños.
-
-\paragraph{7. Otros Documentos Relevantes}
-
+\section*{2. Marco Legal y Normativo}
+\noindent Las decisiones tomadas en el desarrollo del sistema están alineadas con normativas legales vigentes relacionadas con la gestión y protección de datos personales e institucionales, tales como:
 \begin{itemize}
-    \item Manual de usuario con instrucciones detalladas sobre el uso de la plataforma para el registro de solicitudes de préstamo, devoluciones y levantamiento de tickets de soporte.
-    \item Manual técnico para la instalación, configuración del entorno (Laravel, base de datos, migraciones y contenedores) y mantenimiento del software.
-    \item Registros de pruebas y mejoras aplicadas durante el proceso de desarrollo y control de versiones en el repositorio de GitHub.
+    \item \textbf{Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPSO):} aplicable al resguardo de los datos de alumnos, docentes y personal administrativo registrados en el sistema de préstamos y soporte.
+    \item \textbf{Lineamientos y políticas internas de uso de infraestructura y resguardo de equipos:} de la Universidad Politécnica de Texcoco, garantizando la trazabilidad, responsabilidad y autenticidad de cada solicitud, entrega y devolución de equipo.
+\end{itemize}
+
+\section*{3. Desarrollo del Proyecto}
+
+\subsection*{3.1 Croquis y Bocetos}
+\noindent Se incluyeron esquemas iniciales sobre la arquitectura cliente-servidor del sistema, la organización de las vistas de la interfaz de usuario (Portal Público/Login, Dashboard y módulos de registro) y la estructura de la base de datos relacional. Además, se elaboraron diagramas UML y de flujo que representan los módulos del sistema, como el ciclo de vida del préstamo (\textit{Solicitud, Validación, Entrega, En Préstamo, Devolución y Cierre}) y el seguimiento de tickets de soporte técnico.
+
+\subsection*{3.2 Proceso Constructivo}
+\begin{itemize}
+    \item \textbf{Fase de planificación:} Identificación de requerimientos del área de TI y selección de herramientas de desarrollo (Laravel 12, PHP, MySQL, Blade, Tailwind CSS, JavaScript, Docker y Nginx).
+    \item \textbf{Fase de diseño:} Creación de prototipos de la interfaz gráfica con diseño en modo oscuro y alto contraste, así como el modelado de la base de datos relacional y diagramas de navegación.
+    \item \textbf{Fase de implementación:} Desarrollo del backend y frontend en módulos independientes (control de usuarios, inventario, préstamos, reportes de daño y soporte técnico) e integración mediante control de versiones con Git y GitHub.
+    \item \textbf{Fase de pruebas y validación:} Ejecución de pruebas funcionales y de integración para validar el registro de solicitudes, la actualización de estados de equipos y la generación de reportes.
+\end{itemize}
+
+\section*{4. Autorización para la Difusión de Información}
+\noindent Dado que el proyecto fue desarrollado en colaboración con la Universidad Politécnica de Texcoco (UPTex), se obtuvo la autorización correspondiente para la presentación de la documentación, capturas y evidencias en este informe.
+
+\section*{5. Catálogo de Planos y Esquemáticos}
+\begin{itemize}
+    \item Diagramas de arquitectura de software e infraestructura (dispositivos cliente, servidor web Nginx/Docker, backend Laravel y base de datos relacional con respaldo).
+    \item Diagrama relacional de la base de datos y esquemas de interacción entre los usuarios, los módulos de préstamo y el inventario de equipos.
+    \item Diagrama UML y de navegación general del sistema, con la estructura de rutas y claves de identificación de cada módulo.
+\end{itemize}
+
+\section*{6. Memoria Fotográfica del Proyecto}
+\begin{itemize}
+    \item Capturas de pantalla de las diferentes versiones de la interfaz de usuario (Portal de acceso, panel principal/Dashboard y formularios de solicitud).
+    \item Evidencia visual de pruebas realizadas con distintos roles de usuario (solicitantes y administradores/técnicos) para validar el flujo de préstamos y tickets.
+    \item Capturas del sistema en funcionamiento mostrando ejemplos de registros de equipos, historial de préstamos y reportes de daños.
+\end{itemize}
+
+\section*{7. Otros Documentos Relevantes}
+\begin{itemize}
+    \item \textbf{Manual de usuario:} con instrucciones detalladas sobre el uso de la plataforma para el registro de solicitudes de préstamo, devoluciones y levantamiento de tickets de soporte.
+    \item \textbf{Manual técnico:} para la instalación, configuración del entorno (Laravel 12, base de datos, migraciones y contenedores) y mantenimiento del software.
+    \item \textbf{Registros de pruebas y mejoras:} aplicadas durante el proceso de desarrollo y control de versiones en el repositorio de GitHub.
 \end{itemize}
