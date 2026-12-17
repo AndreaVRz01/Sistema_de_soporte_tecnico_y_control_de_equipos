@@ -657,6 +657,1402 @@ El modelo Entidad-Relación de \textbf{SIGA-UPTEX} organiza la integridad refere
     \item Una refacción \textit{registra} uno o varios movimientos de refacción (1:N) cada vez que se efectúa una entrada o salida de almacén.
 \end{itemize}
 
+
+\section{ Diccionario de datos .}
+El diccionario de datos presentado en las tablas del 3.1 3.25 define la estructura de 25 tablas dentro de una base de datos relacional: users, activity\_logs, audit\_logs, categories, damage\_reports, equipment, equipment\_kits, equipment\_kit\_items, failed\_jobs, incidents, incident\_comments, incident\_logs, jobs, job\_batches, loans, loan\_items, migrations, movimientos\_refacciones, notifications, password\_reset\_tokens, payment\_tickets, refacciones, sanctions, sessions, solicitudes\_refacciones. Contiene información clave sobre cada atributo, incluyendo su tipo de dato, restricciones y una breve descripción de su función en el sistema. 
+
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Diccionario de datos}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{tabla usuarios}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\endfirsthead
+\hline %tabla usuarios
+\textbf{Id (users)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador único de usuario \\
+\hline
+\rowcolor{gray!30}
+\textbf{name} & \texttt{Varchar(255)} & NOT NULL & Nombre de usuario para autentificación \\
+\hline
+\textbf{email} & \texttt{Varchar(255)} & NOT NULL & Email de usuario \\
+\hline
+\textbf{email\_verified \_at} & timestamp  & NULL & Identificador único del documento \\
+\hline
+\textbf{password} & \texttt{Varchar(255)} & NOT NULL & Almacena la contraseña cifrada del usuario \\
+\hline
+\rowcolor{gray!10}
+\textbf{role} & enum('admin', 'supervisor', 'encargado\_activos', 'encargado\_prestamos', 'tecnico', 'usuario') & NOT NULL & para asignar roles y permisos \\
+\hline
+\textbf{user\_type} & enum('alumno', 'docente', 'administrativo') & NOT NULL & Tipo de usuario \\
+\hline
+\rowcolor{gray!10}
+\textbf{institutional\_id} & \texttt{Varchar(255)} & NULL & Matricula de estudicantes y docentes \\
+\hline
+\textbf{career\_or \_department} & \texttt{Varchar(255)} & NULL & Contenido Carrera, facultad o departamento academico  \\
+\hline
+\textbf{phone } & \texttt{Varchar(25)} & NULL & Número de teléfono del usuario \\
+\hline
+\rowcolor{gray!30}
+\textbf{status} &  enum('activo', 'inactivo', 'sancionado')  & NOT NULL & Estado del usuario \\
+\hline
+\textbf{remember\_token} & \texttt{Varchar(100)} & NOT NULL & Token para recordar al usuario \\
+\hline
+\textbf{created\_at} & timestamp  & NULL & Guarda el dia en el que se registro el usuario \\
+\hline
+\textbf{updated\_at} & timestamp  & NULL &  guarda el dia y hora en la que se acepto el registro del usuario \\
+\hline
+\rowcolor{gray!10}
+\textbf{registration \_status} &  \texttt{Varchar(20)} & NOT NULL, FOREIGN KEY & guarda si el registro del usuario está aprobado, pendiente o rechazado \\
+\hline
+\textbf{registration \_reviewed\_by \_id} & \texttt{bigint(20)} & NULL & ID del usuario que revisó el registro \\
+\hline
+\rowcolor{gray!10}
+\textbf{registration \_reviewed\_at} & timestamp & NULL & Guarda el dia y hora en la que se revisó el registro del usuario \\
+\hline
+\textbf{registration \_rejection\_reason} & text & NULL & Motivo de la rechazo de la solicitud de registro \\
+\hline
+
+\caption{Diccionario de datos: Users}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla activity_logs
+\multicolumn{4}{|c|}{\textbf{tabla activity\_logs}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (activity\_logs)} & \texttt{bigint(20)} & NOT NULL, AUTO\_INCREMENT & Identificador de registros de actividades  \\
+\hline
+\rowcolor{gray!30}
+\textbf{Id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL, AUTO\_INCREMENT & Identificador único de usuario \\
+\hline
+\textbf{event} & \texttt{Varchar(100)} & NOT NULL & Guarda eventos que hace el usuario  \\
+\hline
+\textbf{subject\_type} & \texttt{Varchar(255)} & NULL & Guarda donde se hizo el evento   \\
+\hline
+\textbf{subject\_id} & \texttt{bigint(20)} & NULL & Guarda el ID del objeto relacionado con el evento \\
+\hline
+\textbf{metadata} & longtext & NULL & Es un campo para almacenar información adicional sobre el evento \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Registro de la fecha y hora en que se creó el registro \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Registro de la fecha y hora en que se actualizó el registro \\
+\hline
+
+\caption{Diccionario de datos: Activity Logs}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla audit_logs
+\multicolumn{4}{|c|}{\textbf{tabla audit\_logs}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (audit\_logs)} & \texttt{bigint(20)} & NOT NULL, AUTO\_INCREMENT & Identificador de registros de auditoría  \\
+\hline
+\textbf{event\_folio} & \texttt{Varchar(40)} & NOT NULL & Identificador único del evento forense  \\
+\hline
+\textbf{user\_id} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que realizó el evento  \\
+\hline
+\textbf{entity\_type} & \texttt{Varchar(60)} & NOT NULL & Regitra el tipo de Entidad afectada: Equipment, Loan, Incident, User, Sanction  \\
+\hline
+\textbf{entity\_id} & \texttt{bigint(20)} & NULL & ID de la entidad afectada   \\
+\hline
+\textbf{action} & \texttt{Varchar(60)} & NOT NULL & Acción ejecutada: CREAR, ACTUALIZAR, BAJA, PRESTAR, DEVOLVER, LOGIN  \\
+\hline
+\textbf{ip\_address} & \texttt{Varchar(45)} & NULL & Guarda la dirección IP de origen   \\
+\hline
+\textbf{user\_agent} & text & NULL & Cliente / Navegador del operador  \\
+\hline
+\textbf{description} & text & NOT NULL & Resumen descriptivo del movimiento  \\
+\hline
+\textbf{diff\_payload} & longtext & NULL & Diferencial de cambios antes y después  \\
+\hline
+\textbf{risk\_level} & enum('normal', 'advertencia', 'critico')  & NOT NULL & Nivel de riesgo del evento  \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha y hora de creación  \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha y hora de actualización  \\
+\hline
+
+\caption{Diccionario de datos: Audit Logs}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla categorias
+\multicolumn{4}{|c|}{\textbf{tabla categorias}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (categoria)} & \texttt{bigint(20)} & AUTO\_INCREMENT, NOT NULL & identificador de la categoría \\
+\hline
+\textbf{name} & \texttt{Varchar(255)} & NOT NULL & Nombre de la categoría  \\
+\hline
+\textbf{code} & \texttt{Varchar(20)} & NOT NULL &  Código de categoria, ej. LAP, PROY, NET, PER \\
+\hline
+\textbf{description} & text & NULL & Descripción de la categoría  \\
+\hline
+\textbf{is\_active} & \texttt{tinyint(1)} & NOT NULL & Indica si la categoría está activa  \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha y hora de creación  \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha y hora de actualización  \\
+\hline
+
+\caption{Diccionario de datos: Categorías}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla damage_reports
+\multicolumn{4}{|c|}{\textbf{tabla damage\_reports}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (damage\_reports)} & \texttt{bigint(20)} & AUTO\_INCREMENT, NOT NULL & Identificador de informes de daño  \\
+\hline
+\textbf{report\_code} & \texttt{Varchar(40)} & NOT NULL & Código del informe de daño  \\
+\hline
+\textbf{loan\_id} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del préstamo  \\
+\hline
+\textbf{loan\_item\_id} & \texttt{bigint(20)} & FOREIGN KEY NOT NULL & ID del ítem prestado  \\
+\hline
+\textbf{equipment\_id} & text & FOREIGN KEY, NOT NULL & ID del equipo  \\
+\hline
+\textbf{reported\_by\_id} & text & FOREIGN KEY, NOT NULL & ID del usuario que reportó  \\
+\hline
+\textbf{condition} & \texttt{Varchar(30)}  & NOT NULL & Condición del equipo  \\
+\hline
+\textbf{notes} & text & NOT NULL & Notas sobre el informe  \\
+\hline
+\textbf{status} & \texttt{Varchar(30)} & NOT NULL & Estado del equipo  \\
+\hline
+\textbf{incident\_id} & \texttt{bigint(20)}  & FOREIGN KEY, NULL & ID del incidente relacionado  \\
+\hline
+\textbf{reviewed\_by\_id} & \texttt{bigint(20)}  & FOREIGN KEY, NULL & ID del usuario que revisó  \\
+\hline
+\textbf{reviewed\_at} & timestamp & NULL & Fecha y hora de revisión  \\
+\hline
+\textbf{review\_notes} & text & NULL & Notas de revisión  \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha y hora de creación  \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha y hora de actualización  \\
+\hline
+
+\caption{Diccionario de datos: damage\_reports}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla equipment
+\multicolumn{4}{|c|}{\textbf{tabla equipment}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (equipment)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del equipo  \\
+\hline
+\textbf{category\_id (categories)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID de la categoría a la que pertenece  \\
+\hline
+\textbf{inventory\_code} & \texttt{varchar(50)} & NOT NULL & Código de activo o patrimonio universitario   \\
+\hline
+\textbf{serial\_number} & \texttt{varchar(80)} & NOT NULL & Número de serie  de fabricante \\
+\hline
+\textbf{name} & \texttt{varchar(255)} & NOT NULL & Nombre del equipo  \\
+\hline
+\textbf{brand} & \texttt{varchar(60)} & NOT NULL & Marca de fabricación del equipo  \\
+\hline
+\textbf{model} & \texttt{varchar(60)} & NOT NULL & Modelo del equipo  \\
+\hline
+\textbf{specifications} & text & NULL & Especificaciones técnicas  \\
+\hline
+\textbf{image\_url} & \texttt{varchar(255)} & NULL & URL de la imagen del equipo  \\
+\hline
+\textbf{stock} & \texttt{int(10)} & NOT NULL, DEFAULT 1 & Cantidad en stock  \\
+\hline
+\textbf{available\_stock} & \texttt{int(10)} & NOT NULL, DEFAULT 1 & Cantidad disponible  \\
+\hline
+\textbf{status} & \texttt{varchar(30)} & NOT NULL, DEFAULT 'disponible' & Estado del equipo  \\
+\hline
+\textbf{functional\_status} & \texttt{varchar(32)} & NOT NULL, DEFAULT 'funcional' & Estado funcional del equipo  \\
+\hline
+\textbf{physical\_
+condition} & \texttt{enum ('excelente', 'bueno', 'regular', 'malo')} & NOT NULL, DEFAULT 'excelente'  & Condición física del equipo  \\
+\hline
+\textbf{location} & \texttt{varchar(100)} & NOT NULL, DEFAULT 'Almacén Central de TI'  & Ubicación del equipo  \\
+\hline
+\textbf{acquisition\_date} & date & NULL & Fecha de adquisición  \\
+\hline
+\textbf{warranty\_until} & date & NULL & Fecha de vencimiento de la garantía  \\
+\hline
+\textbf{warranty\_details} & text & NULL & Detalles de la garantía  \\
+\hline
+\textbf{notes} & text & NULL & Notas sobre el equipo  \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha y hora de creación  \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha y hora de actualización  \\
+\hline
+
+\caption{Diccionario de datos: equipment}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla equipment_kits
+\multicolumn{4}{|c|}{\textbf{tabla equipment\_kits}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (equipment\_kits)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del kit de equipo  \\
+\hline
+\textbf{code} & \texttt{varchar(50)} & NOT NULL & Código del kit  \\
+\hline
+\textbf{name} & \texttt{varchar(150)} & NOT NULL & Nombre del kit  \\
+\hline
+\textbf{description} & text & NULL & Descripción del kit  \\
+\hline
+\textbf{image\_url} & \texttt{varchar(500)} & NULL & URL de la imagen del kit  \\
+\hline
+\textbf{is\_active} & \texttt{tinyint(1)} & NOT NULL, DEFAULT 1 & Indica si el kit está activo  \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha y hora de creación  \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha y hora de actualización  \\
+\hline
+
+\caption{Diccionario de datos:  equipment\_kits}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla equipment_kit_items
+\multicolumn{4}{|c|}{\textbf{tabla equipment\_kit\_items}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (equipment\_kit\_items)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del ítem del kit de equipo  \\
+\hline
+\textbf{equipment\_kit\_id (equipment\_kits)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del kit de equipo al que pertenece  \\
+\hline
+\textbf{label} & \texttt{varchar(120)} & NOT NULL & Etiqueta del ítem  \\
+\hline
+\textbf{equipment\_id (equipment)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del equipo al que pertenece  \\
+\hline
+\textbf{category\_id (categories)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID de la categoría a la que pertenece  \\
+\hline
+\textbf{match\_keyword} & \texttt{varchar(100)} & NULL & Palabra clave para coincidencia  \\
+\hline
+\textbf{quantity} & \texttt{int(10)} & NOT NULL, DEFAULT 1 & Cantidad  \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha y hora de creación  \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha y hora de actualización  \\
+\hline
+
+\caption{Diccionario de datos:  equipment\_kit\_items}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla failed_jobs
+\multicolumn{4}{|c|}{\textbf{tabla failed\_jobs}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (failed\_jobs)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la tarea fallida \\
+\hline
+\textbf{uuid} & \texttt{varchar(255)} & NOT NULL & UUID de la tarea fallida \\
+\hline
+\textbf{connection} & text & NOT NULL & Conexión a la cola de tareas \\
+\hline
+\textbf{queue} & text & NOT NULL & Cola de tareas \\
+\hline
+\textbf{payload} & longtext & NOT NULL & Payload de la tarea fallida \\
+\hline
+\textbf{exception} & longtext & NOT NULL & Excepción ocurrida \\
+\hline
+\textbf{failed\_at} & timestamp & NOT NULL, DEFAULT CURRENT\_TIMESTAMP & Fecha y hora del fallo \\
+\hline
+
+\caption{Diccionario de datos:  failed\_jobs}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla incidents
+\multicolumn{4}{|c|}{\textbf{tabla incidents}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (incidents)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del incidente \\
+\hline
+\textbf{ticket\_code} & \texttt{varchar(30)} & NOT NULL & Código del ticket \\
+\hline
+\textbf{equipment\_id (equipment)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del equipo \\
+\hline
+\textbf{loan\_item\_id (loan\_items)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del ítem prestado \\
+\hline
+\textbf{reported\_by\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario que reportó \\
+\hline
+\textbf{assigned\_technician\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del técnico asignado \\
+\hline
+\textbf{title} & \texttt{varchar(150)} & NOT NULL & Título del incidente \\
+\hline
+\textbf{description} & text & NOT NULL & Descripción del incidente \\
+\hline
+\textbf{type} & \texttt{enum( 'hardware', 'software', 'daño\_fisico', 'desgaste\_ natural', 'perdida\_ accesorio', 'mantenimiento\_ preventivo')} & NOT NULL, DEFAULT 'hardware' & Tipo de incidente \\
+\hline
+\textbf{priority} & \texttt{enum('baja', 'media', 'alta', 'critica')} & NOT NULL, DEFAULT 'media' & Prioridad del incidente \\
+\hline
+\textbf{status} & \texttt{enum ('reportado', 'asignado', 'en\_diagnostico', 'en\_reparacion', 'resuelto', 'baja\_definitiva','cancelado')} & NOT NULL, DEFAULT 'reportado' & Estado del incidente \\
+\hline
+\textbf{diagnostic} & text & NULL & Diagnóstico del incidente \\
+\hline
+\textbf{solution\_applied} & text & NULL & Solución aplicada \\
+\hline
+\textbf{estimated\_cost} & \texttt{decimal(10,2)} & NULL & Costo estimado \\
+\hline
+\textbf{actual\_cost} & \texttt{decimal(10,2)} & NULL & Costo real \\
+\hline
+\textbf{reported\_at} & timestamp & NOT NULL, DEFAULT CURRENT\_TIMESTAMP & Fecha de reporte \\
+\hline
+\textbf{occurred\_at} & timestamp & NULL & Fecha de ocurrencia \\
+\hline
+\textbf{affected\_area} & \texttt{varchar(150)} & NULL & Área afectada \\
+\hline
+\textbf{reproducible} & \texttt{enum('si', 'no', 'no\_aplica')} & NOT NULL, DEFAULT 'no\_aplica' & Reproducible \\
+\hline
+\textbf{impact} & text & NULL & Impacto \\
+\hline
+\textbf{evidence\_paths} & longtext & NULL & Rutas de evidencia \\
+\hline
+\textbf{resolved\_at} & timestamp & NULL & Fecha de resolución \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  incidents}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla incident_comments
+\multicolumn{4}{|c|}{\textbf{tabla incident\_comments}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (incident\_comments)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del comentario del incidente \\
+\hline
+\textbf{incident\_id (incidents)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del incidente \\
+\hline
+\textbf{user\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario \\
+\hline
+\textbf{comment} & text & NOT NULL & Comentario \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  incident\_comments}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla incident_logs
+\multicolumn{4}{|c|}{\textbf{tabla incident\_logs}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (incident\_logs)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del registro del incidente \\
+\hline
+\textbf{incident\_id (incidents)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del incidente \\
+\hline
+\textbf{technician\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del técnico \\
+\hline
+\textbf{activity} & \texttt{varchar(150)} & NOT NULL & Actividad \\
+\hline
+\textbf{notes} & text & NULL & Notas \\
+\hline
+\textbf{status\_before} & \texttt{varchar(40)} & NULL & Estado antes \\
+\hline
+\textbf{status\_after} & \texttt{varchar(40)} & NULL & Estado después \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  incident\_logs}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla jobs
+\multicolumn{4}{|c|}{\textbf{tabla jobs}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (jobs)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del trabajo \\
+\hline
+\textbf{queue} & \texttt{varchar(255)} & NOT NULL & Cola \\
+\hline
+\textbf{payload} & longtext & NOT NULL & Carga útil \\
+\hline
+\textbf{attempts} & \texttt{tinyint(3)} & NOT NULL & Intentos \\
+\hline
+\textbf{reserved\_at} & \texttt{int(10)} & NULL & Reservado a \\
+\hline
+\textbf{available\_at} & \texttt{int(10)} & NOT NULL & Disponible a \\
+\hline
+\textbf{created\_at} & \texttt{int(10)} & NOT NULL & Creado a \\
+\hline
+
+\caption{Diccionario de datos:  jobs}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla job_batches
+\multicolumn{4}{|c|}{\textbf{tabla job\_batches}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (job\_batches)} & \texttt{varchar(255)} & PRIMARY KEY, NOT NULL  & Identificador del lote de trabajos \\
+\hline
+\textbf{name} & \texttt{varchar(255)} & NOT NULL & Nombre \\
+\hline
+\textbf{total\_jobs} & \texttt{int(11)} & NOT NULL & Trabajos totales \\
+\hline
+\textbf{pending\_jobs} & \texttt{int(11)} & NOT NULL & Trabajos pendientes \\
+\hline
+\textbf{failed\_jobs} & \texttt{int(11)} & NOT NULL & Trabajos fallidos \\
+\hline
+\textbf{failed\_job\_ids} & longtext & NOT NULL & IDs de trabajos fallidos \\
+\hline
+\textbf{options} & mediumtext & NULL & Opciones \\
+\hline
+\textbf{cancelled\_at} & \texttt{int(11)} & NULL & Cancelado a \\
+\hline
+\textbf{created\_at} & \texttt{int(11)} & NOT NULL & Creado a \\
+\hline
+\textbf{finished\_at} & \texttt{int(11)} & NULL & Finalizado a \\
+\hline
+
+\caption{Diccionario de datos:  job\_batches}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla loans
+\multicolumn{4}{|c|}{\textbf{tabla loans}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (loans)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del préstamo \\
+\hline
+\textbf{folio} & \texttt{varchar(30)} & NOT NULL & Folio \\
+\hline
+\textbf{user\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario \\
+\hline
+\textbf{equipment\_kit\_ id (equipment\_kits)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del kit de equipo \\
+\hline
+\textbf{authorized\_by\_ id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que autorizó \\
+\hline
+\textbf{supervisor\_ approved\_by\_ id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del supervisor que aprobó \\
+\hline
+\textbf{supervisor\_ approved\_at} & timestamp & NULL & Fecha en la que fue aprobado por supervisor \\
+\hline
+\textbf{dispatched\_by\_ id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que despachó \\
+\hline
+\textbf{received\_by\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que recibió \\
+\hline
+\textbf{purpose} & text & NOT NULL & Propósito del prestamo \\
+\hline
+\textbf{location\_of\_use} & \texttt{varchar(120)} & NULL & Ubicación de uso \\
+\hline
+\textbf{request\_date} & timestamp & NOT NULL, DEFAULT CURRENT\_TIMESTAMP & Fecha de solicitud \\
+\hline
+\textbf{loan\_date} & timestamp & NULL & Fecha del préstamo \\
+\hline
+\textbf{expected\_return\_ date} & timestamp & NOT NULL & Fecha de devolución esperada \\
+\hline
+\textbf{actual\_return\_ cdate} & timestamp & NULL & Fecha de devolución actual \\
+\hline
+\textbf{status} & \texttt{enum ('solicitado', 'aprobado', 'rechazado', 'entregado', 'devuelto', 'devuelto\_con\_ observacion', 'vencido', 'cancelado')} & NOT NULL, DEFAULT 'solicitado' & Estado del préstamo \\
+\hline
+\textbf{requires\_superv isor\_approval} & \texttt{tinyint(1)} & NOT NULL, DEFAULT 0 & Requiere aprobación de supervisor \\
+\hline
+\textbf{rejection\_reason} & text & NULL & Motivo de rechazo \\
+\hline
+\textbf{rejection\_alert\_ dismissed\_at} & timestamp & NULL & Fecha en la que se descartó la alerta de rechazo \\
+\hline
+\textbf{observations} & text & NULL & Observaciones \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  loans}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla loan_items
+\multicolumn{4}{|c|}{\textbf{tabla loan\_items}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (loan\_items)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del ítem del préstamo \\
+\hline
+\textbf{loan\_id (loans)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del préstamo \\
+\hline
+\textbf{equipment\_id (equipment)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del equipo \\
+\hline
+\textbf{quantity} & \texttt{int(10)} & NOT NULL, DEFAULT 1 & Cantidad \\
+\hline
+\textbf{condition\_on\_ loan} & \texttt{enum ('excelente', 'bueno', 'regular')} & NOT NULL, DEFAULT 'bueno' & Condición del equipo al ser prestado \\
+\hline
+\textbf{condition\_on\_ return} & \texttt{enum ('excelente', 'bueno', 'regular', 'dañado', 'incompleto')} & NULL & Condición del equipo al ser devuelto \\
+\hline
+\textbf{accessories\_ included} & \texttt{varchar(255)} & NULL & Accesorios incluidos \\
+\hline
+\textbf{notes\_on\_loan} & text & NULL & Notas sobre el préstamo \\
+\hline
+\textbf{notes\_on\_ return} & text & NULL & Notas sobre la devolución \\
+\hline
+\textbf{damage\_ description} & text & NULL & Descripción del daño \\
+\hline
+\textbf{returned\_at} & timestamp & NULL & Fecha de devolución \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  loan\_items}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla migrations
+\multicolumn{4}{|c|}{\textbf{tabla migration}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (migrations)} & \texttt{int(10)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la migración \\
+\hline
+\textbf{migration} & \texttt{varchar(255)} & NOT NULL & Nombre de la migración \\
+\hline
+\textbf{batch} & \texttt{int(11)} & NOT NULL & Lote de la migración \\
+\hline
+
+\caption{Diccionario de datos:  migrations}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla movimientos_refacciones
+\multicolumn{4}{|c|}{\textbf{tabla movimientos\_refacciones}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (movimientos\_refacciones)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del movimiento de refacciones \\
+\hline
+\textbf{refaccion\_id (refacciones)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID de la refacción \\
+\hline
+\textbf{incident\_id (incidents)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del incidente \\
+\hline
+\textbf{solicitud\_ refaccion\_id (solicitudes\_refacciones)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID de la solicitud de refacción \\
+\hline
+\textbf{user\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario \\
+\hline
+\textbf{tipo} & \texttt{enum('entrada', 'salida')} & NOT NULL & Tipo de movimiento \\
+\hline
+\textbf{cantidad} & \texttt{int(10)} & NOT NULL & Cantidad \\
+\hline
+\textbf{notas} & \texttt{varchar(500)} & NULL & Notas \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  movimientos\_refacciones}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla notifications
+\multicolumn{4}{|c|}{\textbf{tabla notifications}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (notifications)} & \texttt{char(36)} & PRIMARY KEY, NOT NULL & Identificador de la notificación \\
+\hline
+\textbf{type} & \texttt{varchar(255)} & NOT NULL & Tipo de notificación \\
+\hline
+\textbf{notifiable\_type} & \texttt{varchar(255)} & NOT NULL & Tipo de entidad notificable \\
+\hline
+\textbf{notifiable\_id} & \texttt{bigint(20)} & NOT NULL & ID de la entidad notificable \\
+\hline
+\textbf{data} & text & NOT NULL & Datos de la notificación \\
+\hline
+\textbf{read\_at} & timestamp & NULL & Fecha en la que se leyó la notificación \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  notifications}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla password_reset_tokens
+\multicolumn{4}{|c|}{\textbf{tabla password\_reset\_tokens}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{email} & \texttt{varchar(255)} & NOT NULL & Correo electrónico \\
+\hline
+\textbf{token} & \texttt{varchar(255)} & NOT NULL & Token de restablecimiento de contraseña \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline 
+
+\caption{Diccionario de datos:  password\_reset\_tokens}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla payment_tickets
+\multicolumn{4}{|c|}{\textbf{tabla payment\_tickets}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (payment\_tickets)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del ticket de pago \\
+\hline
+\textbf{ticket\_code} & \texttt{varchar(30)} & NOT NULL & Código del ticket \\
+\hline
+\textbf{loan\_id (loans)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del préstamo \\
+\hline
+\textbf{loan\_item\_id (loan\_items)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del artículo del préstamo \\
+\hline
+\textbf{user\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario \\
+\hline
+\textbf{equipment\_id (equipment)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del equipo \\
+\hline
+\textbf{created\_by\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario que creó el ticket \\
+\hline
+\textbf{paid\_by\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que pagó el ticket \\
+\hline
+\textbf{reason} & text & NOT NULL & Motivo \\
+\hline
+\textbf{amount\_due} & \texttt{decimal(10,2)} & NOT NULL, DEFAULT 0.00 & Monto debido \\
+\hline
+\textbf{status} & \texttt{enum ('pendiente', 'pagado', 'cancelado')} & NOT NULL, DEFAULT 'pendiente' & Estado \\
+\hline
+\textbf{paid\_at} & timestamp & NULL & Fecha de pago \\
+\hline
+\textbf{notes} & text & NULL & Notas \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  payment\_tickets}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla refacciones
+\multicolumn{4}{|c|}{\textbf{tabla refacciones}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (refacciones)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la refacción \\
+\hline
+\textbf{nombre} & \texttt{varchar(150)} & NOT NULL & Nombre \\
+\hline
+\textbf{codigo} & \texttt{varchar(60)} & NOT NULL & Código \\
+\hline
+\textbf{compatibilidad} & text & NULL & Compatibilidad \\
+\hline
+\textbf{descripcion} & text & NULL & Descripción \\
+\hline
+\textbf{stock} & \texttt{int(10)} & NOT NULL, DEFAULT 0 & Stock \\
+\hline
+\textbf{estado} & \texttt{enum('activa', 'inactiva')} & NOT NULL, DEFAULT 'activa' & Estado \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  refacciones}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla sanctions
+\multicolumn{4}{|c|}{\textbf{tabla sanctions}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (sanctions)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la sanción \\
+\hline
+\textbf{user\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario \\
+\hline
+\textbf{loan\_id (loans)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del préstamo \\
+\hline
+\textbf{loan\_item\_id (loan\_items)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del artículo del préstamo \\
+\hline
+\textbf{incident\_id (incidents)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del incidente \\
+\hline
+\textbf{applied\_by\_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que aplicó la sanción \\
+\hline
+\textbf{is\_automatic} & \texttt{tinyint(1)} & NOT NULL, DEFAULT 0 & Es automática \\
+\hline
+\textbf{sanction\_type} & \texttt{varchar(50)} & NOT NULL, DEFAULT 'advertencia' & Tipo de sanción \\
+\hline
+\textbf{reason} & text & NOT NULL & Motivo \\
+\hline
+\textbf{start\_date} & date & NOT NULL & Fecha de inicio \\
+\hline
+\textbf{end\_date} & date & NULL & Fecha de finalización \\
+\hline
+\textbf{amount\_to\_pay} & \texttt{decimal(10,2)} & NULL & Monto a pagar \\
+\hline
+\textbf{is\_paid} & \texttt{tinyint(1)} & NOT NULL, DEFAULT 0 & Guarda si está pagada \\
+\hline
+\textbf{status} & \texttt{enum('activa', 'cumplida', 'cancelada')} & NOT NULL, DEFAULT 'activa' & Estado de la sanción \\
+\hline
+\textbf{resolution\_note} & text & NULL & Nota de resolución \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  sanctions}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla sessions
+\multicolumn{4}{|c|}{\textbf{tabla sessions}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (sessions)} & \texttt{varchar(255)} & PRIMARY KEY, NOT NULL & Identificador de la sesión \\
+\hline
+\textbf{user\_id} & \texttt{bigint(20)} & NULL & ID del usuario \\
+\hline
+\textbf{ip\_address} & \texttt{varchar(45)} & NULL & Dirección IP \\
+\hline
+\textbf{user\_agent} & text & NULL & Agente de usuario \\
+\hline
+\textbf{payload} & longtext & NOT NULL & Contenido de la sesión \\
+\hline
+\textbf{last\_activity} & \texttt{int(11)} & NOT NULL & Última actividad \\
+\hline
+
+\caption{Diccionario de datos:  sessions}
+\end{xltabular}
+
+
+
+\begin{xltabular}{\textwidth}{
+|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
+|>{\hsize=.8\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
+|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
+\hline %tabla solicitudes_refacciones
+\multicolumn{4}{|c|}{\textbf{tabla solicitudes\_refacciones}} \\
+\hline
+\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\textbf{id (solicitudes\_refacciones)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la solicitud \\
+\hline
+\textbf{incident\_id (incidents)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del incidente \\
+\hline
+\textbf{refaccion\_id (refacciones)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID de la refacción \\
+\hline
+\textbf{solicitada\_por \_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NOT NULL & ID del usuario que solicitó \\
+\hline
+\textbf{cantidad} & \texttt{int(10)} & NOT NULL & Cantidad solicitada \\
+\hline
+\textbf{justificacion} & \texttt{varchar(500)} & NOT NULL & Justificación de la solicitud \\
+\hline
+\textbf{estado} & \texttt{enum( 'pendiente', 'surtida', 'rechazada')} & NOT NULL, DEFAULT 'pendiente' & Estado de la solicitud \\
+\hline
+\textbf{atendida\_por \_id (users)} & \texttt{bigint(20)} & FOREIGN KEY, NULL & ID del usuario que atendió la solicitud \\
+\hline
+\textbf{atendida\_at} & timestamp & NULL & Fecha de atención \\
+\hline
+\textbf{nota\_revision} & \texttt{varchar(500)} & NULL & Nota de revisión \\
+\hline
+\textbf{created\_at} & timestamp & NULL & Fecha de creación \\
+\hline
+\textbf{updated\_at} & timestamp & NULL & Fecha de actualización \\
+\hline
+
+\caption{Diccionario de datos:  solicitudes\_refacciones}
+\end{xltabular}
+
+\textbf{Tabla: Usuarios} 
+Esta tabla almacena información de los usuarios del sistema, con los siguientes atributos: 
+\textbf{id:} Identificador único del usuario, definido como clave primaria (PRMARY KEY), no nulo (NOT NULL) y con incremento automático (AUTO\_INCREMENT). 
+
+\textbf{name:} Nombre de usuario utilizado para autenticación, con restricion no nulo (NOT NULL). 
+    
+\textbf{email:} Correo electrónico del usuario, con restricción de valor único (UNIQUE) y no nulo (NOT NULL).
+
+\textbf{email\_verified\_at:} Fecha y hora en que el correo electrónico fue verificado, permitiendo valores nulos (NULL).
+
+\textbf{password:} Almacena la contraseña del usuario en formato cifrado, no permitiendo valores nulos (NOT NULL). 
+
+\textbf{role:} Define el rol del usuario dentro del sistema, con restricción no nulo (NOT NULL).
+
+\textbf{user\_type:} Especifica el tipo de usuario, con restricción no nulo (NOT NULL).
+
+\textbf{institutional\_id:} Identificador de la institución a la que pertenece el usuario, con restricción no nulo (NOT NULL).
+
+\textbf{career\_or\_department:} Indica la carrera o departamento del usuario, permitiendo valores nulos (NULL).
+
+\textbf{phone:} Número de teléfono del usuario, permitiendo valores nulos (NULL).
+
+\textbf{status:} Indica el estado del usuario (activo o inactivo), con restricción no nulo (NOT NULL).
+
+\textbf{remember\_token:} Token utilizado para recordar la sesión del usuario, permitiendo valores nulos (NULL).
+
+\textbf{created\_at:} Fecha y hora de creación del registro del usuario, permitiendo valores nulos (NULL).
+
+\textbf{updated\_at:} Fecha y hora de la última actualización del registro del usuario, permitiendo valores nulos (NULL).
+
+\textbf{registration\_status:} Indica el estado del registro del usuario (pendiente, aprobado o rechazado), con restricción no nulo (NOT NULL).
+
+\textbf{registration\_reviewed\_by\_id:} Identificador del usuario que revisó el registro, permitiendo valores nulos (NULL).
+
+\textbf{registration\_reviewed\_at:} Fecha y hora en que se revisó el registro, permitiendo valores nulos (NULL).
+
+\textbf{registration\_rejection\_reason:} Motivo del rechazo del registro, permitiendo valores nulos (NULL).
+
+\textbf{Tabla: activity\_logs}
+Registra los eventos y actividades realizadas por los usuarios dentro del sistema.
+atributos:
+\textbf{id:} Identificador de registros de actividades, de tipo bigint (20), con restricciones NOT NULL, AUTO\_INCREMENT.
+\textbf{user\_id (Id users):} Identificador único de usuario, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL, AUTO INCREMENT.
+\textbf{event:} Guarda eventos que hace el usuario, de tipo Varchar(100), con restricción NOT NULL.
+\textbf{subject\_type:} Guarda dónde se hizo el evento, de tipo Varchar(255), permitiendo valores NULL.
+\textbf{subject\_id:} Guarda el ID del objeto relacionado con el evento, de tipo bigint (20), permitiendo valores NULL.
+\textbf{metadata:} Campo para almacenar información adicional sobre el evento, de tipo longtext, permitiendo valores NULL.
+\textbf{created\_at:} Registro de la fecha y hora en que se creó el registro, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Registro de la fecha y hora en que se actualizó el registro, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: audit\_logs}
+Almacena registros de auditoría y trazabilidad forense de las acciones ejecutadas sobre entidades del sistema.
+atributos:
+\textbf{id:} Identificador de registros de auditoría, de tipo bigint (20), con restricciones NOT NULL, AUTO\_INCREMENT.
+\textbf{event\_folio:} Identificador único del evento forense, de tipo Varchar (40), con restricción NOT NULL.
+\textbf{user\_id:} ID del usuario que realizó el evento, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{entity\_type:} Registra el tipo de entidad afectada: Equipment, Loan, Incident, User, Sanction, de tipo Varchar (60), con restricción NOT NULL.
+\textbf{entity\_id:} ID de la entidad afectada, de tipo bigint (20), permitiendo valores NULL.
+\textbf{action:} Acción ejecutada: CREAR, ACTUALIZAR, BAJA, PRESTAR, DEVOLVER, LOGIN, de tipo Varchar (60), con restricción NOT NULL.
+\textbf{ip\_address:} Guarda la dirección IP de origen, de tipo Varchar(45), permitiendo valores NULL.
+\textbf{user\_agent:} Cliente o navegador del operador, de tipo text, permitiendo valores NULL.
+\textbf{description:} Resumen descriptivo del movimiento, de tipo text, con restricción NOT NULL.
+\textbf{diff\_payload:} Diferencial de cambios antes y después, de tipo longtext, permitiendo valores NULL.
+\textbf{risk\_level:} Nivel de riesgo del evento (enum: 'normal', 'advertencia', 'critico'), de tipo enum, con restricción NOT NULL.
+\textbf{created\_at:} Fecha y hora de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: Categorías}
+Define las categorías de los equipos o elementos del catálogo dentro del sistema.
+atributos:
+\textbf{id:} Identificador de la categoría, de tipo bigint (20), con restricciones AUTO\_INCREMENT, NOT NULL.
+\textbf{name:} Nombre de la categoría, de tipo Varchar(255), con restricción NOT NULL.
+\textbf{code:} Código de categoría, ej. LAP, PROY, NET, PER, de tipo Varchar(20), con restricción NOT NULL.
+\textbf{description:} Descripción de la categoría, de tipo text, permitiendo valores NULL.
+\textbf{is\_active:} Indica si la categoría está activa, de tipo tinyint (1), con restricción NOT NULL.
+\textbf{created\_at:} Fecha y hora de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: damage\_reports}
+Registra los informes de daños detectados en equipos prestados, su revisión y seguimiento.
+atributos:
+\textbf{id:} Identificador de informes de daño, de tipo bigint (20), con restricciones AUTO\_INCREMENT, NOT NULL.
+\textbf{report\_code:} Código del informe de daño, de tipo Varchar (40), con restricción NOT NULL.
+\textbf{loan\_id:} ID del préstamo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{loan\_item\_id:} ID del ítem prestado, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{equipment\_id:} ID del equipo, de tipo text, con restricciones FOREIGN KEY, NOT NULL.
+\textbf{reported\_by\_id:} ID del usuario que reportó, de tipo text, con restricciones FOREIGN KEY, NOT NULL.
+\textbf{condition:} Condición del equipo, de tipo Varchar(30), con restricción NOT NULL.
+\textbf{notes:} Notas sobre el informe, de tipo text, con restricción NOT NULL.
+\textbf{status:} Estado del equipo, de tipo Varchar(30), con restricción NOT NULL.
+\textbf{incident\_id:} ID del incidente relacionado, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{reviewed\_by\_id:} ID del usuario que revisó, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{reviewed\_at:} Fecha y hora de revisión, de tipo timestamp, permitiendo valores NULL.
+\textbf{review\_notes:} Notas de revisión, de tipo text, permitiendo valores NULL.
+\textbf{created\_at:} Fecha y hora de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: equipment}
+Almacena la información detallada del inventario de equipos, disponibilidad, estado físico y funcional, ubicación y garantía.
+atributos:
+\textbf{id:} Identificador del equipo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO\_INCREMENT.
+\textbf{category\_id:} ID de la categoría a la que pertenece, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{inventory\_code:} Código de activo o patrimonio universitario, de tipo varchar(50), con restricción NOT NULL.
+\textbf{serial\_number:} Número de serie de fabricante, de tipo varchar(80), con restricción NOT NULL.
+\textbf{name:} Nombre del equipo, de tipo varchar(255), con restricción NOT NULL.
+\textbf{brand:} Marca de fabricación del equipo, de tipo varchar (60), con restricción NOT NULL.
+\textbf{model:} Modelo del equipo, de tipo varchar(60), con restricción NOT NULL.
+\textbf{specifications:} Especificaciones técnicas, de tipo text, permitiendo valores NULL.
+\textbf{image\_url:} URL de la imagen del equipo, de tipo varchar(255), permitiendo valores NULL.
+\textbf{stock:} Cantidad en stock, de tipo int (10), con restricciones NOT NULL, DEFAULT 1.
+\textbf{available\_stock:} Cantidad disponible, de tipo int (10), con restricciones NOT NULL, DEFAULT 1.
+\textbf{status:} Estado del equipo, de tipo varchar(30), con restricciones NOT NULL, DEFAULT 'disponible'.
+\textbf{functional\_status:} Estado funcional del equipo, de tipo varchar(32), con restricciones NOT NULL, DEFAULT 'funcional'.
+\textbf{physical\_condition:} Condición física del equipo (enum: 'excelente', 'bueno', 'regular', 'malo'), de tipo enum, con restricciones NOT NULL, DEFAULT 'excelente'.
+\textbf{location:} Ubicación del equipo, de tipo varchar(100), con restricciones NOT NULL, DEFAULT 'Almacén Central de TI'.
+\textbf{acquisition\_date:} Fecha de adquisición, de tipo date, permitiendo valores NULL.
+\textbf{warranty\_until:} Fecha de vencimiento de la garantía, de tipo date, permitiendo valores NULL.
+\textbf{warranty\_details:} Detalles de la garantía, de tipo text, permitiendo valores NULL.
+\textbf{notes:} Notas sobre el equipo, de tipo text, permitiendo valores NULL.
+\textbf{created\_at:} Fecha y hora de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: equipment\_kits}
+Define los kits de equipos agrupados para facilitar su gestión y préstamo.
+atributos:
+\textbf{id:} Identificador del kit de equipo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{code:} Código del kit, de tipo varchar (50), con restricción NOT NULL.
+\textbf{name:} Nombre del kit, de tipo varchar(150), con restricción NOT NULL.
+\textbf{description:} Descripción del kit, de tipo text, permitiendo valores NULL.
+\textbf{image\_url:} URL de la imagen del kit, de tipo varchar(500), permitiendo valores NULL.
+\textbf{is\_active:} Indica si el kit está activo, de tipo tinyint (1), con restricciones NOT NULL, DEFAULT 1.
+\textbf{created\_at:} Fecha y hora de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: equipment\_kit\_items}
+Detalla los elementos, equipos o categorías que conforman cada kit de equipo.
+atributos:
+\textbf{id:} Identificador del ítem del kit de equipo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO\_INCREMENT.
+\textbf{equipment\_kit\_id:} ID del kit de equipo al que pertenece, de tipo bigint (20) (registrado como ibigint (20) en el documento), con restricciones FOREIGN KEY, NULL.
+\textbf{label:} Etiqueta del ítem, de tipo varchar(120), con restricción NOT NULL.
+\textbf{equipment\_id:} ID del equipo al que pertenece, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{category\_id:} ID de la categoría a la que pertenece, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{match\_keyword:} Palabra clave para coincidencia, de tipo varchar(100), permitiendo valores NULL.
+\textbf{quantity:} Cantidad, de tipo int (10), con restricciones NOT NULL, DEFAULT 1.
+\textbf{created\_at:} Fecha y hora de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: failed\_jobs}
+Almacena el registro de tareas en cola que fallaron durante su ejecución.
+atributos:
+\textbf{id:} Identificador de la tarea fallida, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{uuid:} UUID de la tarea fallida, de tipo varchar(255), con restricción NOT NULL.
+\textbf{connection:} Conexión a la cola de tareas, de tipo text, con restricción NOT NULL.
+\textbf{queue:} Cola de tareas, de tipo text, con restricción NOT NULL.
+\textbf{payload:} Payload de la tarea fallida, de tipo longtext, con restricción NOT NULL.
+\textbf{exception:} Excepción ocurrida, de tipo longtext, con restricción NOT NULL.
+\textbf{failed\_at:} Fecha y hora del fallo, de tipo timestamp, con restricciones NOT NULL, DEFAULT CURRENT TIMESTAMP.
+
+
+\textbf{Tabla: incidents}
+Gestiona los incidentes reportados sobre equipos o préstamos, incluyendo prioridad, estado, diagnóstico, costos y resolución.
+atributos:
+\textbf{id:} Identificador del incidente, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{ticket\_code:} Código del ticket, de tipo varchar(30), con restricción NOT NULL.
+\textbf{equipment\_id:} ID del equipo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{loan\_item\_id:} ID del ítem prestado, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{reported\_by\_id:} ID del usuario que reportó, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{assigned\_technician\_id:} ID del técnico asignado, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{title:} Título del incidente, de tipo varchar(150), con restricción NOT NULL.
+\textbf{description:} Descripción del incidente, de tipo text, con restricción NOT NULL.
+\textbf{type:} Tipo de incidente (enum: 'hardware', 'software', 'daño\_fisico', 'desgaste\_natural', 'perdida\_accesorio', 'mantenimiento preventivo'), de tipo enum, con restricciones NOT NULL, DEFAULT 'hardware'.
+\textbf{priority:} Prioridad del incidente (enum: 'baja', 'media', 'alta', 'critica'), de tipo enum, con restricciones NOT NULL, DEFAULT 'media'.
+\textbf{status:} Estado del incidente (enum: 'reportado', 'asignado', 'en\_diagnostico', 'en\_reparacion', 'resuelto', 'baja\_definitiva', 'cancelado'), de tipo enum, con restricciones NOT NULL, DEFAULT 'reportado'.
+\textbf{diagnostic:} Diagnóstico del incidente, de tipo text, permitiendo valores NULL.
+\textbf{solution\_applied:} Solución aplicada, de tipo text, permitiendo valores NULL.
+\textbf{estimated\_cost:} Costo estimado, de tipo decimal (10,2), permitiendo valores NULL.
+\textbf{actual\_cost:} Costo real, de tipo decimal (10,2), permitiendo valores NULL.
+\textbf{reported\_at:} Fecha de reporte, de tipo timestamp, con restricciones NOT NULL, DEFAULT CURRENT TIMESTAMP.
+\textbf{occurred\_at:} Fecha de ocurrencia, de tipo timestamp, permitiendo valores NULL.
+\textbf{affected\_area:} Área afectada, de tipo varchar(150), permitiendo valores NULL.
+\textbf{reproducible:} Indica si es reproducible (enum: 'si', 'no', 'no\_aplica'), de tipo enum, con restricciones NOT NULL, DEFAULT 'no\_aplica'.
+\textbf{impact:} Impacto, de tipo text, permitiendo valores NULL.
+\textbf{evidence\_paths:} Rutas de evidencia, de tipo longtext, permitiendo valores NULL.
+\textbf{resolved\_at:} Fecha de resolución, de tipo timestamp, permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: incident\_comments}
+Almacena los comentarios realizados por usuarios sobre un incidente.
+atributos:
+\textbf{id:} Identificador del comentario del incidente, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{incident\_id:} ID del incidente, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{user\_id:} ID del usuario, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{comment:} Comentario, de tipo text, con restricción NOT NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: incident\_logs}
+Registra la bitácora de actividades y cambios de estado durante la atención de un incidente.
+atributos:
+\textbf{id:} Identificador del registro del incidente, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO\_INCREMENT.
+\textbf{incident\_id:} ID del incidente, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{technician\_id:} ID del técnico, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{activity:} Actividad, de tipo varchar(150), con restricción NOT NULL.
+\textbf{notes:} Notas, de tipo text, permitiendo valores NULL.
+\textbf{status\_before:} Estado antes, de tipo varchar (40), permitiendo valores NULL.
+\textbf{status\_after:} Estado después, de tipo varchar(40), permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.
+
+
+\textbf{Tabla: jobs}
+Almacena los trabajos en cola pendientes o en procesamiento dentro del sistema.
+atributos:
+\textbf{id:} Identificador del trabajo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{queue:} Cola, de tipo varchar(255), con restricción NOT NULL.
+\textbf{payload:} Carga útil, de tipo longtext, con restricción NOT NULL.
+\textbf{attempts:} Intentos, de tipo tinyint (3), con restricción NOT NULL.
+\textbf{reserved\_at:} Reservado a, de tipo int (10), permitiendo valores NULL.
+\textbf{available\_at:} Disponible a, de tipo int (10), con restricción NOT NULL.
+\textbf{created\_at:} Creado a, de tipo int (10), con restricción NOT NULL.
+
+
+\textbf{Tabla: job\_batches}
+Gestiona los lotes de trabajos ejecutados en conjunto y su estado de avance.
+atributos:
+\textbf{id:} Identificador del lote de trabajos, de tipo varchar(255), con restricciones PRIMARY KEY, NOT NULL.
+\textbf{name:} Nombre, de tipo varchar(255), con restricción NOT NULL.
+\textbf{total\_jobs:} Trabajos totales, de tipo int (11), con restricción NOT NULL.
+\textbf{pending\_jobs:} Trabajos pendientes, de tipo int (11), con restricción NOT NULL.
+\textbf{failed\_jobs:} Trabajos fallidos, de tipo int (11), con restricción NOT NULL.
+\textbf{failed\_job\_ids:} IDs de trabajos fallidos, de tipo longtext, con restricción NOT NULL.
+\textbf{options:} Opciones, de tipo mediumtext, permitiendo valores NULL.
+\textbf{cancelled\_at:} Cancelado a, de tipo int (11), permitiendo valores NULL.
+\textbf{created\_at:} Creado a, de tipo int (11), con restricción NOT NULL.
+\textbf{finished\_at:} Finalizado a, de tipo int (11), permitiendo valores NULL.
+
+
+\textbf{Tabla: loans}
+Administra las solicitudes, autorizaciones, entregas, devoluciones y estados de los préstamos de equipos o kits.
+atributos:
+\textbf{id:} Identificador del préstamo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{folio:} Folio, de tipo varchar(30), con restricción NOT NULL.
+\textbf{user\_id:} ID del usuario, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{equipment\_kit\_id:} ID del kit de equipo, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{authorized\_by\_id:} ID del usuario que autorizó, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{supervisor\_approved\_by\_id:} ID del supervisor que aprobó, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{supervisor\_approved\_at:} Fecha en la que fue aprobado por supervisor, de tipo timestamp, permitiendo valores NULL.
+\textbf{dispatched\_by\_id:} ID del usuario que despachó, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{received\_by\_id:} ID del usuario que recibió, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{purpose:} Propósito del préstamo, de tipo text, con restricción NOT NULL.
+\textbf{location\_of\_use:} Ubicación de uso, de tipo varchar(120), permitiendo valores NULL.
+\textbf{request\_date:} Fecha de solicitud, de tipo timestamp, con restricciones NOT NULL, DEFAULT CURRENT TIMESTAMP.
+\textbf{loan\_date:} Fecha del préstamo, de tipo timestamp, permitiendo valores NULL.
+\textbf{expected\_return\_date:} Fecha de devolución esperada, de tipo timestamp, con restricción NOT NULL.
+\textbf{actual\_return\_date:} Fecha de devolución actual, de tipo timestamp, permitiendo valores NULL.
+\textbf{status:} Estado del préstamo (enum: 'solicitado', 'aprobado', 'rechazado', 'entregado', 'devuelto', 'devuelto\_con\_observacion', 'vencido', 'cancelado'), de tipo enum, con restricciones NOT NULL, DEFAULT 'solicitado'.
+\textbf{requires\_supervisor\_approval:} Requiere aprobación de supervisor, de tipo tinyint (1), con restricciones NOT NULL, DEFAULT 0.
+\textbf{rejection\_reason:} Motivo de rechazo, de tipo text, permitiendo valores NULL.
+\textbf{rejection\_alert\_dismissed\_at:} Fecha en la que se descartó la alerta de rechazo, de tipo timestamp, permitiendo valores NULL.
+\textbf{observations:} Observaciones, de tipo text, permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: loan\_items}
+Detalla los equipos específicos incluidos en cada préstamo, su cantidad, condiciones al prestar y devolver, accesorios y observaciones.
+atributos:
+\textbf{id:} Identificador del ítem del préstamo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{loan\_id:} ID del préstamo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{equipment\_id:} ID del equipo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{quantity:} Cantidad, de tipo int (10), con restricciones NOT NULL, DEFAULT 1.
+\textbf{condition\_on\_loan:} Condición del equipo al ser prestado (enum: 'excelente', 'bueno', 'regular'), de tipo enum, con restricciones NOT NULL, DEFAULT 'bueno'.
+\textbf{condition\_on\_return:} Condición del equipo al ser devuelto (enum: 'excelente', 'bueno', 'regular', 'dañado', 'incompleto'), de tipo enum, permitiendo valores NULL.
+\textbf{accessories\_included:} Accesorios incluidos, de tipo varchar(255), permitiendo valores NULL.
+\textbf{notes\_on\_loan:} Notas sobre el préstamo, de tipo text, permitiendo valores NULL.
+\textbf{notes\_on\_return:} Notas sobre la devolución, de tipo text, permitiendo valores NULL.
+\textbf{damage\_description:} Descripción del daño, de tipo text, permitiendo valores NULL.
+\textbf{returned\_at:} Fecha de devolución, de tipo timestamp, permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: migrations}
+Lleva el control de las migraciones de base de datos ejecutadas en el sistema.
+atributos:
+\textbf{id:} Identificador de la migración, de tipo int (10), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{migration:} Nombre de la migración, de tipo varchar(255), con restricción NOT NULL.
+\textbf{batch:} Lote de la migración, de tipo int (11), con restricción NOT NULL.  
+
+
+\textbf{Tabla: movimientos\_refacciones}
+Registra las entradas y salidas de refacciones vinculadas a incidentes, solicitudes de refacciones y usuarios.
+atributos:
+\textbf{id:} Identificador del movimiento de refacciones, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{refaccion\_id:} ID de la refacción, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{incident\_id:} ID del incidente, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{solicitud\_refaccion\_id:} ID de la solicitud de refacción, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{user\_id:} ID del usuario, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{tipo:} Tipo de movimiento (enum: 'entrada', 'salida'), de tipo enum, con restricción NOT NULL.
+\textbf{cantidad:} Cantidad, de tipo int (10), con restricción NOT NULL.
+\textbf{notas:} Notas, de tipo varchar(500), permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: notifications}
+Almacena las notificaciones enviadas a las entidades o usuarios del sistema y su estado de lectura.
+atributos:
+\textbf{id:} Identificador de la notificación, de tipo char (36), con restricciones PRIMARY KEY, NOT NULL.
+\textbf{type:} Tipo de notificación, de tipo varchar(255), con restricción NOT NULL.
+\textbf{notifiable\_type:} Tipo de entidad notificable, de tipo varchar(255), con restricción NOT NULL.
+\textbf{notifiable\_id:} ID de la entidad notificable, de tipo bigint (20), con restricción NOT NULL.
+\textbf{data:} Datos de la notificación, de tipo text, con restricción NOT NULL.
+\textbf{read\_at:} Fecha en la que se leyó la notificación, de tipo timestamp, permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: password\_reset\_tokens}
+Almacena los tokens generados para el restablecimiento de contraseña de los usuarios.
+atributos:
+\textbf{email:} Correo electrónico, de tipo varchar(255), con restricción NOT NULL.
+\textbf{token:} Token de restablecimiento de contraseña, de tipo varchar (255), con restricción NOT NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: payment\_tickets}
+Gestiona los tickets de pago asociados a préstamos, equipos o ítems prestados, incluyendo montos, estados y registro de pago.
+atributos:
+\textbf{id:} Identificador del ticket de pago, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO\_INCREMENT.
+\textbf{ticket\_code:} Código del ticket, de tipo varchar(30), con restricción NOT NULL.
+\textbf{loan\_id:} ID del préstamo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{loan\_item\_id:} ID del artículo del préstamo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{user\_id:} ID del usuario, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{equipment\_id:} ID del equipo, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{created\_by\_id:} ID del usuario que creó el ticket, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{paid\_by\_id:} ID del usuario que pagó el ticket, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{reason:} Motivo, de tipo text, con restricción NOT NULL.
+\textbf{amount\_due:} Monto debido, de tipo decimal (10,2), con restricciones NOT NULL, DEFAULT 0.00.
+\textbf{status:} Estado (enum: 'pendiente', 'pagado', 'cancelado'), de tipo enum, con restricciones NOT NULL, DEFAULT 'pendiente'.
+\textbf{paid\_at:} Fecha de pago, de tipo timestamp, permitiendo valores NULL.
+\textbf{notes:} Notas, de tipo text, permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: refacciones}
+Almacena el catálogo de refacciones, su compatibilidad, existencias y estado.
+atributos:
+\textbf{id:} Identificador de la refacción, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{nombre:} Nombre, de tipo varchar(150), con restricción NOT NULL.
+\textbf{codigo:} Código, de tipo varchar (60), con restricción NOT NULL.
+\textbf{compatibilidad:} Compatibilidad, de tipo text, permitiendo valores NULL.
+\textbf{descripcion:} Descripción, de tipo text, permitiendo valores NULL.
+\textbf{stock:} Stock, de tipo int (10), con restricciones NOT NULL, DEFAULT 0.
+\textbf{estado:} Estado (enum: 'activa', 'inactiva'), de tipo enum, con restricciones NOT NULL, DEFAULT 'activa'.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: sanctions}
+Registra las sanciones aplicadas a usuarios por préstamos o incidentes, incluyendo tipo, vigencia, monto a pagar y estado.
+atributos:
+\textbf{id:} Identificador de la sanción, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{user\_id:} ID del usuario, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{loan\_id:} ID del préstamo, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{loan\_item\_id:} ID del artículo del préstamo, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{incident\_id:} ID del incidente, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{applied\_by\_id:} ID del usuario que aplicó la sanción, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{is\_automatic:} Es automática, de tipo tinyint (1), con restricciones NOT NULL, DEFAULT 0.
+\textbf{sanction\_type:} Tipo de sanción, de tipo varchar(50), con restricciones NOT NULL, DEFAULT 'advertencia'.
+\textbf{reason:} Motivo, de tipo text, con restricción NOT NULL.
+\textbf{start\_date:} Fecha de inicio, de tipo date, con restricción NOT NULL.
+\textbf{end\_date:} Fecha de finalización, de tipo date, permitiendo valores NULL.
+\textbf{amount\_to\_pay:} Monto a pagar, de tipo decimal (10,2), permitiendo valores NULL.
+\textbf{is\_paid:} Guarda si está pagada, de tipo tinyint (1), con restricciones NOT NULL, DEFAULT 0.
+\textbf{status:} Estado de la sanción (enum: 'activa', 'cumplida', 'cancelada'), de tipo enum, con restricciones NOT NULL, DEFAULT 'activa'.
+\textbf{resolution\_note:} Nota de resolución, de tipo text, permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+\textbf{Tabla: sessions}
+Almacena la información de las sesiones activas o registradas de los usuarios en el sistema.
+atributos:
+\textbf{id:} Identificador de la sesión, de tipo varchar(255), con restricciones PRIMARY KEY, NOT NULL.
+\textbf{user\_id:} ID del usuario, de tipo bigint (20), permitiendo valores NULL.
+\textbf{ip\_address:} Dirección IP, de tipo varchar(45), permitiendo valores NULL.
+\textbf{user\_agent:} Agente de usuario, de tipo text, permitiendo valores NULL.
+\textbf{payload:} Contenido de la sesión, de tipo longtext, con restricción NOT NULL.
+\textbf{last\_activity:} Última actividad, de tipo int (11), con restricción NOT NULL.  
+
+
+\textbf{Tabla: solicitudes\_refacciones}
+Gestiona las solicitudes de refacciones vinculadas a incidentes y usuarios, incluyendo cantidades, justificación, estado y atención.
+atributos:
+\textbf{id:} Identificador de la solicitud, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
+\textbf{incident\_id:} ID del incidente, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{refaccion\_id:} ID de la refacción, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{solicitada\_por\_id:} ID del usuario que solicitó, de tipo bigint (20), con restricciones FOREIGN KEY, NOT NULL.
+\textbf{cantidad:} Cantidad solicitada, de tipo int (10), con restricción NOT NULL.
+\textbf{justificacion:} Justificación de la solicitud, de tipo varchar(500), con restricción NOT NULL.
+\textbf{estado:} Estado de la solicitud (enum: 'pendiente', 'surtida', 'rechazada'), de tipo enum, con restricciones NOT NULL, DEFAULT 'pendiente'.
+\textbf{atendida\_por\_id:} ID del usuario que atendió la solicitud, de tipo bigint (20), con restricciones FOREIGN KEY, NULL.
+\textbf{atendida\_at:} Fecha de atención, de tipo timestamp, permitiendo valores NULL.
+\textbf{nota\_revision:} Nota de revisión, de tipo varchar(500), permitiendo valores NULL.
+\textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
+\textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
+
+
+
 \section{Diagrama de Flujo.}
 El diagrama de flujo presentado en la figura 3.9 representa el funcionamiento del Sistema Integral de Gestión de Activos (SIGA-UPTEX), desde el inicio de la solicitud hasta el cierre del ciclo de préstamo en la base de datos.
 
