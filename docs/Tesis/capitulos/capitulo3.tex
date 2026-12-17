@@ -238,49 +238,57 @@ En la siguiente imagen que corresponde a la figura 3.3 se muestra la metodologí
 \end{itemize}
 
 \section{Mockups.}
-Los mockups presentados en la figura 3.5 representan el diseño visual del sistema de digitalización y clasificación de documentos. Estos incluyen tres pantallas principales con un estilo visual basado en un fondo azul y elementos gráficos distintivos, como el logo institucional y una mascota representativa.
+En esta sección se presentan cinco mockups que proponen la estructura visual de las principales vistas del sistema: inicio, portal, administración de préstamos, atención de tickets y bitácora. Las imágenes muestran componentes y espacios de contenido como propuestas de diseño; los textos entre corchetes corresponden a marcadores de posición visibles en los prototipos.
+
+\subsection{Mockup de inicio}
+La figura \ref{fig:mockup-inicio} presenta una vista de acceso con una barra superior que incorpora un espacio para el logotipo, un botón y un control representado mediante un icono de luna. El área central contiene un formulario dentro de un contenedor delimitado: incluye espacios para título y subtítulo, campos de entrada con iconos, una casilla de selección, un botón principal y un área para mensajes. La composición centra el formulario y distingue visualmente sus secciones mediante líneas divisorias.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/Mockups.png}
-    \caption{Mockups.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{imagenes/MockupInicio.jpeg}
+    \caption{Propuesta de diseño para la vista de inicio.}
+    \label{fig:mockup-inicio}
 \end{figure}
 
+\subsection{Mockup del portal}
+La figura \ref{fig:mockup-portal} muestra una propuesta de portal institucional de desplazamiento vertical. En la parte superior se ubica el encabezado con logotipo, enlaces y botones. El contenido se organiza en secciones diferenciadas para una presentación principal, indicadores y tarjetas, infraestructura, catálogo, horarios y políticas, contacto y soporte. En la parte inferior se plantea un pie de página con espacios para identidad, enlaces y texto complementario. Los rótulos entre corchetes señalan el contenido que se definiría para cada bloque.
 
-\paragraph{Pantalla de Inicio de Sesión (Login)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{imagenes/MockupPortal.jpeg}
+    \caption{Propuesta de diseño para el portal institucional.}
+    \label{fig:mockup-portal}
+\end{figure}
 
+\subsection{Mockup de administración de préstamos}
+La figura \ref{fig:mockup-prestamos} presenta una interfaz administrativa para consultar registros de préstamos. La cabecera reúne navegación, búsqueda y controles de usuario; debajo se distribuyen tarjetas de métricas y un panel de filtros. La sección principal contiene una tabla con columnas propuestas para folio, custodio, área, artículos, fechas, estado y acciones. En la parte inferior se reserva un espacio para paginación y se incluye un panel de auditoría o aviso.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{imagenes/MockupPrestamos.jpeg}
+    \caption{Propuesta de diseño para la administración de préstamos.}
+    \label{fig:mockup-prestamos}
+\end{figure}
 
-\begin{itemize}
-    \item Contiene un encabezado con el título: "Bienvenido al sistema de digitalización y clasificación de documentos".
+\subsection{Mockup de atención de tickets}
+La figura \ref{fig:mockup-tickets} representa una vista de seguimiento de tickets de soporte. La distribución se divide en dos áreas: a la izquierda aparecen filtros y tarjetas que resumen tickets con etiquetas para identificador, estado y prioridad; a la derecha se muestra el panel de detalle del ticket seleccionado. Este panel contempla información de asignación, secciones de seguimiento, comentarios y un campo con botón para registrar una respuesta. Los contenidos concretos se mantienen como marcadores de posición en el prototipo.
 
-    Se muestra el logo de la institución en la parte superior izquierda y una imagen de una mascota en el centro.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{imagenes/MockupTickets.jpeg}
+    \caption{Propuesta de diseño para la consulta y atención de tickets.}
+    \label{fig:mockup-tickets}
+\end{figure}
 
-    \item Incluye tres botones: "Ingresa tu correo", "Contraseña" y "Registrarse", los cuales permiten al usuario iniciar sesión o dirigirse a la sección de registro.
-\end{itemize}
+\subsection{Mockup de bitácora}
+La figura \ref{fig:mockup-bitacora} muestra una interfaz para la consulta de una bitácora de eventos. Incluye una barra superior de navegación, tarjetas para indicadores y un área de filtros. La tabla central organiza registros mediante columnas propuestas para fecha y hora, folio, entidad, operación, operador o dirección IP, resumen y riesgo. A la derecha se presenta un panel de inspección con bloques destinados a mostrar información del registro, trazabilidad relacionada, estados anterior y nuevo, y una secuencia de eventos.
 
-\paragraph{Pantalla de Registro de Usuarios}
-
-\begin{itemize}
-    \item Tiene un fondo azul con textura similar al de la pantalla de inicio de sesión.
-
-
-    \item La imagen de la mascota está ubicada en el lado derecho de la pantalla.
-
-    \item Presenta tres campos de interacción: "Nuevo Usuario", "Contraseña" y "Registrar", permitiendo la creación de una nueva cuenta en el sistema.
-\end{itemize}
-\paragraph{Pantalla Principal del Sistema }
-\begin{itemize}
-    \item Diseñada para la gestión de documentos dentro del sistema.
-
-    \item En la parte superior, se encuentra un botón "Cargar Documento", indicando la funcionalidad principal de subida de archivos.
-
-    \item Debajo, se visualizan áreas dedicadas a la gestión de documentos y un campo de búsqueda para encontrar archivos almacenados y una tabla de los registros.
-
-    \item El diseño mantiene la coherencia visual con los demás mockups, utilizando un fondo azul con textura y botones enmarcados en tonos oscuros.
-\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{imagenes/Mockupbitacora.jpeg}
+    \caption{Propuesta de diseño para la consulta de la bitácora.}
+    \label{fig:mockup-bitacora}
+\end{figure}
 
 \section{Diagrama UML}
 La figura \ref{fig:diagrama-uml-siga} presenta el modelo de datos de SIGA-UPTEX. Las tablas se agrupan por área funcional y las líneas muestran las relaciones entre ellas mediante claves primarias y foráneas. En conjunto, el diagrama representa cómo se relacionan los usuarios, los activos, los préstamos y las operaciones de soporte técnico.
@@ -598,6 +606,57 @@ Conserva eventos de auditoría con el actor, la entidad afectada, la acción eje
 \texttt{created\_at} : Fecha y hora de registro del evento.\par
 \texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
+\section{Diagrama Relacional}
+La figura \ref{fig:diagrama_relacional} presenta el diagrama relacional de la base de datos del sistema. Las tablas se organizan por áreas funcionales y muestran los campos asociados a cada entidad, así como las relaciones representadas por los rombos y las cardinalidades visibles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{imagenes/diagramaRelacional.png}
+    \caption{Diagrama relacional de SIGA-UPTEX.}
+    \label{fig:diagrama_relacional}
+\end{figure}
+
+\subsection{Descripción de las Relaciones del Modelo Entidad-Relación}
+
+El modelo Entidad-Relación de \textbf{SIGA-UPTEX} organiza la integridad referencial y la lógica operativa del sistema en cuatro módulos funcionales principales: \textit{Usuarios y Auditoría}, \textit{Catálogo e Inventario}, \textit{Préstamos, Daños y Sanciones}, y \textit{Soporte Técnico, Refacciones y Sistema}. A continuación se describen las relaciones establecidas entre las entidades:
+
+\subsubsection{1. Usuarios y Auditoría}
+\begin{itemize}
+    \item Un usuario \textit{inicia} una o varias sesiones (1:N) al autenticarse dentro del sistema.
+    \item Un usuario \textit{genera} uno o varios registros de actividad (1:N) que documentan las acciones operativas realizadas en la plataforma.
+    \item Un usuario \textit{registra} uno o varios logs de auditoría (1:N) correspondientes a movimientos críticos, sensibles o de seguridad.
+    \item Un usuario \textit{solicita} uno o varios tokens de recuperación de contraseña (1:N) cuando requiere restablecer su acceso.
+    \item Un usuario \textit{recibe} una o varias notificaciones (1:N) relacionadas con el estado de sus solicitudes, préstamos o avisos del sistema.
+\end{itemize}
+
+\subsubsection{2. Catálogo e Inventario}
+\begin{itemize}
+    \item Una categoría \textit{clasifica} uno o varios equipos (1:N), permitiendo organizar el catálogo por tipo de activo (por ejemplo, cómputo, proyección o redes).
+    \item Un kit de equipo \textit{incluye} uno o varios ítems de kit (1:N) que especifican los componentes agrupados para su préstamo conjunto.
+    \item Un equipo \textit{forma parte de} uno o varios ítems de kit (1:N) cuando se asocia como elemento integrante de un paquete prestable.
+\end{itemize}
+
+\subsubsection{3. Préstamos, Daños y Sanciones}
+\begin{itemize}
+    \item Un usuario \textit{solicita} uno o varios préstamos (1:N) de equipos individuales o kits tecnológicos.
+    \item Un préstamo \textit{contiene} uno o varios ítems de préstamo (1:N), detallando cada equipo y cantidad entregada en la operación.
+    \item Un equipo \textit{se presta en} uno o varios ítems de préstamo (1:N) a lo largo de su ciclo de vida e historial de uso.
+    \item Un préstamo \textit{genera} una o varias sanciones (1:N) en caso de retrasos en la devolución, incumplimientos o incidencias asociadas.
+    \item Un préstamo \textit{paga} uno o varios tickets de pago (1:N) cuando se emiten cargos derivados del servicio o de la reposición de activos.
+    \item Un ítem de préstamo \textit{sufre} uno o varios reportes de daño (1:N) si el equipo es devuelto con fallas físicas, técnicas o faltantes.
+    \item Un reporte de daño \textit{origina} uno o varios incidentes (1:N) para su canalización, diagnóstico y atención por parte del área de soporte técnico.
+\end{itemize}
+
+\subsubsection{4. Soporte Técnico, Refacciones y Sistema}
+\begin{itemize}
+    \item Un incidente \textit{registra} uno o varios logs de incidente (1:N) que conservan la trazabilidad de diagnósticos, actividades y cambios de estado.
+    \item Un incidente \textit{tiene} uno o varios comentarios de incidente (1:N) destinados al seguimiento y comunicación interna sobre la falla.
+    \item Un incidente \textit{requiere} una o varias solicitudes de refacción (1:N) cuando la reparación demanda componentes o piezas de repuesto.
+    \item Una solicitud de refacción \textit{satisface} una o varias refacciones (1:N) al vincular el requerimiento técnico con las piezas del inventario.
+    \item Una solicitud de refacción \textit{genera} uno o varios movimientos de refacción (1:N) al momento de surtir y descontar las existencias solicitadas.
+    \item Una refacción \textit{registra} uno o varios movimientos de refacción (1:N) cada vez que se efectúa una entrada o salida de almacén.
+\end{itemize}
+
 \section{Diagrama de Flujo.}
 El diagrama de flujo presentado en la figura 3.9 representa el funcionamiento del Sistema Integral de Gestión de Activos (SIGA-UPTEX), desde el inicio de la solicitud hasta el cierre del ciclo de préstamo en la base de datos.
 
@@ -677,34 +736,64 @@ Si el registro es exitoso, se habilita el acceso al sistema mediante inicio de s
 
 \section{ Diseño.}
 
-En el siguiente apartado de Diseño que se presentan en las figuras 3.10, 3.11 y 3.12 representa los mockups de lado izquierdo y de lado derecho la visualización final del sistema.
+En este apartado se presentan las propuestas visuales de las interfaces del sistema. 
 
-\textbf{Login}
+\paragraph{Inicio de sesión}
+La pantalla de inicio de sesión presenta el acceso institucional, con campos para correo o identificador, contraseña, opción para mantener la sesión, recuperación de contraseña y enlace de registro.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=6cm]{imagenes/Login.png}
-    \caption{Diseño inicio de sesión.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/DiseñoInicio.png}
+    \caption{Diseño de la pantalla de inicio de sesión.}
+    \label{fig:diseno-inicio}
 \end{figure}
 
-\textbf{Registro}
+\paragraph{Portal público}
+El portal público presenta el catálogo de equipos, con búsqueda, filtros por categoría y tarjetas que muestran información e imágenes de los activos disponibles.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=5cm]{imagenes/registro.png}
-    \caption{Diseño registro.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/DiseñoPortal.png}
+    \caption{Diseño del portal público y catálogo de equipos.}
+    \label{fig:diseno-portal}
 \end{figure}
 
-\textbf{Dashboard }
+\paragraph{Inventario}
+El panel de inventario muestra indicadores de existencias y estados, filtros de búsqueda y una tabla con datos de identificación, categoría, ubicación, stock, condición y acciones.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=10cm]{imagenes/dashboard.png}
-    \caption{Dashboard.}
-    \label{fig: tipos de modelo}
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/DiseñoInventario.png}
+    \caption{Diseño del panel de administración del inventario.}
+    \label{fig:diseno-inventario}
+\end{figure}
 
+\paragraph{Préstamos y devoluciones}
+El panel de préstamos y devoluciones incluye indicadores de estado, búsqueda y filtros, además de una tabla que resume folio, usuario, destino, artículos, fecha límite y estado del préstamo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/DiseñoPrestamo.png}
+    \caption{Diseño del panel de préstamos y devoluciones.}
+    \label{fig:diseno-prestamo}
+\end{figure}
+
+\paragraph{Tickets de soporte}
+El panel de tickets de mantenimiento reúne indicadores, filtros y una tabla que presenta el activo afectado, la falla reportada, prioridad, técnico asignado, estado y acciones disponibles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/DiseñoTickets.png}
+    \caption{Diseño del panel de tickets de soporte técnico.}
+    \label{fig:diseno-tickets}
+\end{figure}
+
+\paragraph{Bitácora y auditoría}
+El panel de bitácora permite consultar eventos de auditoría mediante indicadores, filtros y una tabla con fecha, entidad, operación, operador, resumen y nivel de riesgo; también incluye un panel lateral para inspeccionar detalles y trazabilidad.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/DiseñoBitacora.png}
+    \caption{Diseño del panel de bitácora y auditoría.}
+    \label{fig:diseno-bitacora}
 \end{figure}
