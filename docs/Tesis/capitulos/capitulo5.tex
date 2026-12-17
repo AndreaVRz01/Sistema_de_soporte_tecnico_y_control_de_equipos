@@ -80,7 +80,7 @@ Para analizar con mayor precisión los registros del sistema y agilizar las audi
 
 \newpage
 
-\textbf{Anexos lll Manuales. }
+\textbf{Anexo III. Manuales.}
 
 \section*{Manual de Usuario}
 
@@ -180,6 +180,108 @@ Para analizar con mayor precisión los registros del sistema y agilizar las audi
     \item Verifique las fechas de devolución en sus notificaciones para evitar bloqueos o sanciones.
     \item Al finalizar sus actividades, haga clic en su perfil y seleccione ``Cerrar sesión'' para proteger la información institucional.
 \end{itemize}
+
+\clearpage
+\section*{Manual Técnico}
+
+\subsection*{1. Objetivo y alcance}
+\noindent Este manual describe la preparación del entorno, la instalación y configuración de SIGA-UPTEX, la inicialización de la base de datos, la ejecución de migraciones y el mantenimiento rutinario. El repositorio utiliza Laravel 12 con PHP 8.2 o superior. La configuración de Docker Compose incluida integra PostgreSQL 16, la aplicación Laravel, Nginx y un proceso de cola.
+
+\subsection*{2. Requisitos del entorno}
+\noindent Para una instalación local se requiere:
+\begin{itemize}
+    \item PHP 8.2 o superior, Composer 2 y extensiones PDO compatibles con el motor de base de datos seleccionado.
+    \item Node.js 20 y npm para instalar y compilar los recursos de interfaz.
+    \item PostgreSQL o MySQL/MariaDB; el archivo de configuración de Laravel contempla ambos controladores.
+    \item Git para obtener el código fuente, si se descarga desde el repositorio.
+\end{itemize}
+
+\noindent Para la instalación mediante contenedores se requiere Docker Desktop o Docker Engine con Docker Compose v2. La configuración incluida en Compose utiliza PostgreSQL 16 y no requiere instalar PHP, Composer ni Node.js en el equipo anfitrión.
+
+\subsection*{3. Instalación local}
+\begin{enumerate}
+    \item Instale las dependencias PHP y JavaScript desde la raíz del proyecto:
+\begin{lstlisting}
+composer install
+npm install
+\end{lstlisting}
+    \item Cree la configuración local y genere la clave de la aplicación:
+\begin{lstlisting}
+Copy-Item .env.example .env
+php artisan key:generate
+\end{lstlisting}
+    \item Edite \texttt{.env} y configure el entorno local, la URL y la conexión a la base de datos. Para PostgreSQL, establezca \texttt{DB\_CONNECTION} en \texttt{pgsql}; para MySQL, utilice \texttt{mysql}. Configure también el host, puerto, nombre de la base de datos y credenciales con los valores del servidor. Cree previamente una base de datos vacía y un usuario con permisos sobre ella.
+    \item Ejecute las migraciones. En un entorno de desarrollo puede cargar también los registros de demostración:
+\begin{lstlisting}
+php artisan migrate
+php artisan db:seed
+\end{lstlisting}
+    \item Compile los recursos y arranque la aplicación:
+\begin{lstlisting}
+npm run build
+php artisan serve
+\end{lstlisting}
+    Para trabajar con recarga de recursos, sustituya \texttt{npm run build} por \texttt{npm run dev} en una terminal aparte.
+\end{enumerate}
+
+\subsection*{4. Configuración y migraciones de la base de datos}
+\noindent Los parámetros de conexión se leen desde variables \texttt{DB\_*} del archivo de entorno. No incluya contraseñas reales en el repositorio. Mantenga \texttt{APP\_DEBUG=true} solo en desarrollo; en un entorno publicado utilice \texttt{APP\_DEBUG=false}, una \texttt{APP\_KEY} exclusiva y credenciales de base de datos con permisos mínimos.
+
+\noindent Los archivos de \texttt{database/migrations} definen la estructura y los cambios incrementales del esquema. La tabla \texttt{migrations} registra cuáles ya se aplicaron. Comandos de consulta y mantenimiento:
+\begin{lstlisting}
+php artisan migrate:status
+php artisan migrate
+php artisan migrate:rollback --step=1
+\end{lstlisting}
+\noindent Antes de migrar una base de datos con información real, realice un respaldo y revise los cambios. El comando de reversión no sustituye un respaldo ni garantiza recuperar datos eliminados. No utilice \texttt{migrate:fresh} en una base con información que deba conservarse, ya que elimina las tablas y las crea nuevamente.
+
+\noindent \texttt{php artisan db:seed} carga datos de ejemplo definidos en \texttt{DatabaseSeeder}. Estos registros incluyen cuentas de demostración con una contraseña común descrita en el código del seeder; por tanto, cargue los seeders únicamente en desarrollo o pruebas. Antes de publicar el sistema, elimine o sustituya las cuentas de demostración y verifique el seeder.
+
+\subsection*{5. Instalación con Docker Compose}
+\begin{enumerate}
+    \item Copie el archivo de ejemplo de variables:
+\begin{lstlisting}
+Copy-Item .env.docker.example .env.docker
+\end{lstlisting}
+    \item Edite \texttt{.env.docker}: defina contraseñas seguras, la URL pública y los datos SMTP requeridos. No publique ni agregue este archivo al control de versiones. Para producción, verifique que \texttt{APP\_DEBUG=false} y que no se conserven las credenciales de ejemplo.
+    \item Valide la configuración y construya e inicie los servicios. Se especifica \texttt{--env-file} para que Docker Compose utilice los valores personalizados también al resolver las variables del archivo Compose:
+\begin{lstlisting}
+docker compose --env-file .env.docker config --quiet
+docker compose --env-file .env.docker up -d --build
+docker compose --env-file .env.docker ps
+\end{lstlisting}
+    \item Consulte el sistema en \texttt{http://localhost:8000}. La aplicación también está disponible directamente en el puerto \texttt{8080}. PostgreSQL se expone en el puerto \texttt{5432} por defecto; este valor puede modificarse mediante \texttt{DB\_EXPOSE\_PORT}.
+\end{enumerate}
+
+\noindent Los servicios principales son \texttt{bd} (PostgreSQL), \texttt{app} (Laravel con PHP-FPM y Nginx) y \texttt{frontend} (proxy Nginx). El servicio \texttt{app} espera a que la base de datos esté disponible. La imagen de producción compila los recursos de Vite durante la construcción; el servicio opcional \texttt{vite} se invoca únicamente con el perfil \texttt{build}.
+
+\noindent En cada inicio, el contenedor de aplicación aplica las migraciones y ejecuta los seeders. Si algún paso falla, registra una advertencia y continúa; revise los registros y el estado de las migraciones. El seeder crea cuentas y datos de demostración, así que verifique su contenido antes de usar información real.
+
+\subsection*{6. Mantenimiento operativo}
+\noindent Comandos habituales para comprobar el estado de los servicios y revisar sus registros:
+\begin{lstlisting}
+docker compose --env-file .env.docker ps
+docker compose --env-file .env.docker logs -f app
+docker compose --env-file .env.docker logs -f bd
+docker compose --env-file .env.docker exec app php artisan migrate:status
+docker compose --env-file .env.docker exec app php artisan optimize:clear
+\end{lstlisting}
+\noindent En una instalación local, revise \texttt{storage/logs/laravel.log}; en Docker, la aplicación envía sus registros a la salida estándar del contenedor. El proceso de cola se mantiene mediante Supervisor en el contenedor de aplicación. Para validar cambios, ejecute \texttt{php artisan test} antes del despliegue y reconstruya la imagen con \texttt{docker compose --env-file .env.docker up -d --build}.
+
+\subsection*{7. Respaldo y recuperación}
+\noindent El volumen \texttt{siga\_pgdata} conserva los datos de PostgreSQL cuando se detienen los contenedores. El volumen no sustituye un respaldo externo. Para crear una copia SQL y copiarla al equipo anfitrión:
+\begin{lstlisting}
+docker compose --env-file .env.docker exec bd sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" > /tmp/siga_respaldo.sql'
+docker compose --env-file .env.docker cp bd:/tmp/siga_respaldo.sql .\siga_respaldo.sql
+\end{lstlisting}
+\noindent Guarde el respaldo en una ubicación protegida, separada del servidor que ejecuta la aplicación, y verifique periódicamente su restauración en un entorno de prueba. Para restaurar un respaldo SQL en una base preparada:
+\begin{lstlisting}
+docker compose --env-file .env.docker cp .\siga_respaldo.sql bd:/tmp/siga_respaldo.sql
+docker compose --env-file .env.docker exec bd sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB" < /tmp/siga_respaldo.sql'
+\end{lstlisting}
+\noindent La restauración puede duplicar o reemplazar información según el estado de la base de destino; realícela únicamente con autorización, con un respaldo previo y tras confirmar que el destino es el correcto.
+
+\noindent El comando \texttt{docker compose down} detiene los servicios sin borrar los volúmenes. No use \texttt{docker compose down -v} durante el mantenimiento ordinario: elimina los volúmenes y puede borrar permanentemente la base de datos y los archivos persistentes.
 
 \clearpage
 \noindent\textbf{Anexos IV Partes del código.}
