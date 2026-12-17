@@ -35,18 +35,18 @@
 \usepackage[backend=biber,style=ieee, sorting=none, style=numeric]{biblatex}
 \bibliography{Referencias}
 
-    
+
 \lstdefinestyle{mystyle}{
-  keywordstyle=\color{blue},
-  basicstyle=\ttfamily\footnotesize,
-  breakatwhitespace=false,         
-  breaklines=true,                 
-  captionpos=b,                    
-  keepspaces=true,                                 
-  showspaces=false,                
-  showstringspaces=false,
-  showtabs=false,                  
-  tabsize=1
+keywordstyle=\color{blue},
+basicstyle=\ttfamily\footnotesize,
+breakatwhitespace=false,
+breaklines=true,
+captionpos=b,
+keepspaces=true,
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+tabsize=1
 }\lstset{style=mystyle}
 
 
@@ -60,32 +60,32 @@
 \renewcommand{\lstlistlistingname}{Índice de Códigos}
 
 \newenvironment{dedicatoria}[1]
-    {\newpage \thispagestyle{plain} \vspace*{\stretch{1}}
-    \begin{flushright}
-    \begin{minipage}{0.9 \textwidth} % Ajusta el ancho aquí
+{\newpage \thispagestyle{plain} \vspace*{\stretch{1}}
+\begin{flushright}
+  \begin{minipage}{0.9 \textwidth} % Ajusta el ancho aquí
     \em \textbf{Dedicatoria.}
     \vspace{1cm} % Espacio vertical adicional
     #1
-    \end{minipage}
-    \end{flushright}
-    \vspace*{\stretch{2}}
-    \newpage}
-    
+  \end{minipage}
+\end{flushright}
+\vspace*{\stretch{2}}
+\newpage}
+
 % \newenvironment{agradecimientos}
 %   {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Agradecimientos\end{center}}
 %   {\vspace*{\stretch{2}}}
 
 \newenvironment{agradecimientos}
-  {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries\itshape\fontsize{16pt}{16pt}\selectfont Agradecimientos.\end{center}}
-  {\vspace*{\stretch{2}}}
+{\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries\itshape\fontsize{16pt}{16pt}\selectfont Agradecimientos.\end{center}}
+{\vspace*{\stretch{2}}}
 
 \newenvironment{resumen}
-  {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Resumen.\end{center}}
-  {\vspace*{\stretch{2}}}
+{\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Resumen.\end{center}}
+{\vspace*{\stretch{2}}}
 
 \newenvironment{_abstract1}
-  {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Abstract1\end{center}}
-  {\vspace*{\stretch{2}}}
+{\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Abstract1\end{center}}
+{\vspace*{\stretch{2}}}
 % \makeatletter
 
 % \makeatother
@@ -93,19 +93,19 @@
 \begin{document}
 
 \makeatletter
-  \renewcommand{\ALG@name}{Algoritmo}
+\renewcommand{\ALG@name}{Algoritmo}
 \makeatother
-  
+
 \renewcommand{\listtablename}{Índice de tablas}
 \renewcommand{\tablename}{Tabla}
 
 \begin{titlepage}
-    \begin{minipage}[l]{3.5cm}
+  \begin{minipage}[l]{3.5cm}
 
-      \includegraphics[width=5cm, height=22.0cm]{imagenes/Imagen_front_UPTex.jpg}
-    \end{minipage}
-    \vspace*{-3.0cm}
-    \begin{minipage}[r]{13.0cm}
+    \includegraphics[width=5cm, height=22.0cm]{imagenes/Imagen_front_UPTex.jpg}
+  \end{minipage}
+  \vspace*{-3.0cm}
+  \begin{minipage}[r]{13.0cm}
     \begin{center}
       \textbf{\LARGE{UNIVERSIDAD POLIT\'{E}CNICA }}\\
       \vspace*{0.5cm}
@@ -121,13 +121,13 @@
       \vspace*{1.0cm}
       \textbf{P R E S E N T A:} \\
       \vspace*{0.5cm}
-      \textbf{Portuguez Hern\'{a}ndez Felipe} \\
-        \textbf{Vel\'{a}zquez Ruiz Andrea} \\
-        \textbf{Maya Mora Jonathan Iv\'{a}n} \\
+      \textbf{Felipe Portuguez Hern\'{a}ndez} \\
+      \textbf{Andrea Vel\'{a}zquez Ruiz} \\
+      \textbf{Jonathan Iv\'{a}n Maya Mora} \\
       \vspace*{1.0cm}
       \textbf{DIRECTOR DE MEMORIA} \\
       \vspace*{0.5cm}
-      \textbf{Mtro. Rodr\'{i}guez Muñ\'{o}z Octavio} \\
+      \textbf{Mtro. Octavio Rodr\'{i}guez Mu\~{n}oz} \\
       \textbf{}\\
       \vspace*{1.0cm}
       %\textbf{CODIRECTORES} \\
@@ -137,7 +137,7 @@
       \vspace*{1.5cm}
       TEXCOCO, EDO. MÉX. \hspace{3cm} DICIEMBRE 2026 \\
     \end{center}
-\end{minipage}
+  \end{minipage}
 \end{titlepage}
 \justifying
 \setstretch{1.5}
@@ -153,18 +153,18 @@
 \input{capitulos/_resumen2}\addcontentsline{toc}{chapter}{Abstract}
 
 
-\newpage 
+\newpage
 %\input{capitulos/_resultadosAcademicos}\addcontentsline{toc}{chapter}{Resultados Académicos}
 %\newpage
 
 %\begin{spacing}{1.5}
-    \tableofcontents
-    \newpage
-    \listoffigures
-    \newpage
-    \listoftables    
-    \newpage
-    %\input{acronimos.tex}
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+%\input{acronimos.tex}
 %\end{spacing}
 
 
