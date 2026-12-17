@@ -1,4 +1,4 @@
-# Sistema de soporte técnico y control de equipos
+# Sistema web para la gestión de activos tecnológicos, préstamos y soporte técnico con trazabilidad institucional en la UPTEX.
 
 Aplicación web desarrollada con Laravel 12 para administrar el inventario institucional de equipos, préstamos, mantenimiento, incidencias y sanciones. Incluye un catálogo público, acceso por roles y bitácoras de auditoría.
 

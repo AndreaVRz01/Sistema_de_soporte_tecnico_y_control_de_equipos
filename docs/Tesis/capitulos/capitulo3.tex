@@ -282,157 +282,321 @@ Los mockups presentados en la figura 3.5 representan el diseño visual del siste
     \item El diseño mantiene la coherencia visual con los demás mockups, utilizando un fondo azul con textura y botones enmarcados en tonos oscuros.
 \end{itemize}
 
-\section{ Diagrama UML.}
-El diagrama UML presentado en la figura 3.6 muestra el modelo relacional de una base de datos que gestiona usuarios y documentos dentro del sistema de digitalización y clasificación.
+\section{Diagrama UML}
+La figura \ref{fig:diagrama-uml-siga} presenta el modelo de datos de SIGA-UPTEX. Las tablas se agrupan por área funcional y las líneas muestran las relaciones entre ellas mediante claves primarias y foráneas. En conjunto, el diagrama representa cómo se relacionan los usuarios, los activos, los préstamos y las operaciones de soporte técnico.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/UML.png}
-    \caption{Diagrama UML.}
-    \label{fig: tipos de modelo}
-
+    \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{imagenes/diagramaUML.png}
+    \caption{Diagrama UML de SIGA-UPTEX.}
+    \label{fig:diagrama-uml-siga}
 \end{figure}
 
-\paragraph{Descripción del Diagrama UML de la Base de Datos}
+\paragraph{Descripción del diagrama UML de la base de datos}
 
-\textbf{Se identifican dos entidades principales:}
+\paragraph{1. Tabla \texttt{users}}
+Almacena las cuentas de las personas que participan en el sistema, sus datos institucionales, permisos y estado de registro. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal de la cuenta.\par
+\texttt{name} : Nombre de la persona usuaria.\par
+\texttt{email} : Correo electrónico único utilizado para identificar la cuenta y comunicarse con ella.\par
+\texttt{email\_verified\_at} : Fecha y hora en que se verificó el correo, si se completó la verificación.\par
+\texttt{password} : Contraseña almacenada mediante hash para la autenticación.\par
+\texttt{role} : Rol operativo que determina los permisos en el sistema.\par
+\texttt{user\_type} : Tipo institucional de la persona, como alumno, docente o administrativo.\par
+\texttt{institutional\_id} : Matrícula o identificador institucional; puede estar vacío en registros que no lo requieren.\par
+\texttt{career\_or\_department} : Carrera, facultad o departamento relacionado con la persona.\par
+\texttt{phone} : Teléfono de contacto.\par
+\texttt{status} : Estado operativo de la cuenta, por ejemplo activa, inactiva o sancionada.\par
+\texttt{remember\_token} : Token de autenticación para mantener la sesión cuando se solicita esa opción.\par
+\texttt{registration\_status} : Estado de revisión de la solicitud de registro.\par
+\texttt{registration\_reviewed\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien revisó la solicitud.\par
+\texttt{registration\_reviewed\_at} : Fecha y hora en que se revisó la solicitud.\par
+\texttt{registration\_rejection\_reason} : Motivo registrado cuando se rechaza una solicitud.\par
+\texttt{created\_at} : Fecha y hora de creación de la cuenta.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización de la cuenta.\par
 
+\paragraph{2. Tabla \texttt{categories}}
+Define las categorías utilizadas para clasificar equipos y facilitar su consulta en el inventario. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal de la categoría.\par
+\texttt{name} : Nombre único de la categoría.\par
+\texttt{code} : Código único usado para identificarla de forma breve.\par
+\texttt{description} : Descripción de los equipos que agrupa.\par
+\texttt{is\_active} : Indica si la categoría se encuentra habilitada.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-\paragraph{1. Tabla usuarios}
+\paragraph{3. Tabla \texttt{equipment}}
+Conserva el registro maestro de los equipos inventariados, su clasificación, condición y disponibilidad para préstamo. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del equipo.\par
+\texttt{category\_id} : Llave foránea a \texttt{categories.id} que indica su categoría.\par
+\texttt{inventory\_code} : Código patrimonial único asignado al activo.\par
+\texttt{serial\_number} : Número de serie único del fabricante.\par
+\texttt{name} : Nombre descriptivo del equipo.\par
+\texttt{brand} : Marca del fabricante.\par
+\texttt{model} : Modelo del equipo.\par
+\texttt{specifications} : Especificaciones y características técnicas.\par
+\texttt{image\_url} : Ubicación de la imagen que se muestra en el catálogo.\par
+\texttt{status} : Estado de disponibilidad o situación operativa del equipo.\par
+\texttt{functional\_status} : Estado funcional, como funcional, parcialmente funcional o sin funcionar.\par
+\texttt{physical\_condition} : Condición física del equipo.\par
+\texttt{location} : Ubicación física del activo dentro de la institución.\par
+\texttt{acquisition\_date} : Fecha de compra o incorporación al inventario.\par
+\texttt{warranty\_until} : Fecha de vencimiento de la garantía, cuando se conoce.\par
+\texttt{warranty\_details} : Información adicional sobre la garantía.\par
+\texttt{stock} : Cantidad total de unidades registradas para este equipo.\par
+\texttt{available\_stock} : Cantidad de unidades disponibles para préstamo.\par
+\texttt{notes} : Observaciones adicionales del activo.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-Esta tabla almacena la información de los usuarios registrados en el sistema. Contiene los siguientes campos:
+\paragraph{4. Tabla \texttt{equipment\_kits}}
+Registra conjuntos de equipos que se ofrecen y administran como kits dentro del catálogo. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del kit.\par
+\texttt{code} : Código único del kit.\par
+\texttt{name} : Nombre con el que se presenta el kit.\par
+\texttt{description} : Descripción de su propósito o contenido.\par
+\texttt{image\_url} : Ubicación de la imagen del kit.\par
+\texttt{is\_active} : Indica si el kit está disponible para su uso en el sistema.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-id (int(11)): Identificador único del usuario.
+\paragraph{5. Tabla \texttt{equipment\_kit\_items}}
+Define los componentes y criterios de composición de cada kit. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del componente del kit.\par
+\texttt{equipment\_kit\_id} : Llave foránea a \texttt{equipment\_kits.id} que identifica el kit.\par
+\texttt{label} : Etiqueta descriptiva del componente.\par
+\texttt{equipment\_id} : Llave foránea opcional a \texttt{equipment.id} cuando el componente corresponde a un equipo específico.\par
+\texttt{category\_id} : Llave foránea opcional a \texttt{categories.id} cuando el componente se define por categoría.\par
+\texttt{match\_keyword} : Palabra clave opcional para localizar equipos compatibles con el componente.\par
+\texttt{quantity} : Cantidad requerida del componente en el kit.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-usuario (varchar(255)): Nombre de usuario o correo electrónico utilizado para iniciar sesión.
+\paragraph{6. Tabla \texttt{loans}}
+Registra cada solicitud de préstamo y las etapas de autorización, entrega y devolución. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del préstamo.\par
+\texttt{folio} : Folio único que permite localizar y dar seguimiento al préstamo.\par
+\texttt{user\_id} : Llave foránea a \texttt{users.id} que identifica a la persona solicitante.\par
+\texttt{equipment\_kit\_id} : Llave foránea opcional a \texttt{equipment\_kits.id} cuando se solicita un kit.\par
+\texttt{authorized\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien autoriza.\par
+\texttt{supervisor\_approved\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica al supervisor que aprobó una solicitud que lo requiere.\par
+\texttt{supervisor\_approved\_at} : Fecha y hora de aprobación por supervisión.\par
+\texttt{dispatched\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien entregó físicamente el equipo.\par
+\texttt{received\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien recibió la devolución.\par
+\texttt{purpose} : Motivo académico o administrativo del préstamo.\par
+\texttt{location\_of\_use} : Aula, laboratorio u otro lugar donde se utilizará el equipo.\par
+\texttt{request\_date} : Fecha y hora de registro de la solicitud.\par
+\texttt{loan\_date} : Fecha y hora de entrega física del equipo.\par
+\texttt{expected\_return\_date} : Fecha y hora límite acordada para la devolución.\par
+\texttt{actual\_return\_date} : Fecha y hora real de devolución del préstamo.\par
+\texttt{status} : Estado actual del ciclo del préstamo.\par
+\texttt{requires\_supervisor\_approval} : Indica si la solicitud requiere autorización de supervisión.\par
+\texttt{rejection\_reason} : Motivo registrado cuando la solicitud es rechazada.\par
+\texttt{rejection\_alert\_dismissed\_at} : Fecha y hora en que se descartó la alerta del rechazo.\par
+\texttt{observations} : Observaciones generales sobre el préstamo.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-contraseña (blob): Almacena la contraseña en un formato encriptado o seguro.
+\paragraph{7. Tabla \texttt{loan\_items}}
+Detalla los equipos que forman parte de un préstamo y registra su condición en la entrega y devolución. La combinación de préstamo y equipo es única. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del artículo prestado.\par
+\texttt{loan\_id} : Llave foránea a \texttt{loans.id} que identifica el préstamo al que pertenece.\par
+\texttt{equipment\_id} : Llave foránea a \texttt{equipment.id} que identifica el activo prestado.\par
+\texttt{quantity} : Número de unidades de ese equipo incluidas en el artículo.\par
+\texttt{condition\_on\_loan} : Condición del equipo al momento de la entrega.\par
+\texttt{condition\_on\_return} : Condición observada al recibir la devolución.\par
+\texttt{accessories\_included} : Accesorios entregados junto con el equipo.\par
+\texttt{notes\_on\_loan} : Observaciones registradas durante la entrega.\par
+\texttt{notes\_on\_return} : Observaciones registradas durante la devolución.\par
+\texttt{damage\_description} : Descripción del daño observado al devolver el equipo, si lo hay.\par
+\texttt{returned\_at} : Fecha y hora en que se registró la devolución del artículo.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-\paragraph{2. Tabla documentos }
+\paragraph{8. Tabla \texttt{damage\_reports}}
+Conserva los reportes de daños relacionados con la devolución de un equipo y documenta su revisión y asignación. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del reporte.\par
+\texttt{report\_code} : Código único para identificar el reporte.\par
+\texttt{loan\_id} : Llave foránea a \texttt{loans.id} que identifica el préstamo relacionado.\par
+\texttt{loan\_item\_id} : Llave foránea a \texttt{loan\_items.id} que identifica el artículo afectado.\par
+\texttt{equipment\_id} : Llave foránea a \texttt{equipment.id} que identifica el activo dañado.\par
+\texttt{reported\_by\_id} : Llave foránea a \texttt{users.id} que identifica a quien reportó el daño.\par
+\texttt{condition} : Condición del equipo observada en el reporte.\par
+\texttt{description} : Descripción ampliada del daño.\par
+\texttt{notes} : Observaciones complementarias del reporte.\par
+\texttt{status} : Estado de revisión y seguimiento del reporte.\par
+\texttt{incident\_id} : Llave foránea opcional a \texttt{incidents.id} cuando el reporte se convierte o vincula con un ticket técnico.\par
+\texttt{reviewed\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien revisó el reporte.\par
+\texttt{assigned\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien asignó el reporte.\par
+\texttt{reviewed\_at} : Fecha y hora de revisión.\par
+\texttt{assigned\_at} : Fecha y hora de asignación.\par
+\texttt{review\_notes} : Notas agregadas durante la revisión.\par
+\texttt{created\_at} : Fecha y hora de creación del reporte.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-Esta tabla registra los documentos almacenados en el sistema, permitiendo su categorización y acceso. Contiene los siguientes campos:
+\paragraph{9. Tabla \texttt{incidents}}
+Registra tickets de soporte técnico asociados con equipos e, individualmente cuando corresponde, con artículos prestados. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal de la incidencia.\par
+\texttt{ticket\_code} : Código único del ticket técnico.\par
+\texttt{equipment\_id} : Llave foránea a \texttt{equipment.id} que identifica el equipo afectado.\par
+\texttt{loan\_item\_id} : Llave foránea opcional a \texttt{loan\_items.id} que vincula la incidencia con un artículo prestado.\par
+\texttt{reported\_by\_id} : Llave foránea a \texttt{users.id} que identifica a quien reportó la falla.\par
+\texttt{assigned\_technician\_id} : Llave foránea opcional a \texttt{users.id} que identifica al técnico asignado.\par
+\texttt{title} : Título o resumen de la falla.\par
+\texttt{description} : Descripción detallada del problema reportado.\par
+\texttt{type} : Clasificación del tipo de incidencia o mantenimiento.\par
+\texttt{priority} : Nivel de prioridad asignado al ticket.\par
+\texttt{status} : Estado del proceso de atención técnica.\par
+\texttt{diagnostic} : Diagnóstico realizado por el técnico.\par
+\texttt{solution\_applied} : Descripción de la reparación o solución aplicada.\par
+\texttt{estimated\_cost} : Costo estimado de la reparación, si se conoce.\par
+\texttt{actual\_cost} : Costo real registrado al concluir la atención.\par
+\texttt{reported\_at} : Fecha y hora en que se registró el ticket.\par
+\texttt{occurred\_at} : Fecha y hora en que ocurrió la falla, si se conoce.\par
+\texttt{affected\_area} : Área o ubicación donde se presenta el problema.\par
+\texttt{reproducible} : Indica si la falla puede reproducirse o si no aplica.\par
+\texttt{impact} : Descripción del impacto del problema.\par
+\texttt{evidence\_paths} : Datos JSON con las rutas de archivos que sirven como evidencia.\par
+\texttt{resolved\_at} : Fecha y hora en que se marcó como resuelta o dada de baja definitivamente.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-id (int(11)): Identificador único del documento.
+\paragraph{10. Tabla \texttt{incident\_comments}}
+Almacena comentarios asociados con un ticket para mantener la comunicación y las observaciones de sus participantes. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del comentario.\par
+\texttt{incident\_id} : Llave foránea a \texttt{incidents.id} que identifica el ticket comentado.\par
+\texttt{user\_id} : Llave foránea a \texttt{users.id} que identifica a quien escribió el comentario.\par
+\texttt{comment} : Contenido del comentario.\par
+\texttt{created\_at} : Fecha y hora de creación del comentario.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-nombre (text): Nombre o título del documento.
+\paragraph{11. Tabla \texttt{incident\_logs}}
+Registra las actividades y cambios de estado efectuados durante la atención técnica de una incidencia. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del avance técnico.\par
+\texttt{incident\_id} : Llave foránea a \texttt{incidents.id} que identifica el ticket actualizado.\par
+\texttt{technician\_id} : Llave foránea a \texttt{users.id} que identifica al técnico que registró el avance.\par
+\texttt{activity} : Acción realizada durante la atención.\par
+\texttt{notes} : Notas u observaciones técnicas del avance.\par
+\texttt{status\_before} : Estado del ticket antes del cambio, si se registró.\par
+\texttt{status\_after} : Estado del ticket después del cambio, si se registró.\par
+\texttt{created\_at} : Fecha y hora de creación del avance.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-categoria (text): Clasificación del documento (ejemplo: INE, CURP, Acta de Nacimiento, etc.).
+\paragraph{12. Tabla \texttt{refacciones}}
+Mantiene el catálogo y las existencias de refacciones disponibles para las reparaciones. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal de la refacción.\par
+\texttt{nombre} : Nombre descriptivo de la refacción.\par
+\texttt{codigo} : Código único para identificarla en el inventario.\par
+\texttt{compatibilidad} : Descripción de los equipos o modelos compatibles.\par
+\texttt{descripcion} : Detalles adicionales de la refacción.\par
+\texttt{stock} : Cantidad disponible en existencia.\par
+\texttt{estado} : Indica si la refacción está activa para su gestión.\par
+\texttt{created\_at} : Fecha y hora de creación del registro.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-ruta\_imagen (text): Ruta donde se almacena la imagen original del documento.
+\paragraph{13. Tabla \texttt{solicitudes\_refacciones}}
+Registra las solicitudes de refacciones que realiza el personal técnico para resolver una incidencia y conserva la decisión de atención. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal de la solicitud.\par
+\texttt{incident\_id} : Llave foránea a \texttt{incidents.id} que identifica el ticket relacionado.\par
+\texttt{refaccion\_id} : Llave foránea a \texttt{refacciones.id} que identifica el material solicitado.\par
+\texttt{solicitada\_por\_id} : Llave foránea a \texttt{users.id} que identifica a quien solicitó la refacción.\par
+\texttt{cantidad} : Cantidad solicitada.\par
+\texttt{justificacion} : Motivo por el que se requiere el material.\par
+\texttt{estado} : Estado de revisión y surtido de la solicitud.\par
+\texttt{atendida\_por\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien revisó la solicitud.\par
+\texttt{atendida\_at} : Fecha y hora en que se atendió la solicitud.\par
+\texttt{nota\_revision} : Comentarios de quien revisó o surtió la solicitud.\par
+\texttt{created\_at} : Fecha y hora de creación de la solicitud.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-ruta\_pdf (text): Ruta donde se guarda el PDF generado a partir de la imagen.
+\paragraph{14. Tabla \texttt{movimientos\_refacciones}}
+Conserva el historial de entradas y salidas de refacciones para mantener trazabilidad de los cambios en existencias. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del movimiento.\par
+\texttt{refaccion\_id} : Llave foránea a \texttt{refacciones.id} que identifica el material afectado.\par
+\texttt{incident\_id} : Llave foránea opcional a \texttt{incidents.id} que relaciona el movimiento con una reparación.\par
+\texttt{solicitud\_refaccion\_id} : Llave foránea opcional a \texttt{solicitudes\_refacciones.id} que identifica la solicitud surtida.\par
+\texttt{user\_id} : Llave foránea a \texttt{users.id} que identifica a quien realizó el movimiento.\par
+\texttt{tipo} : Indica si el movimiento registra una entrada o una salida.\par
+\texttt{cantidad} : Número de unidades que entraron o salieron.\par
+\texttt{notas} : Observaciones relacionadas con el movimiento.\par
+\texttt{created\_at} : Fecha y hora de registro del movimiento.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-texto (text): Texto extraído del documento mediante OCR, lo que permite realizar búsquedas dentro del contenido.
+\paragraph{15. Tabla \texttt{sanctions}}
+Registra las sanciones relacionadas con incumplimientos, daños u otras incidencias, así como su vigencia y resolución. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal de la sanción.\par
+\texttt{user\_id} : Llave foránea a \texttt{users.id} que identifica a la persona sancionada.\par
+\texttt{loan\_id} : Llave foránea opcional a \texttt{loans.id} que identifica el préstamo relacionado.\par
+\texttt{loan\_item\_id} : Llave foránea opcional a \texttt{loan\_items.id} que identifica el artículo relacionado.\par
+\texttt{incident\_id} : Llave foránea opcional a \texttt{incidents.id} que identifica la incidencia relacionada.\par
+\texttt{applied\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien aplicó la sanción; puede estar vacío si fue automática.\par
+\texttt{is\_automatic} : Indica si la sanción se generó automáticamente.\par
+\texttt{sanction\_type} : Tipo de sanción aplicado, como advertencia, suspensión o bloqueo.\par
+\texttt{reason} : Motivo que explica la sanción.\par
+\texttt{start\_date} : Fecha de inicio de la sanción.\par
+\texttt{end\_date} : Fecha de término, cuando se trata de una sanción temporal.\par
+\texttt{amount\_to\_pay} : Importe asociado con reparación o reposición, si corresponde.\par
+\texttt{is\_paid} : Indica si el importe asociado se considera pagado.\par
+\texttt{status} : Estado actual de la sanción.\par
+\texttt{resolution\_notes} : Notas sobre el cumplimiento o resolución.\par
+\texttt{created\_at} : Fecha y hora de creación de la sanción.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-\section{ Diagrama Relacional.}
-El diagrama Relacional presentado en la figura 3.7 representa la estructura de la base de datos del sistema de digitalización y clasificación de documentos, enfocándose en la relación entre usuarios y documentos.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/relacional.png}
-    \caption{Diagrama relacional.}
-    \label{fig: tipos de modelo}
+\paragraph{16. Tabla \texttt{payment\_tickets}}
+Registra tickets u órdenes de pago asociados con un artículo de préstamo, incluyendo el motivo del adeudo y el seguimiento de su pago. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del ticket de pago.\par
+\texttt{ticket\_code} : Código único que permite identificar el ticket.\par
+\texttt{loan\_id} : Llave foránea a \texttt{loans.id} que identifica el préstamo relacionado.\par
+\texttt{loan\_item\_id} : Llave foránea única a \texttt{loan\_items.id} que identifica el artículo sujeto al pago.\par
+\texttt{user\_id} : Llave foránea a \texttt{users.id} que identifica a la persona responsable del adeudo.\par
+\texttt{equipment\_id} : Llave foránea a \texttt{equipment.id} que identifica el activo relacionado.\par
+\texttt{created\_by\_id} : Llave foránea a \texttt{users.id} que identifica a quien generó el ticket.\par
+\texttt{paid\_by\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien registró el pago.\par
+\texttt{reason} : Motivo del cargo o pago solicitado.\par
+\texttt{amount\_due} : Importe que debe cubrirse.\par
+\texttt{status} : Estado del ticket, como pendiente, pagado o cancelado.\par
+\texttt{paid\_at} : Fecha y hora en que se registró el pago.\par
+\texttt{notes} : Notas sobre el cobro o el pago.\par
+\texttt{created\_at} : Fecha y hora de creación del ticket.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-\end{figure}
+\paragraph{17. Tabla \texttt{notifications}}
+Almacena notificaciones persistentes dirigidas a usuarios u otros destinatarios notificables del sistema. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal UUID de la notificación.\par
+\texttt{type} : Clase o tipo de notificación generada.\par
+\texttt{notifiable\_type} : Tipo de entidad destinataria de la notificación; forma parte de una relación polimórfica.\par
+\texttt{notifiable\_id} : Identificador de la entidad destinataria dentro de su tabla; se interpreta junto con \texttt{notifiable\_type}.\par
+\texttt{data} : Contenido y datos asociados con la notificación.\par
+\texttt{read\_at} : Fecha y hora en que se marcó como leída; vacío mientras no se haya leído.\par
+\texttt{created\_at} : Fecha y hora de creación de la notificación.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
+\paragraph{18. Tabla \texttt{activity\_logs}}
+Registra eventos de actividad realizados por usuarios sobre distintos modelos del sistema. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del evento de actividad.\par
+\texttt{user\_id} : Llave foránea opcional a \texttt{users.id} que identifica a quien realizó la acción.\par
+\texttt{event} : Nombre del evento registrado.\par
+\texttt{subject\_type} : Tipo de modelo afectado; forma parte de una relación polimórfica.\par
+\texttt{subject\_id} : Identificador del registro afectado dentro de su tabla; se interpreta junto con \texttt{subject\_type}.\par
+\texttt{metadata} : Datos JSON complementarios del evento.\par
+\texttt{created\_at} : Fecha y hora de registro de la actividad.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
-\textbf{Entidad Usuario}
-
-Contiene los atributos:
-
-id\_usuario (PK) → Identificador único.
-
-usuario → Nombre o correo del usuario.
-
-contraseña → Credenciales de acceso.
-
-Se puede registrar un nuevo usuario ingresando su nombre y contraseña.
-
-Un usuario puede navegar en el sistema y cargar documentos.
-
-
-\textbf{Entidad Documentos }
-
-Contiene los atributos:
-id.documentos → Identificador único del documento.
-nombre → Nombre del documento.
-categoría → Clasificación del documento.
-ruta.imagen → Ubicación del archivo de imagen.
-ruta.pdf → Ubicación del archivo PDF generado.
-Está relacionada con la entidad Usuario, lo que indica que un usuario puede cargar documentos en el sistema.
-
-Este modelo refleja la estructura de la base de datos y las acciones principales dentro del sistema.
-
-\section{ Diccionario de datos .}
-El diccionario de datos presentado en la tabla 3.1 define la estructura de dos tablas dentro de una base de datos relacional: Usuarios y Documentos. Contiene información clave sobre cada atributo, incluyendo su tipo de dato, restricciones y una breve descripción de su función en el sistema.
-\renewcommand{\arraystretch}{1.0}
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|>{\columncolor{gray!20}}m{3cm}|m{2.5cm}|m{4cm}|m{6cm}|}
-        \hline
-        \multicolumn{4}{|c|}{\textbf{Diccionario de datos}} \\
-        \hline
-        \textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-        \hline
-        \textbf{Id (Usuario)} & \texttt{Int(11)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador único de usuario \\
-        \hline
-        \rowcolor{gray!30}
-        \textbf{Usuarios} & \texttt{Varchar(255)} & UNIQUE, NOT NULL & Nombre de usuario único para autentificación \\
-        \hline
-        \textbf{contraseña} & Blob & NOT NULL & Almacena la contraseña cifrada del usuario \\
-        \hline
-        \textbf{Id (Documento)} & \texttt{Int(11)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador único del documento \\
-        \hline
-        \textbf{Nombre} & text & NOT NULL & Nombre del documento \\
-        \hline
-        \rowcolor{gray!10}
-        \textbf{Categoria} & text & NOT NULL & Categoría a la que pertenece el documento \\
-        \hline
-        \textbf{Ruta\_Imagen} & text & NOT NULL & Ruta de almacenamiento de la imagen escaneada del documento \\
-        \hline
-        \rowcolor{gray!10}
-        \textbf{Ruta\_pdf} & text & NOT NULL & Ruta de almacenamiento del documento en formato PDF \\
-        \hline
-        \textbf{texto} & text & NULL & Contenido extraído mediante OCR \\
-        \hline
-    \end{tabular}
-    \caption{Diccionario de datos: Usuarios y Documentos}
-\end{table}
-
-
-\textbf{Tabla: Usuarios}
-Esta tabla almacena información de los usuarios del sistema, con los siguientes atributos:
-\textbf{id:} Identificador único del usuario, definido como clave primaria (PRMARY KEY), no nulo (NOT NULL) y con incremento automático (AUTO.INCREMENT).
-
-\textbf{usuario:} Nombre de usuario utilizado para autenticación, restringido como único (UNIQUE) y no nulo (NOT NULL).
-
-\textbf{contraseña:} Almacena la contraseña del usuario en formato cifrado, no permitiendo valores nulos (NOT NULL).
-
-\textbf{ Tabla: Documentos}
-
-Esta tabla gestiona la información de los documentos digitalizados dentro del sistema. Sus atributos son:
-
-id: Identificador único de cada documento, con las mismas restricciones que el ID de la tabla Usuarios (PRIMARY KEY, NOT NULL, AUTO\_INCREMENT).
-
-nombre: Nombre del documento, obligatorio (NOT NULL).
-
-categoria: Define la categoría a la que pertenece el documento, también obligatorio (NOT NULL).
-
-ruta.imagen: Guarda la ruta de almacenamiento de la imagen escaneada del documento, sin permitir valores nulos (NOT NULL).
-
-ruta.pdf: Contiene la ruta de almacenamiento del documento en formato PDF, también obligatorio (NOT NULL).
-
-texto: Almacena el contenido extraído del documento mediante tecnología OCR, permitiendo valores nulos (NULL).
-
-Consideraciones Generales:
-
-Ambas tablas poseen un identificador único (id) como clave primaria.
-
-La tabla Usuarios tiene un campo único para el nombre de usuario, evitando duplicados.
-
-La tabla Documentos maneja rutas de almacenamiento para imágenes y PDFs, lo que sugiere una integración con un sistema de gestión documental.
-
-Se implementa tecnología OCR para extraer texto de documentos digitalizados.
+\paragraph{19. Tabla \texttt{audit\_logs}}
+Conserva eventos de auditoría con el actor, la entidad afectada, la acción ejecutada y datos contextuales para revisar cambios. Contiene los siguientes campos:\par
+\texttt{id} : Identificador principal del registro de auditoría.\par
+\texttt{event\_folio} : Folio único del evento auditado.\par
+\texttt{user\_id} : Llave foránea opcional a \texttt{users.id} que identifica al operador.\par
+\texttt{entity\_type} : Tipo de entidad afectada; junto con \texttt{entity\_id} forma una referencia polimórfica.\par
+\texttt{entity\_id} : Identificador del registro afectado dentro de la entidad indicada.\par
+\texttt{action} : Acción realizada sobre la entidad.\par
+\texttt{ip\_address} : Dirección IP desde la cual se originó la operación.\par
+\texttt{user\_agent} : Información del navegador o cliente utilizado.\par
+\texttt{description} : Descripción del evento auditado.\par
+\texttt{diff\_payload} : Datos JSON que pueden conservar diferencias entre valores antes y después de un cambio.\par
+\texttt{risk\_level} : Nivel de riesgo asignado al evento.\par
+\texttt{created\_at} : Fecha y hora de registro del evento.\par
+\texttt{updated\_at} : Fecha y hora de la última actualización.\par
 
 \section{Diagrama de Flujo.}
 El diagrama de flujo presentado en la figura 3.9 representa el funcionamiento del Sistema Integral de Gestión de Activos (SIGA-UPTEX), desde el inicio de la solicitud hasta el cierre del ciclo de préstamo en la base de datos.
