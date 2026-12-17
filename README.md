@@ -1,17 +1,54 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de soporte técnico y control de equipos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web desarrollada con Laravel 12 para administrar el inventario institucional de equipos, préstamos, mantenimiento, incidencias y sanciones. Incluye un catálogo público, acceso por roles y bitácoras de auditoría.
 
-## Levantar el proyecto con Docker
+## Problema que resuelve
 
-Este repositorio ya incluye una configuración Docker Compose propia: PostgreSQL, Laravel/PHP-FPM con Nginx y un proxy Nginx. No se usa el servicio `laravel.test` de Sail; los servicios aquí se llaman `bd`, `app` y `frontend`.
+Las organizaciones que prestan equipos suelen perder trazabilidad sobre quién recibe cada activo, cuándo debe devolverlo y qué daño o falla ocurrió durante su uso. También resulta difícil coordinar inventario, solicitudes de refacciones y atención técnica.
 
-Requisitos: Docker Desktop iniciado y Docker Compose v2.
+Este sistema centraliza:
+
+- Registro y consulta de activos, kits, categorías y existencias de refacciones.
+- Solicitudes, aprobación, despacho y devolución de préstamos.
+- Reportes de daño, tickets de soporte y seguimiento técnico.
+- Solicitudes y autorización de refacciones.
+- Sanciones y bloqueo automático de cuentas por incumplimientos o advertencias.
+- Auditoría de operaciones sensibles y actividad de los usuarios.
+
+## Tecnologías
+
+- Laravel 12 y PHP 8.2+
+- PostgreSQL 16 o MySQL
+- Blade y Vite
+- Tailwind CSS 4
+- Docker Compose
+
+## Requisitos
+
+### Instalación con Docker
+
+- Docker Desktop con Docker Compose v2.
+- Puertos disponibles: `8000`, `8080` y `5432` (o el puerto de PostgreSQL configurado en `DB_EXPOSE_PORT`).
+- Git, únicamente si se va a clonar el repositorio.
+
+### Instalación local
+
+- PHP 8.2 o superior con extensiones `pdo`, `pgsql` o `mysql`, `zip` y `bcmath`.
+- Composer 2.
+- Node.js 20 y npm.
+- PostgreSQL o MySQL.
+
+## Instalación con Docker
+
+1. Copia el archivo de configuración de Docker:
+
+```powershell
+Copy-Item .env.docker.example .env.docker
+```
+
+2. Si deseas personalizar la configuración, edita `.env.docker`. Como mínimo, cambia las claves, credenciales y datos de correo utilizados fuera de un entorno local.
+
+3. Valida y levanta los servicios:
 
 ```powershell
 docker compose config --quiet
@@ -19,74 +56,158 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Abre <http://localhost:8000>. El puerto directo de la aplicación es <http://localhost:8080>. Los assets de Vite se compilan durante la construcción de la imagen; no ejecutes `npm install` dentro de `app`, porque ese contenedor no incluye Node.js.
+4. Accede a la aplicación:
 
-Si necesitas ejecutar manualmente las migraciones o datos de ejemplo:
+- Aplicación mediante el proxy: <http://localhost:8000>
+- Aplicación directa: <http://localhost:8080>
+- Base de datos PostgreSQL: `localhost:<DB_EXPOSE_PORT>`; por defecto `localhost:5432`
+
+El contenedor `app` ejecuta las migraciones al iniciar. Los datos de demostración pueden cargarse o actualizarse con:
 
 ```powershell
 docker compose exec app php artisan migrate --force
 docker compose exec app php artisan db:seed --force
 ```
 
-El contenedor `app` también intenta ejecutar migraciones y seeders al iniciar.
+Los recursos de Vite se compilan dentro de la imagen. No es necesario ni adecuado ejecutar `npm install` dentro del contenedor `app`.
 
-La base de datos es PostgreSQL y escucha en el puerto `5432` dentro de Docker. En el `.env` local, `DB_EXPOSE_PORT=3307` publica PostgreSQL en el puerto `3307` del equipo; el contenedor sigue conectándose a `bd:5432`. Este Compose usa `DB_EXPOSE_PORT`, no `FORWARD_DB_PORT` de Sail.
-
-Para detener los servicios sin borrar los datos persistidos:
+Para detener los servicios conservando los datos:
 
 ```powershell
 docker compose down
 ```
 
-No agregues `-v` a `down` salvo que quieras eliminar también los volúmenes de PostgreSQL y almacenamiento.
+No uses `docker compose down -v` salvo que quieras borrar los volúmenes persistentes de PostgreSQL y almacenamiento.
 
-## About Laravel
+## Instalación local
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. Instala las dependencias:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```powershell
+composer install
+npm install
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. Crea la configuración local:
 
-## Learning Laravel
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+3. Configura la base de datos en `.env`. Ejemplo con PostgreSQL:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```env
+APP_NAME="Sistema de soporte técnico y control de equipos"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
 
-## Laravel Sponsors
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=siga_db
+DB_USERNAME=siga_user
+DB_PASSWORD=tu_contraseña
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. Crea la base de datos vacía y ejecuta las migraciones y datos demostrativos:
 
-### Premium Partners
+```powershell
+php artisan migrate --seed
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+5. Compila los assets y inicia el entorno de desarrollo:
 
-## Contributing
+```powershell
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Para desarrollo continuo con Vite, puedes ejecutar `npm run dev` en una terminal adicional.
 
-## Code of Conduct
+## Configuración
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Las variables principales están en `.env` o `.env.docker`:
 
-## Security Vulnerabilities
+| Variable | Uso |
+| --- | --- |
+| `APP_NAME`, `APP_URL` | Nombre y URL pública de la aplicación |
+| `APP_ENV`, `APP_DEBUG` | Entorno y nivel de depuración |
+| `APP_KEY` | Clave criptográfica de Laravel; debe estar configurada |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT` | Motor y ubicación de la base de datos |
+| `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Base de datos y credenciales |
+| `MAIL_*` | SMTP y remitente para avisos y recuperación de contraseña |
+| `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | Sesiones, caché y cola |
+| `DB_EXPOSE_PORT` | Puerto publicado de PostgreSQL desde Docker |
+| `APP_PORT`, `FRONTEND_PORT` | Puertos publicados por Docker Compose |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Para recuperación de contraseña por correo en producción, configura un servidor SMTP válido y `MAIL_FROM_ADDRESS`. En el entorno local puede utilizarse `MAIL_MAILER=log`.
 
-## License
+## Roles y permisos
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Rol | Responsabilidades principales |
+| --- | --- |
+| `admin` | Administración completa: usuarios, registros, activos, préstamos, tickets, sanciones y auditoría |
+| `supervisor` | Supervisión operativa, reportes de daño, tickets, préstamos, sanciones y bitácora |
+| `encargado_activos` | Alta y control de activos, kits, refacciones, inventario y tickets |
+| `encargado_prestamos` | Solicitudes de cuentas, aprobación de préstamos y control de entregas y devoluciones |
+| `tecnico` | Atención de tickets, actualización de avances, resolución y solicitudes de refacciones |
+| `usuario` | Solicitud de préstamos, consulta del catálogo y reporte de daños |
+
+Los usuarios de tipo `alumno` y `docente` pueden quedar sujetos a sanciones. El tipo `administrativo` representa personal de la institución con un rol operativo.
+
+## Cuentas de demostración
+
+Los datos de demostración se crean mediante `DatabaseSeeder`. Todas las cuentas iniciales usan la contraseña:
+
+```text
+password123
+```
+
+| Correo | Rol | Uso recomendado |
+| --- | --- | --- |
+| `admin@universidad.edu.mx` | `admin` | Administración general y auditoría |
+| `supervisor@universidad.edu.mx` | `supervisor` | Supervisión y autorización operativa |
+| `activos@universidad.edu.mx` | `encargado_activos` | Gestión de inventario y mantenimientos |
+| `prestamos@universidad.edu.mx` | `encargado_prestamos` | Préstamos y devoluciones |
+| `tecnico@universidad.edu.mx` | `tecnico` | Atención de tickets |
+| `docente@universidad.edu.mx` | `usuario` | Flujo de préstamo como docente |
+| `alumno@universidad.edu.mx` | `usuario` | Flujo de préstamo como alumno |
+
+> Estas cuentas son exclusivamente para desarrollo, pruebas y demostraciones. Deben eliminarse o cambiarse antes de publicar el sistema en producción.
+
+## Uso básico
+
+1. Abre el catálogo público en `/` o `/catalogo`.
+2. Registra una cuenta en `/registro` o inicia sesión en `/login`.
+3. Dependiendo del rol:
+   - Un usuario solicita equipos y reporta daños.
+   - El encargado de préstamos revisa, aprueba, despacha y recibe préstamos.
+   - El encargado de activos administra activos, kits y refacciones.
+   - El técnico registra avances y resuelve tickets.
+   - El supervisor y el administrador supervisan operaciones y auditoría.
+4. Consulta `/dashboard` después de iniciar sesión para ver el panel disponible para el rol.
+
+## Comandos útiles
+
+```powershell
+# Limpiar cachés
+php artisan optimize:clear
+
+# Ejecutar migraciones y datos demostrativos
+php artisan migrate --seed
+
+# Ejecutar pruebas
+php artisan test
+
+# Compilar assets
+npm run build
+
+# Compilar assets en modo desarrollo
+npm run dev
+```
+
+## Despliegue
+
+Para un despliegue en Hostinger y configuración de subdominio, consulta [HOSTINGER_DEPLOY.md](HOSTINGER_DEPLOY.md).
