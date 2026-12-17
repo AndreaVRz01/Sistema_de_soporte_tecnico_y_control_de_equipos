@@ -125,75 +125,75 @@ La aplicación se ejecuta con \texttt{sys.exit(app.exec\_())} dentro del bloque 
 
 
 
-\textbf{Manual de Usuario }
+\textbf{Manual de Usuario}
 
-\textbf{1. Introducción }
+\textbf{1. Introducción}
 
-El sistema de Digitalización y Clasificación Documental permite a los usuarios:
+El sistema SIGA-UPTEX (Sistema de Gestión de Soporte Técnico y Control de Préstamos de Equipos) permite a los usuarios:
 
-Registrarse e iniciar sesión.
+Registrarse, iniciar sesión y recuperar su contraseña.
 
-Subir documentos e identificarlos mediante OCR.
+Consultar el catálogo de disponibilidad de equipos y materiales.
 
-Clasificar y buscar documentos según su contenido o nombre.
+Solicitar préstamos de equipos y dar seguimiento a su estado.
 
-Editar el texto extraído de los documentos.
+Levantar y gestionar tickets de soporte técnico y reportes de daño.
 
-\textbf{2. Instalación }
+\textbf{2. Acceso y Requisitos}
 
-\textbf{Asegúrese de tener instalado Python 3.}
+\textbf{Asegúrese de contar con conexión a internet o a la red institucional.}
 
-Instale las dependencias ejecutando:
+Requisitos mínimos para utilizar la plataforma web:
 
 \begin{itemize}
-    \item pip install PyQt5 pytesseract pillow sqlite3
-    \item Configure Tesseract OCR en pytesseract.
-    \item pytesseract.tesseract.cmd con la ruta correcta.
+    \item Navegador web actualizado (Google Chrome, Microsoft Edge, Mozilla Firefox o Safari).
+    \item Cuenta de usuario activa registrada en el sistema con correo electrónico y contraseña.
+    \item Acceso a la dirección web de SIGA-UPTEX.
 \end{itemize}
 
-\textbf{3. Uso del Sistema }
+\textbf{3. Uso del Sistema}
 
-\textbf{3.1 Registro de Usuario }
+\textbf{3.1 Registro y Recuperación de Contraseña}
 
-Al abrir la aplicación, haga clic en "Registrarse".
+Al abrir la aplicación, haga clic en "Registrarse" o ingrese con una cuenta existente.
 
-Ingrese un nombre de usuario y una contraseña.
+Ingrese sus datos y una contraseña segura.
 
-Presione "Registrarse".
+Si olvidó su contraseña, seleccione "¿Olvidaste tu contraseña?", ingrese su correo y siga el enlace de recuperación con token.
 
-\textbf{3.2 Inicio de Sesión }
+\textbf{3.2 Inicio de Sesión}
 
-Ingrese su usuario y contraseña.
+Ingrese su correo electrónico y contraseña.
 
 Presione "Iniciar Sesión".
 
-Si los datos son correctos, se abrirá la ventana de gestión de documentos.
+Si los datos son correctos, se abrirá el Dashboard adaptado según su rol (vista de gestión para personal operativo/administrativo o resumen personal para solicitantes).
 
-\textbf{3.3 Subir Documentos}
+\textbf{3.3 Solicitar Préstamos de Equipos}
 
-En la ventana principal, presione "Subir Documento".
+En el módulo de Préstamos, seleccione el equipo, la cantidad y la fecha requerida.
 
-Seleccione un archivo de imagen.
+Envíe la solicitud para que sea validada por el Encargado de Préstamos.
 
-El texto del documento será extraído y almacenado.
+Si la solicitud supera los 3 artículos, requerirá aprobación previa del Supervisor.
 
-Se mostrará un mensaje con la confianza del OCR.
+Una vez aprobada, se registra la entrega, el préstamo activo, la devolución y el cierre.
 
-\textbf{3.4 Buscar Documentos }
+\textbf{3.4 Levantar Ticket de Soporte o Reporte de Daño}
 
-Ingrese un término de búsqueda.
+Ingrese al módulo de Soporte Técnico y presione "Nuevo Ticket".
 
-Seleccione si desea buscar por "Nombre", "Contenido" o "Ambos".
+Seleccione el equipo o área afectada y describa la falla.
 
-Presione "Buscar".
+Guarde el registro para que se asigne un folio y se notifique al área técnica.
 
-Se listarán los documentos encontrados.
+En caso de daño físico, el reporte canaliza automáticamente el equipo a mantenimiento o garantía.
 
-\textbf{3.5 Editar Documentos }
+\textbf{3.5 Consultar Notificaciones y Exportar Reportes}
 
-En la tabla de documentos, haga clic en "Editar PDF".
+Revise en su panel las notificaciones sobre solicitudes, fechas de devolución y estado de tickets.
 
-Modifique el texto extraído y presione "Guardar".
+Los usuarios autorizados pueden filtrar la información y exportar reportes en PDF o Excel.
 
 
 
