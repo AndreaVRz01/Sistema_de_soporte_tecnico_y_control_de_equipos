@@ -1,4 +1,9 @@
-{\chapter{Conclusiones}}
+\chapter{Conclusiones}
+
+{\sloppy
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
 \section{Conclusiones y recomendaciones}
 
 El desarrollo del sistema SIGA-UPTEX (Sistema de Gestión de Soporte Técnico y Control de Préstamos de Equipos) ha permitido crear una plataforma web funcional, centralizada y adaptable a las necesidades operativas del área de Tecnologías de la Información de la Universidad Politécnica de Texcoco (UPTex). Se lograron los objetivos principales planteados al inicio del proyecto, tales como la digitalización del control de inventario, la gestión integral del ciclo de vida de los préstamos de equipos (solicitud, validación, entrega, devolución y cierre), el almacenamiento estructurado en una base de datos relacional MySQL, el seguimiento automatizado de tickets de soporte técnico y reportes de daños, las notificaciones automatizadas, la experiencia responsiva y la exportación de reportes.
@@ -7,10 +12,11 @@ La evidencia de estos logros se refleja en la correcta integración de los módu
 
 En general, este proyecto representa un avance significativo en la administración de los recursos tecnológicos y el soporte técnico dentro de la universidad, brindando una solución eficiente, confiable y transparente para la organización, consulta y resguardo de los equipos y solicitudes institucionales.
 
-\paragraph{Recomendaciones}
+\subsection*{Recomendaciones}
+
+Para futuros desarrolladores o administradores que deseen mejorar este proyecto, se sugieren las siguientes acciones:
 
 \begin{itemize}
-    \item Para futuros desarrolladores o administradores que deseen mejorar este proyecto, se sugieren las siguientes acciones:
     \item Fortalecer el sistema de autenticación y seguridad incorporando autenticación de dos factores (2FA), políticas estrictas de renovación de contraseñas y registros de auditoría más detallados.
     \item Realizar mantenimiento preventivo y respaldos periódicos de la base de datos y de las actualizaciones de seguridad para Laravel 12, sus dependencias y los contenedores Docker.
     \item Capacitar continuamente a los usuarios mediante sesiones de inducción y mantener actualizado el manual de usuario para administradores, técnicos y solicitantes.
@@ -29,6 +35,7 @@ Algunas mejoras futuras incluyen:
     \item Optimización del rendimiento y alta disponibilidad mediante esquemas de respaldo automático en la nube, monitoreo continuo y técnicas de caché.
     \item Ampliación de módulos institucionales para la integración con el padrón escolar y la programación de mantenimiento preventivo de los equipos.
 \end{itemize}
+}
 
 
 
@@ -38,46 +45,43 @@ Algunas mejoras futuras incluyen:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth, height=6cm]{imagenes/cronograma.png}
+    \includegraphics[width=\textwidth, height=6cm]{imagenes/WhatsApp Image 2026-12-17 at 1.09.33 AM.jpeg}
     \caption{Cronograma de Actividades.}
-    \label{fig: tipos de modelo}
-
+    \label{fig:cronograma}
 \end{figure}
 
 
 \textbf{Anexo II Normativas.}
 
-\paragraph{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }
+\paragraph{Protección de datos personales en el registro de usuarios y solicitudes (GDPR, LFPDPPP, LGPDPPSO).}
 \begin{itemize}
-    \item GDPR: El Reglamento general de protección de datos (RGPD), que entró en vigor el 25 de mayo de 2018, es una ley integral de privacidad de datos, que establece un marco para la recopilación, el tratamiento, el almacenamiento y la transferencia de datos personales. Exige que todos los datos personales se procesen de forma segura, e incluye multas y sanciones para las empresas que no cumplan con estos requisitos.
-    \item LFPDPPP: Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Esta ley tiene por objeto regular el tratamiento de los datos personales que las empresas tienen de sus clientes, colaboradores, proveedores, etc...\cite{fiscalito_LFPDPPP2025} La ley también garantiza el derecho de las personas a acceder, rectificar, cancelar u oponerse al uso de sus datos personales.
-    \item Autenticación de usuarios para restringir acceso (ISO 27001, NIST).
-    \item La norma ISO 27001 establece buenas prácticas para implementar un sistema de gestión de seguridad de la información. Hacerlo no solo permite proteger los datos de tu organización, que son el activo más importante, sino también generar mayor confianza entre tus clientes, proveedores y empleados.\cite{globalsuite_iso27001}
+    \item GDPR: El Reglamento general de protección de datos (RGPD), que entró en vigor el 25 de mayo de 2018, es una ley integral de privacidad de datos que establece un marco para la recopilación, el tratamiento, el almacenamiento y la transferencia de datos personales. Exige que todos los datos personales se procesen de forma segura e incluye multas y sanciones para las empresas u organizaciones que no cumplan con estos requisitos.
+    \item LGPDPPSO / LFPDPPP: La Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (aplicable al ámbito institucional educativo) y la Ley Federal de Protección de Datos Personales en Posesión de los Particulares tienen por objeto regular el tratamiento de los datos personales que las instituciones tienen de sus alumnos, docentes, colaboradores y personal administrativo.\cite{fiscalito_LFPDPPP2025} La ley también garantiza el derecho de las personas a acceder, rectificar, cancelar u oponerse (derechos ARCO) al uso de sus datos personales.
+    \item Autenticación y control de acceso por roles (ISO 27001, NIST).
+    \item La norma ISO 27001 establece buenas prácticas para implementar un sistema de gestión de seguridad de la información. Hacerlo no solo permite proteger los datos de tu organización, que son el activo más importante, sino también generar mayor confianza entre los usuarios.\cite{globalsuite_iso27001} En SIGA-UPTEX esto se aplica mediante roles (\textit{Administrador, Supervisor, Encargado de Activos/Almacén, Encargado de Préstamos, Técnico y Solicitante}), asegurando que cada perfil acceda únicamente a sus módulos permitidos.
 \end{itemize}
 
-\paragraph{OCR para extracción de texto manteniendo privacidad.\cite{ocrcomparativa2025} }
+\paragraph{Gestión segura de sesiones y recuperación de credenciales mediante token.}
 
-\paragraph{Cifrado AES para proteger la información sensible.}
+\paragraph{Cifrado y resguardo de información sensible.}
 
-Es un cifrado de bloque simétrico, el cual puede descifrar y cifrar datos. Convierte los datos, o sea el texto que es legible, en un formato totalmente inteligible, irreconocible, llamado: texto cifrado AES.\cite{ciberseguridad_AES2025} El texto que llega al otro lado, y tiene las herramientas para ser descifrado, se convertirá en el texto original.
+Los datos sensibles dentro de la plataforma y las contraseñas almacenadas en la base de datos relacional MySQL se protegen mediante algoritmos de cifrado y \textit{hashing} nativos de Laravel 12.\cite{ciberseguridad_AES2025} El cifrado convierte los datos legibles en un formato ininteligible para terceros, garantizando que únicamente el sistema autorizado pueda procesarlos de forma segura.
 
-\paragraph{Filtro por Palabra Clave en Título o Contenido }
+\paragraph{Filtros de búsqueda y consulta en catálogo, préstamos y reportes.}
 
-Para analizar con mayor precisión los datos de las palabras clave de un dominio, SISTRIX te ofrece una serie de filtros predefinidos, así como la posibilidad de crear filtros individuales según tus necesidades.\cite{villanueva_keyword_research2025}
-
-Ya haces esto, pero puedes extenderlo para que el usuario elija dónde buscar:
+Para analizar con mayor precisión los registros del sistema y agilizar las auditorías internas, SIGA-UPTEX integra filtros que permiten al usuario acotar la búsqueda y la exportación de reportes en PDF y Excel según distintos criterios:\cite{villanueva_keyword_research2025}
 
 \begin{itemize}
-    \item Solo en nombre
-    \item Solo en contenido
-    \item En ambos
+    \item Por estado del equipo o préstamo (disponible, pendiente, activo, devuelto o en mantenimiento).
+    \item Por fecha, laboratorio, categoría o tipo de equipo.
+    \item Por usuario solicitante o folio de ticket de soporte técnico.
 \end{itemize}
-
-
-\textbf{Anexos lll Manuales. }
 
 
 \newpage
+
+\textbf{Anexos lll Manuales. }
+
 \section*{Manual de Usuario}
 
 \subsection*{1. Introducción}
