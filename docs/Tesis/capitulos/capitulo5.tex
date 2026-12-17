@@ -1,52 +1,51 @@
-
 {\chapter{Conclusiones}}
-\section{ Conclusiones y recomendaciones} 
+\section{Conclusiones y recomendaciones}
 
-El desarrollo de este sistema de digitalización y clasificación documental en PyQt5 ha permitido crear una herramienta funcional y adaptable a diferentes necesidades. Se lograron los objetivos principales, como la conversión de imágenes a PDF mediante OCR, el almacenamiento en una base de datos SQLite y la clasificación automatizada de documentos. La evidencia de estos logros se encuentra en la implementación del buscador por ID y en la correcta integración de los módulos de reconocimiento óptico de caracteres. 
+El desarrollo del sistema SIGA-UPTEX (Sistema de Gestión de Soporte Técnico y Control de Préstamos de Equipos) ha permitido crear una plataforma web funcional, centralizada y adaptable a las necesidades operativas del área de Tecnologías de la Información de la Universidad Politécnica de Texcoco (UPTex). Se lograron los objetivos principales planteados al inicio del proyecto, tales como la digitalización del control de inventario, la gestión integral del ciclo de vida de los préstamos de equipos (solicitud, validación, entrega, devolución y cierre), el almacenamiento estructurado en una base de datos relacional MySQL, el seguimiento automatizado de tickets de soporte técnico y reportes de daños, las notificaciones automatizadas, la experiencia responsiva y la exportación de reportes.
 
-Entre los aciertos más destacados se encuentran la estructuración del código en clases para mejorar la mantenibilidad, el diseño de una interfaz amigable y la implementación de un sistema de autenticación para el acceso seguro. Sin embargo, se identificaron áreas de oportunidad, la posibilidad de mejorar la interfaz gráfica con estilos más modernos y adaptativos. 
+La evidencia de estos logros se refleja en la correcta integración de los módulos del sistema bajo una arquitectura web moderna basada en Laravel 12, PHP, Blade, Tailwind CSS y JavaScript, desplegada en contenedores Docker con Nginx. Entre los aciertos más destacados se encuentran la estructuración modular del código en backend y frontend para mejorar la mantenibilidad y escalabilidad, el diseño de una interfaz gráfica responsiva en modo oscuro con indicadores de estado de alto contraste y la implementación de un sistema de autenticación por roles para el acceso seguro de administradores, técnicos y solicitantes. Sin embargo, se identificaron áreas de oportunidad enfocadas en el fortalecimiento continuo de la seguridad y el análisis de datos para la toma de decisiones.
 
-En general, este proyecto representa un avance significativo en la gestión documental, brindando una solución eficiente para la organización y consulta de documentos digitales. 
+En general, este proyecto representa un avance significativo en la administración de los recursos tecnológicos y el soporte técnico dentro de la universidad, brindando una solución eficiente, confiable y transparente para la organización, consulta y resguardo de los equipos y solicitudes institucionales.
 
-\paragraph{Recomendaciones} 
+\paragraph{Recomendaciones}
 
 \begin{itemize}
-    \item Para futuros desarrolladores que deseen mejorar este proyecto, se sugieren las siguientes acciones:
-    \item Implementar modelos avanzados de OCR con machine learning para mejorar la detección de firmas y sellos.
-    \item Optimizar la interfaz gráfica con un diseño más intuitivo y accesible.
-    \item Integrar soporte para más formatos de documentos, como Word y Excel.
-    \item Mejorar el sistema de autenticación para mayor seguridad en el acceso a los documentos.
+    \item Para futuros desarrolladores o administradores que deseen mejorar este proyecto, se sugieren las siguientes acciones:
+    \item Fortalecer el sistema de autenticación y seguridad incorporando autenticación de dos factores (2FA), políticas estrictas de renovación de contraseñas y registros de auditoría más detallados.
+    \item Realizar mantenimiento preventivo y respaldos periódicos de la base de datos y de las actualizaciones de seguridad para Laravel 12, sus dependencias y los contenedores Docker.
+    \item Capacitar continuamente a los usuarios mediante sesiones de inducción y mantener actualizado el manual de usuario para administradores, técnicos y solicitantes.
 \end{itemize}
- 
 
 \section{Trabajo a futuro}
 
-El sistema tiene un gran potencial de continuidad y mejora. Su uso puede expandirse a diferentes sectores, como instituciones educativas, oficinas gubernamentales y empresas privadas, facilitando la gestión documental de manera eficiente y automatizada. 
+El sistema SIGA-UPTEX tiene un gran potencial de continuidad y mejora. Su uso puede expandirse a diferentes áreas dentro de la Universidad Politécnica de Texcoco, como otros departamentos académicos, laboratorios especializados y bibliotecas, así como a otras instituciones educativas y oficinas administrativas que requieran gestionar préstamos de activos e incidencias técnicas de manera eficiente y automatizada.
 
-Algunas mejoras futuras incluyen: 
+Algunas mejoras futuras incluyen:
 
 \begin{itemize}
-    \item Mayor automatización en la clasificación de documentos, mediante inteligencia artificial.
-    \item Integración con servicios web para permitir el acceso desde múltiples dispositivos.
-    \item Optimización del rendimiento en el procesamiento de imágenes y documentos.
+    \item Mayor automatización con análisis inteligente e inteligencia artificial para predecir fallas recurrentes en el equipo y priorizar automáticamente los tickets de soporte técnico.
+    \item Integración de códigos QR únicos en cada equipo para agilizar la entrega, validación, devolución y levantamiento de reportes de daño mediante dispositivos móviles.
+    \item Acceso multiplataforma mediante una API REST documentada para conectar el sistema con una aplicación móvil nativa o progresiva (PWA).
+    \item Optimización del rendimiento y alta disponibilidad mediante esquemas de respaldo automático en la nube, monitoreo continuo y técnicas de caché.
+    \item Ampliación de módulos institucionales para la integración con el padrón escolar y la programación de mantenimiento preventivo de los equipos.
 \end{itemize}
 
 
 
 
 \chapter{Anexos}
-\textbf{Anexo I. Cronograma de actividades.} 
+\textbf{Anexo I. Cronograma de actividades.}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth, height=6cm]{imagenes/cronograma.png}
     \caption{Cronograma de Actividades.}
     \label{fig: tipos de modelo}
-    
+
 \end{figure}
 
 
-\textbf{Anexo II Normativas.} 
+\textbf{Anexo II Normativas.}
 
 \paragraph{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }
 \begin{itemize}
@@ -60,13 +59,13 @@ Algunas mejoras futuras incluyen:
 
 \paragraph{Cifrado AES para proteger la información sensible.}
 
-Es un cifrado de bloque simétrico, el cual puede descifrar y cifrar datos. Convierte los datos, o sea el texto que es legible, en un formato totalmente inteligible, irreconocible, llamado: texto cifrado AES.\cite{ciberseguridad_AES2025} El texto que llega al otro lado, y tiene las herramientas para ser descifrado, se convertirá en el texto original. 
+Es un cifrado de bloque simétrico, el cual puede descifrar y cifrar datos. Convierte los datos, o sea el texto que es legible, en un formato totalmente inteligible, irreconocible, llamado: texto cifrado AES.\cite{ciberseguridad_AES2025} El texto que llega al otro lado, y tiene las herramientas para ser descifrado, se convertirá en el texto original.
 
 \paragraph{Filtro por Palabra Clave en Título o Contenido }
 
-Para analizar con mayor precisión los datos de las palabras clave de un dominio, SISTRIX te ofrece una serie de filtros predefinidos, así como la posibilidad de crear filtros individuales según tus necesidades.\cite{villanueva_keyword_research2025} 
+Para analizar con mayor precisión los datos de las palabras clave de un dominio, SISTRIX te ofrece una serie de filtros predefinidos, así como la posibilidad de crear filtros individuales según tus necesidades.\cite{villanueva_keyword_research2025}
 
-Ya haces esto, pero puedes extenderlo para que el usuario elija dónde buscar: 
+Ya haces esto, pero puedes extenderlo para que el usuario elija dónde buscar:
 
 \begin{itemize}
     \item Solo en nombre
@@ -82,69 +81,69 @@ Ya haces esto, pero puedes extenderlo para que el usuario elija dónde buscar:
 
 \textbf{1. Estructura del Código }
 
-El sistema está compuesto por: 
+El sistema está compuesto por:
 
-\texttt{init\_db()}: Inicializa la base de datos SQLite. 
+\texttt{init\_db()}: Inicializa la base de datos SQLite.
 
-\texttt{hash\_password()}  y \texttt{verify\_password()}: Manejo seguro de contraseñas. 
+\texttt{hash\_password()}  y \texttt{verify\_password()}: Manejo seguro de contraseñas.
 
-RegisterWindow: Ventana de registro. 
+RegisterWindow: Ventana de registro.
 
-LoginWindow: Ventana de inicio de sesión. 
+LoginWindow: Ventana de inicio de sesión.
 
-GestionDocumentos: Ventana principal con las funcionalidades de gestión de documentos. 
+GestionDocumentos: Ventana principal con las funcionalidades de gestión de documentos.
 
 \textbf{2. Base de Datos }
 
-El sistema usa documentos.db con dos tablas: 
+El sistema usa documentos.db con dos tablas:
 
-usuarios (id, usuario, password): Almacena credenciales en formato hash. 
+usuarios (id, usuario, password): Almacena credenciales en formato hash.
 
-documentos (id, nombre, contenido, ruta): Almacena documentos digitalizados. 
+documentos (id, nombre, contenido, ruta): Almacena documentos digitalizados.
 
 \textbf{3. OCR con Tesseract }
 
-El OCR se ejecuta con \texttt{pytesseract.image\_to\_data()}, extrayendo palabras y niveles de confianza. 
+El OCR se ejecuta con \texttt{pytesseract.image\_to\_data()}, extrayendo palabras y niveles de confianza.
 
 \textbf{4. Gestión de Interfaz Gráfica }
 
-Se usa PyQt5 para construir las ventanas: 
+Se usa PyQt5 para construir las ventanas:
 
-QDialog para autenticación. 
+QDialog para autenticación.
 
-QMainWindow para la ventana de gestión. 
+QMainWindow para la ventana de gestión.
 
-QVBoxLayout y QHBoxLayout para la distribución de widgets. 
+QVBoxLayout y QHBoxLayout para la distribución de widgets.
 
 \textbf{5. Integración y Ejecución }
 
-El archivo principal verifica el inicio de sesión antes de abrir la ventana principal. 
+El archivo principal verifica el inicio de sesión antes de abrir la ventana principal.
 
-La aplicación se ejecuta con \texttt{sys.exit(app.exec\_())} dentro del bloque \texttt{if \_\_name\_\_ == "\_\_main\_\_":}. 
+La aplicación se ejecuta con \texttt{sys.exit(app.exec\_())} dentro del bloque \texttt{if \_\_name\_\_ == "\_\_main\_\_":}.
 
- 
 
- 
+
+
 
 \textbf{Manual de Usuario }
 
 \textbf{1. Introducción }
 
-El sistema de Digitalización y Clasificación Documental permite a los usuarios: 
+El sistema de Digitalización y Clasificación Documental permite a los usuarios:
 
-Registrarse e iniciar sesión. 
+Registrarse e iniciar sesión.
 
-Subir documentos e identificarlos mediante OCR. 
+Subir documentos e identificarlos mediante OCR.
 
-Clasificar y buscar documentos según su contenido o nombre. 
+Clasificar y buscar documentos según su contenido o nombre.
 
-Editar el texto extraído de los documentos. 
+Editar el texto extraído de los documentos.
 
 \textbf{2. Instalación }
 
-\textbf{Asegúrese de tener instalado Python 3.} 
+\textbf{Asegúrese de tener instalado Python 3.}
 
-Instale las dependencias ejecutando: 
+Instale las dependencias ejecutando:
 
 \begin{itemize}
     \item pip install PyQt5 pytesseract pillow sqlite3
@@ -156,43 +155,43 @@ Instale las dependencias ejecutando:
 
 \textbf{3.1 Registro de Usuario }
 
-Al abrir la aplicación, haga clic en "Registrarse". 
+Al abrir la aplicación, haga clic en "Registrarse".
 
-Ingrese un nombre de usuario y una contraseña. 
+Ingrese un nombre de usuario y una contraseña.
 
-Presione "Registrarse". 
+Presione "Registrarse".
 
 \textbf{3.2 Inicio de Sesión }
 
-Ingrese su usuario y contraseña. 
+Ingrese su usuario y contraseña.
 
-Presione "Iniciar Sesión". 
+Presione "Iniciar Sesión".
 
-Si los datos son correctos, se abrirá la ventana de gestión de documentos. 
+Si los datos son correctos, se abrirá la ventana de gestión de documentos.
 
-\textbf{3.3 Subir Documentos} 
+\textbf{3.3 Subir Documentos}
 
-En la ventana principal, presione "Subir Documento". 
+En la ventana principal, presione "Subir Documento".
 
-Seleccione un archivo de imagen. 
+Seleccione un archivo de imagen.
 
-El texto del documento será extraído y almacenado. 
+El texto del documento será extraído y almacenado.
 
-Se mostrará un mensaje con la confianza del OCR. 
+Se mostrará un mensaje con la confianza del OCR.
 
 \textbf{3.4 Buscar Documentos }
 
-Ingrese un término de búsqueda. 
+Ingrese un término de búsqueda.
 
-Seleccione si desea buscar por "Nombre", "Contenido" o "Ambos". 
+Seleccione si desea buscar por "Nombre", "Contenido" o "Ambos".
 
-Presione "Buscar". 
+Presione "Buscar".
 
-Se listarán los documentos encontrados. 
+Se listarán los documentos encontrados.
 
 \textbf{3.5 Editar Documentos }
 
-En la tabla de documentos, haga clic en "Editar PDF". 
+En la tabla de documentos, haga clic en "Editar PDF".
 
 Modifique el texto extraído y presione "Guardar".
 
@@ -205,25 +204,25 @@ Modifique el texto extraído y presione "Guardar".
     \includegraphics[width=\textwidth, height=6cm]{imagenes/codigo.png}
     \caption{Parte de Codigo 1.}
     \label{fig: tipos de modelo}
-    
+
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo1.png}
     \caption{ Parte de Codigo 2.}
     \label{fig: tipos de modelo}
-    
+
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 2.png}
     \caption{Parte de Codigo 3.}
-    \label{fig: tipos de modelo}  
+    \label{fig: tipos de modelo}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 3.png}
     \caption{Parte de Codigo 4.}
     \label{fig: tipos de modelo}
-   
+
 \end{figure}
