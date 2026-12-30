@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class Equipment extends Model
 {
@@ -188,52 +190,83 @@ class Equipment extends Model
     public function reserveUnits(int $quantity = 1, string $statusWhenDepleted = 'reservado'): void
     {
         $quantity = max(1, $quantity);
-        $nextAvailable = max(0, (int) $this->available_stock - $quantity);
 
-        $this->update([
-            'available_stock' => $nextAvailable,
-            'status' => $nextAvailable === 0 ? $statusWhenDepleted : 'disponible',
-        ]);
+        DB::transaction(function () use ($quantity, $statusWhenDepleted): void {
+            $locked = static::query()->lockForUpdate()->findOrFail($this->getKey());
+
+            if ((int) $locked->available_stock < $quantity) {
+                throw ValidationException::withMessages([
+                    'equipment' => "Stock insuficiente para {$locked->inventory_code}.",
+                ]);
+            }
+
+            $nextAvailable = (int) $locked->available_stock - $quantity;
+
+            $locked->update([
+                'available_stock' => $nextAvailable,
+                'status' => $nextAvailable === 0 ? $statusWhenDepleted : 'disponible',
+            ]);
+        });
+
+        $this->refresh();
     }
 
     public function dispatchReservedUnits(int $quantity = 1): void
     {
         $quantity = max(1, $quantity);
 
-        if ($this->status === 'disponible' && (int) $this->available_stock > 0) {
-            $this->reserveUnits($quantity, 'prestado');
+        DB::transaction(function () use ($quantity): void {
+            $locked = static::query()->lockForUpdate()->findOrFail($this->getKey());
 
-            return;
-        }
+            if ($locked->status === 'disponible' && (int) $locked->available_stock > 0) {
+                $this->reserveUnits($quantity, 'prestado');
 
-        if ((int) $this->available_stock === 0) {
-            $this->update([
-                'status' => 'prestado',
-                'available_stock' => 0,
-            ]);
-        }
+                return;
+            }
+
+            if ((int) $locked->available_stock === 0) {
+                $locked->update([
+                    'status' => 'prestado',
+                    'available_stock' => 0,
+                ]);
+            }
+        });
+
+        $this->refresh();
     }
 
     public function releaseUnits(int $quantity = 1): void
     {
         $quantity = max(1, $quantity);
-        $stock = max(1, (int) ($this->stock ?? 1));
-        $nextAvailable = min($stock, (int) $this->available_stock + $quantity);
 
-        $this->update([
-            'available_stock' => $nextAvailable,
-            'status' => $nextAvailable > 0 ? 'disponible' : $this->status,
-        ]);
+        DB::transaction(function () use ($quantity): void {
+            $locked = static::query()->lockForUpdate()->findOrFail($this->getKey());
+            $stock = max(1, (int) ($locked->stock ?? 1));
+            $nextAvailable = min($stock, (int) $locked->available_stock + $quantity);
+
+            $locked->update([
+                'available_stock' => $nextAvailable,
+                'status' => $nextAvailable > 0 ? 'disponible' : $locked->status,
+            ]);
+        });
+
+        $this->refresh();
     }
 
     public function markDamagedUnits(string $damagedStatus = 'en_mantenimiento'): void
     {
-        if ((int) $this->available_stock <= 0) {
-            $this->update([
-                'status' => $damagedStatus,
-                'available_stock' => 0,
-            ]);
-        }
+        DB::transaction(function () use ($damagedStatus): void {
+            $locked = static::query()->lockForUpdate()->findOrFail($this->getKey());
+
+            if ((int) $locked->available_stock <= 0) {
+                $locked->update([
+                    'status' => $damagedStatus,
+                    'available_stock' => 0,
+                ]);
+            }
+        });
+
+        $this->refresh();
     }
 
     public function scopeAvailable(Builder $query): Builder

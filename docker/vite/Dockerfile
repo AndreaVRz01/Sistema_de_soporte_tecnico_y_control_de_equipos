@@ -1,5 +1,5 @@
 # =============================================================================
-# Vite Build — SIGA Enterprise (docker/vite/Dockerfile)
+# Vite Build — SIGA-UPTEX (docker/vite/Dockerfile)
 # Node.js 20 Alpine: compila assets Tailwind/JS para producción
 # Corre como usuario node (uid 1000, no-root)
 # =============================================================================
@@ -8,7 +8,7 @@ FROM node:20-alpine AS vite-builder
 
 # Metadatos
 LABEL stage="vite-build"
-LABEL description="SIGA Enterprise — Compilación de assets con Vite"
+LABEL description="SIGA-UPTEX — Compilación de assets con Vite"
 
 # Usuario node ya existe en la imagen oficial (uid=1000)
 WORKDIR /app

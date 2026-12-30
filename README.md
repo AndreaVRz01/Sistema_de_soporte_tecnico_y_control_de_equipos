@@ -139,10 +139,15 @@ Las variables principales están en `.env` o `.env.docker`:
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Base de datos y credenciales |
 | `MAIL_*` | SMTP y remitente para avisos y recuperación de contraseña |
 | `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | Sesiones, caché y cola |
+| `SESSION_SECURE_COOKIE`, `SESSION_HTTP_ONLY`, `SESSION_SAME_SITE` | Seguridad y alcance de la cookie de sesión |
+| `TRUSTED_PROXIES` | IP o CIDR, separados por comas, de los proxies inversos confiables |
+| `APP_FORCE_HTTPS` | Fuerza URLs HTTPS cuando el despliegue lo requiere |
 | `DB_EXPOSE_PORT` | Puerto publicado de PostgreSQL desde Docker |
 | `APP_PORT`, `FRONTEND_PORT` | Puertos publicados por Docker Compose |
 
 Para recuperación de contraseña por correo en producción, configura un servidor SMTP válido y `MAIL_FROM_ADDRESS`. En el entorno local puede utilizarse `MAIL_MAILER=log`.
+
+En desarrollo con `http://localhost`, conserva `SESSION_SECURE_COOKIE=false`. En producción con HTTPS, configura `SESSION_SECURE_COOKIE=true`; mantén `SESSION_HTTP_ONLY=true` y `SESSION_SAME_SITE=lax`. Si la aplicación está detrás de un proxy inverso, define `TRUSTED_PROXIES` con sus IP/CIDR reales para interpretar correctamente la IP y el protocolo reenviados. No confíes en proxies que no controles.
 
 ## Roles y permisos
 

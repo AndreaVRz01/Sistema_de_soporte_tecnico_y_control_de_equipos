@@ -1,6 +1,6 @@
 #!/bin/sh
 # =============================================================================
-# Entrypoint — SIGA Enterprise Docker (docker/app/entrypoint.sh)
+# Entrypoint — SIGA-UPTEX Docker (docker/app/entrypoint.sh)
 # Se ejecuta como usuario 'www' (uid 1000, no-root)
 # =============================================================================
 set -e
@@ -8,7 +8,7 @@ set -e
 APP_DIR="/var/www/siga"
 
 echo "============================================="
-echo "  SIGA Enterprise v1.0 — Iniciando"
+echo "  SIGA-UPTEX v1.0 — Iniciando"
 echo "============================================="
 
 # ----- 1. Crear directorios de storage necesarios para Laravel -----

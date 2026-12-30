@@ -1,4 +1,4 @@
-# Sistema de Diseño: Tactile Enterprise Asset Control (SIGA Enterprise)
+# Sistema de Diseño: Tactile Enterprise Asset Control (SIGA-UPTEX)
 
 > **Documento de Referencia de Estilos y Arquitectura Visual**  
 > *Basado en las especificaciones y prototipos ubicados en `docs/stitch_asset_loan_maintenance_system`.*
@@ -7,7 +7,7 @@
 
 ## 1. Filosofía y Concepto Visual
 
-El sistema de diseño **Tactile Enterprise Asset Control** (creado para la suite **SIGA Enterprise**) establece un lenguaje visual de grado institucional, autoritario, táctil y de alta densidad de información, concebido específicamente para:
+El sistema de diseño **Tactile Enterprise Asset Control** (creado para la suite **SIGA-UPTEX**) establece un lenguaje visual de grado institucional, autoritario, táctil y de alta densidad de información, concebido específicamente para:
 
 - **Control y trazabilidad de activos de hardware** (laptops, equipo de laboratorio, proyectores, herramientas técnicas).
 - **Flujos de préstamo y devolución con tiempos de entrega críticos**.
@@ -220,7 +220,7 @@ space-xl : 2.50rem (40px)  ──  Separación entre bloques mayores
 ### 6.1 Barra Superior Institucional (TopNavBar)
 - Posición fija (`sticky top-0 z-40`) con altura `h-16`.
 - Botón táctil para el cajón lateral (*Hamburger Drawer Trigger*).
-- Título institucional en Space Grotesk (`SIGA Enterprise`) con etiqueta de versión en JetBrains Mono (`v1.0 PRO`).
+- Título institucional en Space Grotesk (`SIGA-UPTEX`) con etiqueta de versión en JetBrains Mono (`v1.0 PRO`).
 - Buscador predictivo rápido con atajo de teclado accesible (`Ctrl + K`).
 
 ### 6.2 Buscador Predictivo Inteligente (`Ctrl + K`)
@@ -288,9 +288,9 @@ La carpeta `docs/stitch_asset_loan_maintenance_system/` contiene la suite comple
 | `tickets_y_servicios_de_mantenimiento/` | `code.html` | Sistema de tickets de servicio técnico: solicitudes de refacciones, autorización de surtido y descuento auditable de stock. |
 | `administraci_n_de_usuarios_roles_y_permisos/` | `code.html` | Gestión de usuarios, asignación de roles (Admin, Técnico, Solicitante) y permisos granulares. |
 | `bit_cora_y_auditor_a_de_movimientos_en_tiempo_real/` | `code.html` | Registro cronológico en vivo de acciones, préstamos y modificaciones vía WebSockets. |
-| `bit_cora_con_modal_de_exportaci_n_y_reporte_forense_avanzado/` | `code.html` | Auditoría avanzada con modal de exportación (CSV, PDF, JSON) y sellos de verificación criptográfica. |
-| `inicio_de_sesi_n_y_recuperaci_n_con_token/` | `code.html` | Pantallas de autenticación: Login corporativo y recuperación de contraseña con token 2FA táctil. |
-| `siga_enterprise_asset_loan_management/` | `code.html` | Prototipo integrado de navegación global del ecosistema SIGA Enterprise. |
+| `bit_cora_con_modal_de_exportaci_n_y_reporte_forense_avanzado/` | `code.html` | Auditoría avanzada con modal de exportación (CSV, PDF, JSON) y consulta de detalles del evento. |
+| `inicio_de_sesi_n_y_recuperaci_n_con_token/` | `code.html` | Pantallas de autenticación: inicio de sesión institucional y recuperación de contraseña mediante token por correo. |
+| `siga_enterprise_asset_loan_management/` | `code.html` | Prototipo integrado de navegación global del ecosistema SIGA-UPTEX. |
 
 ---
 

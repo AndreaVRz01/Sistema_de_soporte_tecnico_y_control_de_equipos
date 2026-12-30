@@ -791,7 +791,7 @@
                     <span class="font-mono text-xs font-bold text-secondary">09:00 - 13:00 hrs</span>
                 </div>
             </div>
-            <p class="mt-4 font-body text-xs text-on-surface-variant dark:text-inverse-primary"><strong>Ubicación:</strong> Edificio Central Corporativo, Planta Baja, Módulo C-12.</p>
+            <p class="mt-4 font-body text-xs text-on-surface-variant dark:text-inverse-primary"><strong>Ubicación:</strong> La ubicación de entrega se confirma con el área responsable de préstamos.</p>
         </div>
 
         <div class="neu-inset rounded-2xl p-6 sm:p-8">
@@ -837,16 +837,16 @@
             </button>
         </div>
         <div class="space-y-6 overflow-y-auto p-5 font-body text-sm leading-relaxed text-on-surface-variant dark:text-inverse-primary sm:p-6">
-            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">1. Objeto y Propiedad Institucional</h3><p>Todos los dispositivos electrónicos, equipos de cómputo portátil, periféricos, herramientas técnicas y accesorios disponibles en SIGA Enterprise son propiedad exclusiva de la empresa. El préstamo concede una custodia temporal estrictamente para actividades laborales inherentes al cargo del empleado.</p></div>
-            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">2. Custodia, Cuidado y Pérdida</h3><p>El usuario solicitante es el único responsable legal y administrativo del resguardo físico del activo desde su retiro de ventanilla hasta su recepción formal en almacén. En caso de robo con violencia o extravío fuera de las instalaciones, se deberá tramitar de inmediato el acta judicial correspondiente y notificar a la mesa de control dentro de las primeras 12 horas.</p></div>
-            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">3. Seguridad Informática y Datos Corporativos</h3><p>Queda prohibida la instalación de software no homologado, la desactivación de agentes de telemetría y antivirus, así como la transferencia de datos confidenciales a dispositivos de almacenamiento externos no encriptados. El área de Seguridad Informática se reserva el derecho de borrado remoto preventivo en casos de alerta de extravío.</p></div>
-            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">4. Retorno y Sanciones por Incumplimiento</h3><p>La falta de devolución en la fecha estipulada derivará en el bloqueo de solicitudes posteriores y reporte automático a la Gerencia de Recursos Humanos y Auditoría Interna. Los daños ocasionados por dolo o negligencia comprobable podrán ser sujetos a deducción conforme a la legislación laboral aplicable.</p></div>
-            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">5. Privacidad y Protección de Datos Personales</h3><p>Los datos recabados en los formularios (número de empleado, departamento, firmas biométricas) se almacenan bajo rigurosos protocolos de cifrado y se emplean exclusivamente para la trazabilidad operativa y el control patrimonial de la institución.</p></div>
+            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">1. Objeto y propiedad institucional</h3><p>El catálogo presenta los equipos registrados en el sistema para consulta y solicitud de préstamo. La disponibilidad y autorización de cada solicitud quedan sujetas a revisión por el área responsable.</p></div>
+            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">2. Custodia y devolución</h3><p>La persona que recibe un equipo debe cuidarlo y devolverlo en la fecha registrada para el préstamo. Si detecta un daño o una incidencia, puede reportarla mediante las funciones disponibles en el sistema.</p></div>
+            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">3. Uso de los activos</h3><p>Los activos se entregan para las actividades académicas u operativas autorizadas por la institución. Para conocer las condiciones específicas de uso, consulta con el área responsable del préstamo.</p></div>
+            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">4. Retorno e incidencias</h3><p>El sistema registra las fechas y el estado de los préstamos. Las personas responsables pueden dar seguimiento a retrasos, daños o incidencias conforme a los procedimientos institucionales aplicables.</p></div>
+            <div><h3 class="mb-1 font-headline font-bold text-primary dark:text-surface">5. Privacidad y datos personales</h3><p>El sistema almacena los datos proporcionados para crear y administrar cuentas, así como la información necesaria para gestionar préstamos, reportes de daños, tickets de soporte y actividad relacionada. Estos datos se utilizan para operar y dar seguimiento a esas funciones. El sistema no solicita ni registra firmas biométricas.</p></div>
         </div>
         <div class="flex justify-end border-t border-outline-variant/40 p-5 sm:p-6">
             <button type="button" data-close-terms class="neu-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider cursor-pointer">
                 <span class="material-symbols-outlined text-lg">check</span>
-                <span>Aceptar términos</span>
+                <span>Entendido</span>
             </button>
         </div>
     </div>

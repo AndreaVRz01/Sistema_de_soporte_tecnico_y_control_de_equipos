@@ -33,8 +33,35 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->configureLoginRateLimiting();
         $this->configureEmailRateLimiting();
         $this->configureNotificationActivityLogging();
+    }
+
+    public static function loginRateLimitKey(Request $request): string
+    {
+        $identifier = mb_strtolower(trim((string) $request->input('login', '')));
+
+        return hash('sha256', $identifier . '|' . $request->ip());
+    }
+
+    public static function loginRateLimitCacheKey(Request $request): string
+    {
+        // ThrottleRequests hashes the limiter name concatenated with Limit::by() by default.
+        return md5('login' . self::loginRateLimitKey($request));
+    }
+
+    private function configureLoginRateLimiting(): void
+    {
+        RateLimiter::for('login', function (Request $request): Limit {
+            return Limit::perMinute(3)
+                ->by(self::loginRateLimitKey($request))
+                ->response(fn (Request $req, array $headers) => $this->tooManyLoginAttemptsResponse(
+                    $req,
+                    $headers,
+                    'Has realizado demasiados intentos de inicio de sesión. Espera un minuto antes de volver a intentarlo.'
+                ));
+        });
     }
 
     /**
@@ -169,10 +196,29 @@ class AppServiceProvider extends ServiceProvider
     private function tooManyEmailNotificationsResponse(Request $request, array $headers, string $message)
     {
         if ($request->expectsJson()) {
-            return response()->json(['message' => $message], 429, $headers);
+            return response()->json([
+                'message' => $message,
+                'retry_after' => isset($headers['Retry-After']) ? (int) $headers['Retry-After'] : null,
+            ], 429, $headers);
         }
 
         return response()->view('errors.429', [
+            'message' => $message,
+            'retryAfter' => $headers['Retry-After'] ?? null,
+        ], 429, $headers);
+    }
+
+    private function tooManyLoginAttemptsResponse(Request $request, array $headers, string $message)
+    {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $message,
+                'retry_after' => isset($headers['Retry-After']) ? (int) $headers['Retry-After'] : null,
+            ], 429, $headers);
+        }
+
+        return response()->view('errors.429', [
+            'title' => 'Demasiados intentos de inicio de sesión',
             'message' => $message,
             'retryAfter' => $headers['Retry-After'] ?? null,
         ], 429, $headers);
