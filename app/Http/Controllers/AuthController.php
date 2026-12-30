@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Providers\AppServiceProvider;
 use App\Services\AuditService;
 use App\Services\PasswordRecoveryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -41,44 +43,51 @@ class AuthController extends Controller
 
         $loginInput = trim($credentials['login']);
         $field = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'institutional_id';
-
         $user = User::where($field, $loginInput)->first();
+        $remember = $request->boolean('remember');
 
-        if (!$user) {
-            AuditService::log('Auth', null, 'LOGIN_FAILED', "Intento fallido con identificador no existente: {$loginInput}", null, 'advertencia');
-            return back()->withInput()->with('error', 'Las credenciales proporcionadas no corresponden a un operador o usuario registrado.');
+        if (! $user || ! Auth::attempt([$field => $loginInput, 'password' => $credentials['password']], $remember)) {
+            AuditService::log(
+                'Auth',
+                $user?->id,
+                'LOGIN_FAILED',
+                $user
+                    ? "Contraseña incorrecta para el usuario: {$user->email}"
+                    : "Intento fallido con identificador no existente: {$loginInput}",
+                null,
+                'advertencia',
+                $user?->id
+            );
+
+            return back()->withInput()->with('error', 'Las credenciales proporcionadas no son válidas. Verifique sus datos o use la recuperación por token.');
         }
 
         if ($user->registration_status === User::REGISTRATION_PENDING) {
+            Auth::logout();
             AuditService::log('Auth', $user->id, 'LOGIN_PENDING_APPROVAL', "Intento de acceso con registro pendiente: {$user->email}", null, 'advertencia', $user->id);
             return back()->withInput()->with('error', 'Tu solicitud de registro aún está pendiente de aprobación.');
         }
 
         if ($user->registration_status === User::REGISTRATION_REJECTED) {
+            Auth::logout();
             AuditService::log('Auth', $user->id, 'LOGIN_REJECTED_REGISTRATION', "Intento de acceso con registro rechazado: {$user->email}", null, 'advertencia', $user->id);
             return back()->withInput()->with('error', 'Tu solicitud de registro no fue aprobada. Contacta al área de préstamos para más información.');
         }
 
         if ($user->status === 'inactivo') {
+            Auth::logout();
             AuditService::log('Auth', $user->id, 'LOGIN_BLOCKED', "Intento de acceso de cuenta inactiva: {$user->email}", null, 'advertencia', $user->id);
             return back()->withInput()->with('error', 'Su cuenta institucional está temporalmente inactiva. Solicite su reactivación al Administrador.');
         }
 
-        $remember = $request->boolean('remember');
+        RateLimiter::clear(AppServiceProvider::loginRateLimitCacheKey($request));
+        $request->session()->regenerate();
 
-        if (Auth::attempt([$field => $loginInput, 'password' => $credentials['password']], $remember)) {
-            $request->session()->regenerate();
+        app(\App\Services\ActivityLogService::class)->record($user, 'sesion.iniciada', $user);
+        AuditService::log('Auth', $user->id, 'LOGIN', "Inicio de sesión exitoso ({$user->role}) desde {$request->ip()}", null, 'normal', $user->id);
 
-            app(\App\Services\ActivityLogService::class)->record($user, 'sesion.iniciada', $user);
-            AuditService::log('Auth', $user->id, 'LOGIN', "Inicio de sesión exitoso ({$user->role}) desde {$request->ip()}", null, 'normal', $user->id);
-
-            return redirect()->to($this->destinationFor($user))
-                ->with('success', "Bienvenido(a), {$user->name}. Acceso autorizado para {$user->role}.");
-        }
-
-        AuditService::log('Auth', $user->id, 'LOGIN_FAILED', "Contraseña incorrecta para el usuario: {$user->email}", null, 'advertencia', $user->id);
-
-        return back()->withInput()->with('error', 'Contraseña incorrecta. Verifique sus credenciales o use la recuperación por token.');
+        return redirect()->to($this->destinationFor($user))
+            ->with('success', "Bienvenido(a), {$user->name}. Acceso autorizado para {$user->role}.");
     }
 
     /**

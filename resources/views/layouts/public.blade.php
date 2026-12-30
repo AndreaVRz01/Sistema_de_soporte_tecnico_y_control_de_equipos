@@ -280,7 +280,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('public.catalog') }}" class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">SIGA Enterprise</a>
+                        <a href="{{ route('public.catalog') }}" class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">SIGA-UPTEX</a>
                         <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-mono text-[10px] font-bold uppercase"></span>
                     </div>
                     <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary hidden sm:block">Consola de Operaciones &amp; Control Relacional</p>
@@ -312,7 +312,7 @@
                         <span class="material-symbols-outlined text-2xl text-secondary-container" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-surface tracking-tight leading-none">SIGA Enterprise</span>
+                        <span class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-surface tracking-tight leading-none">SIGA-UPTEX</span>
                         <span class="font-mono text-[10px] text-secondary dark:text-secondary-fixed uppercase tracking-wider font-semibold">Portal Público de Préstamos</span>
                     </div>
                 </a>
@@ -372,7 +372,7 @@
                         <span class="material-symbols-outlined text-2xl">hub</span>
                     </div>
                     <div>
-                        <h2 class="font-headline text-base font-bold text-primary dark:text-surface leading-tight">SIGA Enterprise</h2>
+                        <h2 class="font-headline text-base font-bold text-primary dark:text-surface leading-tight">SIGA-UPTEX</h2>
                         <p class="font-mono text-[11px] text-on-surface-variant dark:text-inverse-primary">Catálogo & Préstamos</p>
                     </div>
                 </div>
@@ -443,7 +443,7 @@
     <!-- ========================================================================= -->
     @if (View::hasSection('minimal-auth-layout'))
     <footer class="w-full py-4 text-center border-t border-outline-variant/30 text-on-surface-variant font-mono text-[11px]">
-        <p>SIGA Enterprise • Sistema Institucional de Gestión de Activos, Préstamos y Mantenimiento • UPTex 2026</p>
+        <p>SIGA-UPTEX • Sistema Institucional de Gestión de Activos, Préstamos y Mantenimiento • UPTex 2026</p>
     </footer>
     @else
     <footer id="public-footer" class="mt-16 w-full border-t border-outline-variant/60 bg-surface transition-colors duration-200 dark:border-primary-container dark:bg-primary">
@@ -455,7 +455,7 @@
                         <div class="w-8 h-8 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center neu-raised">
                             <span class="material-symbols-outlined text-xl">inventory_2</span>
                         </div>
-                        <span class="font-headline text-lg font-bold text-primary dark:text-surface">SIGA Enterprise</span>
+                        <span class="font-headline text-lg font-bold text-primary dark:text-surface">SIGA-UPTEX</span>
                     </a>
                     <p class="font-body text-sm text-on-surface-variant dark:text-inverse-primary max-w-md">
                         Sistema Institucional de Gestión de Activos, Control de Préstamos y Trazabilidad Operativa para Laboratorios y Departamentos Técnicos.
@@ -501,7 +501,7 @@
 
             <!-- Barra Inferior de Copyright -->
             <div class="pt-6 border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-outline">
-                <p>&copy; {{ date('Y') }} SIGA Enterprise. Todos los derechos reservados.</p>
+                <p>&copy; {{ date('Y') }} SIGA-UPTEX. Todos los derechos reservados.</p>
                 <div class="flex items-center gap-4">
                     <button type="button" data-open-terms class="hover:text-primary transition-colors">Aviso de Privacidad</button>
                     <span>•</span>

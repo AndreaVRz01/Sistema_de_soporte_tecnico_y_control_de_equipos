@@ -1,5 +1,5 @@
 # =============================================================================
-# SIGA Enterprise — Dockerfile Principal (Multi-stage)
+# SIGA-UPTEX — Dockerfile Principal (Multi-stage)
 # PHP 8.2-FPM + Nginx + PostgreSQL | Sin root | Alpine
 # =============================================================================
 
@@ -48,7 +48,7 @@ RUN npm run build
 # -----------------------------------------------------------------------------
 FROM php:8.2-fpm-alpine AS production
 
-LABEL maintainer="SIGA Enterprise"
+LABEL maintainer="SIGA-UPTEX"
 LABEL description="Sistema de Gestión de Activos, Préstamos y Mantenimiento"
 LABEL version="1.0"
 

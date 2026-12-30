@@ -1,5 +1,5 @@
 # =============================================================================
-# .dockerignore — SIGA Enterprise
+# .dockerignore — SIGA-UPTEX
 # Excluye archivos innecesarios del contexto de build de Docker.
 # =============================================================================
 

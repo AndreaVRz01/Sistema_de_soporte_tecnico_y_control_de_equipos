@@ -3,7 +3,7 @@
 <html class="light" lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SIGA Enterprise - Inicio de Sesión y Recuperación de Contraseña</title>
+<title>SIGA-UPTEX - Inicio de Sesión y Recuperación de Contraseña</title>
 <!-- Material Symbols & Typography -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -196,7 +196,7 @@
 </div>
 <div>
 <div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight">SIGA Enterprise</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight">SIGA-UPTEX</span>
 <span class="px-space-xs py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm uppercase">v3.8-ER</span>
 </div>
 <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-inverse-primary hidden sm:block">Consola de Operaciones &amp; Control Relacional</p>
@@ -321,7 +321,7 @@
 </div>
 <div class="p-space-xs">
 <span class="block font-label-lg text-label-lg font-bold text-primary dark:text-primary-fixed">NIST SP</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-inverse-primary">Cifrado AES-256</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-inverse-primary">Autenticación institucional</span>
 </div>
 </div>
 </section>
@@ -413,7 +413,7 @@
                   </span>
 </label>
 <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary flex items-center gap-1">
-<span class="material-symbols-outlined text-xs text-tertiary-container">lock_clock</span> TLS 1.3
+<span class="material-symbols-outlined text-xs text-tertiary-container">lock_clock</span> Acceso institucional
                 </span>
 </div>
 <!-- CTA Button Iniciar Sesión -->
@@ -535,7 +535,7 @@
 </section>
 </div>
 </main>
-<!-- ==================== FOOTER CORPORATIVO AUDITABLE ==================== -->
+<!-- ==================== FOOTER INSTITUCIONAL ==================== -->
 <footer class="w-full bg-surface-container-low dark:bg-primary-container border-t border-outline-variant/30 py-space-md mt-space-xl transition-colors duration-150">
 <div class="max-w-7xl mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-space-md text-center md:text-left">
 <!-- Certificaciones y Cumplimiento -->
@@ -551,7 +551,7 @@
 </div>
 <!-- Políticas y Copyright -->
 <div class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary">
-<span>© 2025 SIGA Enterprise. Consola Operativa de Activos y Mantenimiento.</span>
+<span>© 2025 SIGA-UPTEX. Consola Operativa de Activos y Mantenimiento.</span>
 </div>
 </div>
 </footer>
@@ -621,7 +621,7 @@
       const toastTitle = document.getElementById('toast-title');
       const toastDesc = document.getElementById('toast-desc');
 
-      toastTitle.innerText = "¡Autenticación Exitosa en SIGA Enterprise!";
+      toastTitle.innerText = "¡Autenticación Exitosa en SIGA-UPTEX!";
       toastDesc.innerText = `Bienvenido ${email}. Sesión iniciada con privilegios de '${role}'. Registro hash creado en Bitácora.`;
       toast.classList.remove('hidden');
     }

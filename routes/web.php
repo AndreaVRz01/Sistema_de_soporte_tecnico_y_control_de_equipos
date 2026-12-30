@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - SIGA Enterprise
+| Web Routes - SIGA-UPTEX
 |--------------------------------------------------------------------------
 | Rutas del Portal Público Institucional y de la Consola Operativa
 | Basado en las especificaciones de docs/stitch_asset_loan_maintenance_system
@@ -42,7 +42,7 @@ Route::post('/registro', [RegistrationController::class, 'store'])->middleware('
 // 2. AUTENTICACIÓN Y RECUPERACIÓN CON TOKEN
 // =========================================================================
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout.get'); // Accesibilidad directa
 Route::post('/recuperar-password', [AuthController::class, 'sendRecoveryToken'])

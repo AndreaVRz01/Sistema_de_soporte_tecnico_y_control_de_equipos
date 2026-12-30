@@ -23,7 +23,7 @@ it('permite hasta 3 solicitudes de recuperación al día por dirección de corre
 
     $this->post(route('password.token'), ['recovery_identifier' => $user->email])
         ->assertStatus(429)
-        ->assertSee('Límite de notificaciones alcanzado');
+        ->assertSee('Se alcanzó el límite máximo de 3 notificaciones por día');
 });
 
 it('comparte el límite diario aunque se alterne mayúsculas o matrícula del mismo usuario', function (): void {
@@ -111,4 +111,59 @@ it('bloquea a nivel de mailer el cuarto envío diario a la misma dirección de c
     $sendRaw('otro.correo@example.test');
 
     expect($sentCount)->toBe(4);
+});
+
+it('bloquea el inicio de sesión después de tres intentos y mantiene accesible el formulario', function (): void {
+    for ($attempt = 1; $attempt <= 3; $attempt++) {
+        $identifier = $attempt === 3 ? 'NO-EXISTE@EXAMPLE.TEST' : 'no-existe@example.test';
+        $this->post(route('login.post'), ['login' => $identifier, 'password' => 'incorrecta'])
+            ->assertRedirect();
+    }
+
+    $this->post(route('login.post'), ['login' => 'no-existe@example.test', 'password' => 'incorrecta'])
+        ->assertStatus(429)
+        ->assertHeader('Retry-After')
+        ->assertSee('Demasiados intentos de inicio de sesión')
+        ->assertSee('Espera un minuto')
+        ->assertSee('data-retry-after=', false);
+
+    $this->get(route('login'))->assertOk();
+    $this->post(route('login.post'), ['login' => 'otra-cuenta@example.test', 'password' => 'incorrecta'])
+        ->assertRedirect();
+});
+
+it('limpia el contador de inicio de sesión después de autenticarse correctamente', function (): void {
+    $user = User::factory()->create([
+        'email' => 'limite-login@example.test',
+        'institutional_id' => 'ALU-LOGIN-001',
+        'password' => bcrypt('password-correcta'),
+    ]);
+
+    for ($attempt = 1; $attempt <= 2; $attempt++) {
+        $this->post(route('login.post'), ['login' => $user->email, 'password' => 'incorrecta'])
+            ->assertRedirect();
+    }
+
+    $this->post(route('login.post'), ['login' => $user->email, 'password' => 'password-correcta'])
+        ->assertRedirect();
+
+    auth()->logout();
+
+    $this->post(route('login.post'), ['login' => $user->email, 'password' => 'incorrecta'])
+        ->assertRedirect();
+});
+
+it('no revela si el identificador existe cuando las credenciales son incorrectas', function (): void {
+    $user = User::factory()->create(['email' => 'cuenta-existente@example.test']);
+    $message = 'Las credenciales proporcionadas no son válidas. Verifique sus datos o use la recuperación por token.';
+
+    $this->from(route('login'))
+        ->post(route('login.post'), ['login' => $user->email, 'password' => 'incorrecta'])
+        ->assertRedirect(route('login'))
+        ->assertSessionHas('error', $message);
+
+    $this->from(route('login'))
+        ->post(route('login.post'), ['login' => 'cuenta-inexistente@example.test', 'password' => 'incorrecta'])
+        ->assertRedirect(route('login'))
+        ->assertSessionHas('error', $message);
 });

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Consola de Operaciones') | SIGA Enterprise</title>
+    <title>@yield('title', 'Consola de Operaciones') | SIGA-UPTEX</title>
 
     <!-- Tipografías Oficiales del Sistema: Space Grotesk, Hanken Grotesk, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -353,7 +353,7 @@
                     <span class="material-symbols-outlined">menu</span>
                 </button>
                 <a href="{{ Auth::user()->role === 'tecnico' ? route('incidents.index') : route('dashboard') }}" class="flex flex-col pl-12">
-                    <span class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-surface tracking-tight leading-none">SIGA Enterprise</span>
+                    <span class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-surface tracking-tight leading-none">SIGA-UPTEX</span>
                     <span class="font-mono text-[10px] text-secondary dark:text-secondary-fixed uppercase tracking-wider font-semibold">Consola Operativa Institucional</span>
                 </a>
             </div>
@@ -536,7 +536,7 @@
                     <span class="material-symbols-outlined">inventory_2</span>
                 </div>
                 <div>
-                    <p class="font-headline text-sm font-bold text-primary dark:text-surface">SIGA Enterprise</p>
+                    <p class="font-headline text-sm font-bold text-primary dark:text-surface">SIGA-UPTEX</p>
                     <p class="font-mono text-[10px] uppercase tracking-wider text-secondary">{{ ucfirst(str_replace('_', ' ', Auth::user()->role)) }}</p>
                 </div>
             </div>

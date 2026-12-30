@@ -1,5 +1,5 @@
 -- =============================================================================
--- PostgreSQL — Script de inicialización SIGA Enterprise
+-- PostgreSQL — Script de inicialización SIGA-UPTEX
 -- docker/bd/init.sql
 -- Se ejecuta automáticamente cuando el contenedor 'bd' inicia por primera vez.
 -- Variables inyectadas desde .env vía compose.yaml
@@ -21,7 +21,7 @@ COMMENT ON DATABASE siga_db IS
     'Sistema Institucional de Gestión de Activos, Préstamos y Mantenimiento — UPTex 2026';
 
 COMMENT ON SCHEMA public IS
-    'Esquema principal de SIGA Enterprise (Laravel migrations)';
+    'Esquema principal de SIGA-UPTEX (Laravel migrations)';
 
 COMMENT ON SCHEMA audit IS
     'Esquema de trazabilidad forense y bitácora de auditoría';

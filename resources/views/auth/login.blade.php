@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>SIGA Enterprise - Inicio de Sesión y Recuperación de Contraseña</title>
+    <title>SIGA-UPTEX - Inicio de Sesión y Recuperación de Contraseña</title>
     <!-- Material Symbols & Typography -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -159,7 +159,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('public.catalog') }}" class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">SIGA Enterprise</a>
+                        <a href="{{ route('public.catalog') }}" class="font-headline text-lg sm:text-xl font-bold text-primary dark:text-primary-fixed tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">SIGA-UPTEX</a>
                         <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-mono text-[10px] font-bold uppercase"></span>
                     </div>
                     <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary hidden sm:block">Consola de Operaciones & Control Relacional</p>
@@ -369,7 +369,7 @@
 
     <!-- FOOTER INSTITUCIONAL -->
     <footer class="w-full py-4 text-center border-t border-outline-variant/30 text-on-surface-variant font-mono text-[11px]">
-        <p>SIGA Enterprise • Sistema Institucional de Gestión de Activos, Préstamos y Mantenimiento • UPTex 2026</p>
+        <p>SIGA-UPTEX • Sistema Institucional de Gestión de Activos, Préstamos y Mantenimiento • UPTex 2026</p>
     </footer>
 
     <script>
