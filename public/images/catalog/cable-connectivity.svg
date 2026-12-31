@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" rx="12" fill="#0f172a"/>
+  <path d="M50 85 C80 50, 160 110, 190 75" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/>
+  <rect x="36" y="76" width="24" height="18" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="180" y="66" width="24" height="18" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="120" y="134" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="12" font-weight="bold">CABLE / CONECTIVIDAD</text>
+</svg>

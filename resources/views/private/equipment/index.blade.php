@@ -44,13 +44,13 @@
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <a href="{{ route('equipment.index') }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ !request('status') ? 'border-2 border-secondary' : '' }}">
             <span class="font-mono text-[10px] text-outline uppercase font-semibold">Total Activos</span>
-            <span class="font-headline text-xl font-bold text-primary dark:text-surface mt-1">{{ $counts['total'] }} <span class="font-mono text-[10px] font-normal text-outline">({{ $counts['total_units'] }} u.)</span></span>
+            <span class="font-headline text-xl font-bold text-primary dark:text-surface mt-1">{{ $counts['total'] }}</span>
         </a>
         <a href="{{ route('equipment.index', ['status' => 'disponible']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'disponible' ? 'border-2 border-emerald-500' : '' }}">
             <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 uppercase font-semibold flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Disponibles
             </span>
-            <span class="font-headline text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">{{ $counts['disponible'] }} <span class="font-mono text-[10px] font-normal text-outline">({{ $counts['available_units'] }} u.)</span></span>
+            <span class="font-headline text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">{{ $counts['disponible'] }}</span>
         </a>
         <a href="{{ route('equipment.index', ['status' => 'prestado']) }}" class="neu-raised rounded-xl p-3 flex flex-col justify-between transition-transform active:scale-95 {{ request('status') === 'prestado' ? 'border-2 border-amber-500' : '' }}">
             <span class="font-mono text-[10px] text-amber-700 dark:text-amber-400 uppercase font-semibold flex items-center gap-1">

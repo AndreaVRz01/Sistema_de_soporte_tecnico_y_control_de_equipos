@@ -187,58 +187,127 @@
 </section>
 
 <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8" id="catalogo">
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+    @php
+        $catIcons = [
+            'LAP'  => 'laptop_mac',
+            'PROY' => 'videocam',
+            'AUD'  => 'volume_up',
+            'RED'  => 'router',
+            'PER'  => 'keyboard',
+        ];
+        $friendlyNames = [
+            'LAP'  => 'Laptops y Computadoras',
+            'PROY' => 'Proyectores y Pantallas',
+            'AUD'  => 'Bocinas y Micrófonos',
+            'RED'  => 'Redes e Internet',
+            'PER'  => 'Accesorios y Cables',
+        ];
+        $activeCategoryLabel = 'Todos los equipos';
+        if ($isKitsFilter) {
+            $activeCategoryLabel = 'Kits de Préstamo';
+        } elseif (request('category')) {
+            $activeCatObj = $categories->firstWhere('code', request('category'));
+            $activeCategoryLabel = $friendlyNames[request('category')] ?? ($activeCatObj?->name ?? request('category'));
+        }
+    @endphp
+
+    {{-- Barra compacta de filtros y categorías rápidas para celular/tablet (< 1024px) --}}
+    <div class="mb-4 space-y-2.5 lg:hidden">
+        <div class="flex items-center justify-between gap-2">
+            <button
+                type="button"
+                id="openMobileCategoryDrawer"
+                aria-expanded="false"
+                aria-controls="mobileCategoryDrawer"
+                class="inline-flex flex-1 items-center justify-between gap-2 rounded-xl border border-outline-variant/50 bg-surface px-3.5 py-2.5 text-left text-xs font-bold text-primary shadow-xs transition hover:border-secondary dark:bg-primary-container dark:text-surface cursor-pointer"
+            >
+                <span class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-base text-secondary shrink-0">tune</span>
+                    <span class="truncate">Filtros / Tipo: <span class="text-secondary dark:text-secondary-container">{{ $activeCategoryLabel }}</span></span>
+                </span>
+                <span class="material-symbols-outlined text-base text-outline shrink-0">expand_more</span>
+            </button>
+            @if (!$isKitsFilter)
+                <a
+                    href="{{ route($catalogRoute, array_filter(['category' => request('category'), 'q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? null : 1])) }}"
+                    class="inline-flex shrink-0 items-center gap-1 rounded-xl border border-outline-variant/50 bg-surface px-3 py-2.5 text-xs font-medium text-on-surface-variant transition hover:text-primary dark:bg-primary-container dark:text-inverse-primary"
+                    title="{{ $includeUnavailable ? 'Ocultar equipos agotados' : 'Ver también agotados' }}"
+                >
+                    <span class="material-symbols-outlined text-base">{{ $includeUnavailable ? 'visibility_off' : 'visibility' }}</span>
+                    <span class="hidden sm:inline">{{ $includeUnavailable ? 'Ocultar agotados' : 'Agotados' }}</span>
+                </a>
+            @endif
+        </div>
+
+        {{-- Fila horizontal deslizable con categorías principales --}}
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1" role="navigation" aria-label="Categorías rápidas">
+            <a
+                href="{{ route($catalogRoute, array_filter(['q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition {{ !request('category') ? 'bg-primary-container font-bold text-white shadow-xs' : 'border border-outline-variant/50 bg-surface text-on-surface-variant dark:bg-primary-container/60 dark:text-inverse-primary' }}"
+            >
+                <span class="material-symbols-outlined text-sm">apps</span>
+                Todos
+            </a>
+            @if ($totalKitsCount > 0)
+                <a
+                    href="{{ route($catalogRoute, array_filter(['category' => 'KITS', 'q' => request('q'), 'per_page' => request('per_page')])) }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition {{ $isKitsFilter ? 'bg-primary-container font-bold text-white shadow-xs' : 'border border-outline-variant/50 bg-surface text-on-surface-variant dark:bg-primary-container/60 dark:text-inverse-primary' }}"
+                >
+                    <span class="material-symbols-outlined text-sm">inventory_2</span>
+                    Kits
+                </a>
+            @endif
+            @foreach ($categories as $cat)
+                @php
+                    $cName = $friendlyNames[$cat->code] ?? $cat->name;
+                @endphp
+                <a
+                    href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition {{ request('category') === $cat->code ? 'bg-primary-container font-bold text-white shadow-xs' : 'border border-outline-variant/50 bg-surface text-on-surface-variant dark:bg-primary-container/60 dark:text-inverse-primary' }}"
+                >
+                    <span class="material-symbols-outlined text-sm">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
+                    {{ $cName }}
+                </a>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[225px_minmax(0,1fr)]">
 
         {{-- ============================================================ --}}
-        {{-- PANEL LATERAL DE CATEGORÍAS (nombres amigables y claros)     --}}
+        {{-- PANEL LATERAL DE CATEGORÍAS (escritorio >= 1024px)           --}}
         {{-- ============================================================ --}}
-        <aside aria-label="Categorías de equipos" class="h-fit rounded-2xl border border-outline-variant/50 bg-surface p-4 shadow-sm dark:bg-primary-container">
-            <div class="mb-3 flex items-center gap-2 border-b border-outline-variant/40 pb-3">
-                <span class="material-symbols-outlined text-secondary">category</span>
-                <h2 class="font-headline text-base font-bold text-primary dark:text-surface">Tipo de equipo</h2>
+        <aside aria-label="Categorías de equipos" class="hidden lg:block h-fit rounded-2xl border border-outline-variant/50 bg-surface p-3 shadow-sm dark:bg-primary-container">
+            <div class="mb-2 flex items-center gap-2 border-b border-outline-variant/40 pb-2">
+                <span class="material-symbols-outlined text-lg text-secondary">category</span>
+                <h2 class="font-headline text-sm font-bold text-primary dark:text-surface">Tipo de equipo</h2>
             </div>
-            @php
-                $catIcons = [
-                    'LAP'  => 'laptop_mac',
-                    'PROY' => 'videocam',
-                    'AUD'  => 'volume_up',
-                    'RED'  => 'router',
-                    'PER'  => 'keyboard',
-                ];
-                $friendlyNames = [
-                    'LAP'  => 'Laptops y Computadoras',
-                    'PROY' => 'Proyectores y Pantallas',
-                    'AUD'  => 'Bocinas y Micrófonos',
-                    'RED'  => 'Redes e Internet',
-                    'PER'  => 'Accesorios y Cables',
-                ];
-            @endphp
-            <nav class="space-y-1">
+            <nav class="space-y-0.5">
                 <a
-                    href="{{ route($catalogRoute, array_filter(['q' => request('q'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
+                    href="{{ route($catalogRoute, array_filter(['q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
                     @if (!request('category')) aria-current="page" @endif
-                    class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition {{ !request('category') ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
+                    class="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs transition {{ !request('category') ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                 >
                     <span class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-lg">apps</span>
+                        <span class="material-symbols-outlined text-base">apps</span>
                         Todos los equipos
                     </span>
                     @if ($showInventoryCounts)
-                        <span class="font-mono text-xs">{{ $availableEquipmentCount }}</span>
+                        <span class="font-mono text-[11px]">{{ $availableEquipmentCount }}</span>
                     @endif
                 </a>
                 @if ($totalKitsCount > 0)
                     <a
-                        href="{{ route($catalogRoute, array_filter(['category' => 'KITS', 'q' => request('q')])) }}"
+                        href="{{ route($catalogRoute, array_filter(['category' => 'KITS', 'q' => request('q'), 'per_page' => request('per_page')])) }}"
                         @if ($isKitsFilter) aria-current="page" @endif
-                        class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition {{ $isKitsFilter ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
+                        class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition {{ $isKitsFilter ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                     >
                         <span class="flex items-center gap-2 min-w-0">
-                            <span class="material-symbols-outlined text-lg shrink-0">inventory_2</span>
+                            <span class="material-symbols-outlined text-base shrink-0">inventory_2</span>
                             <span class="min-w-0 truncate">Kits de Préstamo</span>
                         </span>
                         @if ($showInventoryCounts)
-                            <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
+                            <span class="shrink-0 rounded-full bg-surface-container-low px-1.5 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
                         @endif
                     </a>
                 @endif
@@ -248,37 +317,37 @@
                         $catStock = (int) ($cat->available_stock_sum ?? $cat->available_equipment_count);
                     @endphp
                     <a
-                        href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
+                        href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
                         @if (request('category') === $cat->code) aria-current="page" @endif
-                        class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm transition {{ request('category') === $cat->code ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
+                        class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition {{ request('category') === $cat->code ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary dark:hover:bg-primary/60' }}"
                     >
                         <span class="flex items-center gap-2 min-w-0">
-                            <span class="material-symbols-outlined text-lg shrink-0">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
+                            <span class="material-symbols-outlined text-base shrink-0">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
                             <span class="min-w-0 truncate">{{ $cName }}</span>
                         </span>
                         @if ($showInventoryCounts)
-                            <span class="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
+                            <span class="shrink-0 rounded-full bg-surface-container-low px-1.5 py-0.5 font-mono text-[10px] text-primary dark:bg-primary dark:text-surface">{{ $catStock }}</span>
                         @endif
                     </a>
                 @endforeach
             </nav>
             @if (!$isKitsFilter)
-                <div class="mt-3 border-t border-outline-variant/30 pt-3">
+                <div class="mt-2 border-t border-outline-variant/30 pt-2">
                     <a
-                        href="{{ route($catalogRoute, array_filter(['category' => request('category'), 'q' => request('q'), 'include_unavailable' => $includeUnavailable ? null : 1])) }}"
-                        class="flex items-center justify-between rounded-xl bg-surface-container-low px-3 py-2 text-xs font-medium text-on-surface-variant transition hover:text-primary dark:bg-primary dark:text-inverse-primary"
+                        href="{{ route($catalogRoute, array_filter(['category' => request('category'), 'q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? null : 1])) }}"
+                        class="flex items-center justify-between rounded-lg bg-surface-container-low px-2.5 py-1.5 text-[11px] font-medium text-on-surface-variant transition hover:text-primary dark:bg-primary dark:text-inverse-primary"
                     >
-                        <span>{{ $includeUnavailable ? 'Ocultar equipos agotados' : 'Ver también agotados' }}</span>
-                        <span class="material-symbols-outlined text-base">{{ $includeUnavailable ? 'visibility_off' : 'visibility' }}</span>
+                        <span>{{ $includeUnavailable ? 'Ocultar agotados' : 'Ver también agotados' }}</span>
+                        <span class="material-symbols-outlined text-sm">{{ $includeUnavailable ? 'visibility_off' : 'visibility' }}</span>
                     </a>
                 </div>
             @endif
             @if (!$isInternalCatalog)
-            <div class="mt-4 rounded-xl bg-surface-container-low p-3 dark:bg-primary">
+            <div class="mt-3 rounded-xl bg-surface-container-low p-2.5 dark:bg-primary">
                 <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-secondary">¿Aún no tienes cuenta?</p>
-                <p class="mt-1 text-xs text-on-surface-variant dark:text-inverse-primary">Regístrate y espera la aprobación del personal institucional.</p>
-                <a href="{{ route('register') }}" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline dark:text-secondary-container">
-                    Crear cuenta <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                <p class="mt-1 text-[11px] text-on-surface-variant dark:text-inverse-primary">Regístrate y espera la aprobación del personal institucional.</p>
+                <a href="{{ route('register') }}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-primary hover:underline dark:text-secondary-container">
+                    Crear cuenta <span class="material-symbols-outlined text-xs">arrow_forward</span>
                 </a>
             </div>
             @endif
@@ -411,7 +480,7 @@
             @endif
 
             @if (!$isKitsFilter)
-            <div>
+            <div id="catalogo-equipos" class="scroll-mt-20 sm:scroll-mt-24">
             <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
                 <div>
                     <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-secondary">Inventario disponible para préstamo</p>
@@ -438,7 +507,7 @@
                         </div>
                     @endif
                 </div>
-                <p class="font-body text-xs text-on-surface-variant dark:text-inverse-primary">{{ $equipment->total() }} {{ $equipment->total() === 1 ? 'resultado' : 'resultados' }}</p>
+                {{-- Contador y selector movidos al pie del catálogo --}}
             </div>
 
             @if ($isFuzzySearch)
@@ -470,215 +539,72 @@
                 ];
             @endphp
 
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                @forelse ($equipment as $item)
-                    @php
-                        $code = $item->category?->code ?? '';
-                        $placeholderBg   = $catPlaceholderBg[$code] ?? 'bg-surface-container-low';
-                        $placeholderMeta = $catPlaceholderIcon[$code] ?? ['icon' => 'devices', 'color' => 'text-primary/50'];
-                        $condInfo        = $conditionLabels[$item->physical_condition] ?? ['label' => ucfirst($item->physical_condition), 'class' => 'siga-badge-gray'];
-                        $friendlyCategory = $friendlyNames[$code] ?? ($item->category->name ?? 'Equipo institucional');
-                        $equipmentSpecs = trim((string) $item->specifications);
-                        preg_match_all('/[^,;.\n]*(?:cargador|cable|control remoto|adaptador|funda|estuche|bater[ií]a|bolsa)[^,;.\n]*/iu', $equipmentSpecs, $accessoryMatches);
-                        $loanIncludes = collect($accessoryMatches[0] ?? [])
-                            ->map(fn ($accessory) => trim(preg_replace('/^incluye\s+/iu', '', trim($accessory))))
-                            ->filter()
-                            ->unique()
-                            ->values()
-                            ->all();
-                        $catalogTitle = $item->catalogTitle();
-                    @endphp
-                    <article class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:bg-primary-container">
-
-                        {{-- Imagen del producto --}}
-                        <div class="relative flex h-52 items-center justify-center {{ $placeholderBg }} dark:bg-primary/70 overflow-hidden border-b border-outline-variant/30">
-                            @if (!empty($item->image_url))
-                                <img
-                                    src="{{ $item->image_url }}"
-                                    alt="Fotografía de {{ $catalogTitle }}"
-                                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                    loading="lazy"
-                                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                                />
-                                <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center">
-                                    <span class="material-symbols-outlined text-6xl {{ $placeholderMeta['color'] }}">{{ $placeholderMeta['icon'] }}</span>
-                                    <span class="text-[11px] text-outline mt-1 font-body">Imagen no disponible</span>
-                                </div>
-                            @else
-                                <div class="h-full w-full flex flex-col items-center justify-center p-4 text-center">
-                                    <span class="material-symbols-outlined text-6xl {{ $placeholderMeta['color'] }}">{{ $placeholderMeta['icon'] }}</span>
-                                    <span class="text-[11px] text-outline mt-1 font-body">Foto de referencia</span>
-                                </div>
-                            @endif
-
-                            {{-- Estado de disponibilidad --}}
-                            @if ($item->isAvailable())
-                                <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
-                                    <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-                                    Disponible
-                                    @if ($showInventoryCounts)
-                                        · {{ $item->available_stock }} {{ (int) $item->available_stock === 1 ? 'unidad' : 'unidades' }}
-                                    @endif
-                                </span>
-                            @else
-                                <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-error/95 text-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase shadow-md backdrop-blur-xs">
-                                    <span class="material-symbols-outlined text-xs">block</span> Agotado
-                                </span>
-                            @endif
-                            {{-- Código institucional --}}
-                            <span class="absolute right-3 top-3 rounded-full bg-primary/90 text-white px-2.5 py-1 font-mono text-[10px] font-bold shadow-md border border-white/25 backdrop-blur-xs">
-                                {{ $item->inventory_code }}
-                            </span>
-                        </div>
-
-                        {{-- Información del producto --}}
-                        <div class="flex flex-1 flex-col p-4 sm:p-5">
-                            {{-- Categoría amigable --}}
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-secondary">{{ $friendlyCategory }}</span>
-
-                            {{-- Nombre del equipo --}}
-                            <h3 class="mt-1 font-headline text-lg font-bold leading-snug text-primary dark:text-surface group-hover:text-secondary transition-colors">
-                                {{ $catalogTitle }}
-                            </h3>
-
-                            {{-- Marca y Modelo --}}
-                            <div class="mt-1 flex flex-wrap items-center gap-1.5 font-body text-xs text-on-surface-variant dark:text-inverse-primary">
-                                <span class="material-symbols-outlined text-sm text-outline">sell</span>
-                                <span class="font-medium text-primary dark:text-surface">{{ $item->brand }}</span>
-                                @if ($item->model)
-                                    <span class="text-outline">·</span>
-                                    <span>{{ $item->model }}</span>
-                                @endif
-                            </div>
-
-                            <p class="mt-3 line-clamp-2 flex-1 text-xs leading-relaxed text-on-surface-variant dark:text-inverse-primary">
-                                {{ $equipmentSpecs ?: 'Equipo disponible para actividades académicas, prácticas de laboratorio y proyectos institucionales.' }}
-                            </p>
-                            <button
-                                type="button"
-                                onclick="openEquipmentDetailsModal(@js([
-                                    'title' => $catalogTitle,
-                                    'brand' => $item->brand,
-                                    'model' => $item->model,
-                                    'code' => $item->inventory_code,
-                                    'category' => $friendlyCategory,
-                                    'specifications' => $equipmentSpecs,
-                                    'includes' => $loanIncludes,
-                                    'condition' => $condInfo['label'],
-                                    'location' => $item->location,
-                                    'available' => $item->isAvailable(),
-                                    'stock' => $showInventoryCounts ? ($item->available_stock . ' / ' . $item->stock) : null,
-                                ]))"
-                                class="mt-2 inline-flex w-fit items-center gap-1 rounded-lg py-1 text-left text-xs font-bold text-primary underline decoration-outline-variant underline-offset-4 transition hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary dark:text-inverse-primary dark:hover:text-secondary-container cursor-pointer"
-                                aria-label="Ver más características de {{ $catalogTitle }}"
-                            >
-                                Ver más características
-                                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
-                            </button>
-
-                            {{-- Datos lógicos: Stock (solo privado), Ubicación y Estado físico --}}
-                            <div class="mt-4 space-y-2 border-t border-outline-variant/40 pt-3">
-                                @if ($showInventoryCounts)
-                                    <div class="flex items-center justify-between text-xs">
-                                        <span class="text-outline flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-sm">inventory</span>
-                                            Stock disponible:
-                                        </span>
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold {{ $item->isAvailable() ? 'siga-badge-green' : 'siga-badge-red' }}">
-                                            {{ $item->available_stock }} / {{ $item->stock }} {{ (int) $item->stock === 1 ? 'unidad' : 'unidades' }}
-                                        </span>
-                                    </div>
-                                @endif
-                                <div class="flex items-start justify-between gap-3 text-xs">
-                                    <span class="text-outline flex items-center gap-1 shrink-0">
-                                        <span class="material-symbols-outlined text-sm">location_on</span>
-                                        Lugar de entrega:
-                                    </span>
-                                    <span class="font-medium text-primary dark:text-surface text-right break-words">{{ $item->location }}</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="text-outline flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">verified</span>
-                                        Estado físico:
-                                    </span>
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $condInfo['class'] }}">
-                                        {{ $condInfo['label'] }}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {{-- Botón de acción --}}
-                            <div class="mt-5">
-                                @if (!$item->isAvailable())
-                                    <button type="button" disabled
-                                        class="w-full cursor-not-allowed rounded-xl border border-error/30 bg-error-container/60 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-error-container opacity-80 flex items-center justify-center gap-2">
-                                        <span class="material-symbols-outlined text-base">block</span>
-                                        <span>Agotado</span>
-                                    </button>
-                                @else
-                                @auth
-                                    @if (Auth::user()->isUsuario())
-                                        @if (Auth::user()->canBorrow())
-                                            <button type="button"
-                                                onclick="openPublicLoanModal({{ $item->id }}, @js($catalogTitle), @js($item->inventory_code), {{ $showInventoryCounts ? (int) $item->available_stock : 1 }})"
-                                                class="w-full rounded-xl bg-primary-container px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs cursor-pointer">
-                                                <span class="material-symbols-outlined text-base">handshake</span>
-                                                <span>Solicitar préstamo</span>
-                                            </button>
-                                        @else
-                                            <a href="{{ route('dashboard') }}"
-                                               class="w-full rounded-xl siga-badge-red px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wide transition hover:brightness-95 flex items-center justify-center gap-2">
-                                                <span class="material-symbols-outlined text-base">gavel</span>
-                                                <span>Bloqueado por sanción</span>
-                                            </a>
-                                        @endif
-                                    @else
-                                        <p class="rounded-xl bg-surface-container-low px-3 py-2.5 text-center text-xs text-outline dark:bg-primary">Inicia sesión con una cuenta solicitante para pedirlo.</p>
-                                    @endif
-                                @else
-                                    <a href="{{ route('login') }}" class="block w-full rounded-xl bg-primary-container px-4 py-2.5 text-center font-mono text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary flex items-center justify-center gap-2 shadow-xs">
-                                        <span class="material-symbols-outlined text-base">lock_open</span>
-                                        <span>Iniciar sesión para solicitar</span>
-                                    </a>
-                                @endauth
-                                @endif
-                            </div>
-                        </div>
-                    </article>
-                @empty
-                    <div class="col-span-full rounded-3xl border border-outline-variant/50 bg-surface p-10 text-center shadow-sm dark:bg-primary-container">
-                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-container-low text-secondary mb-4">
-                            <span class="material-symbols-outlined text-4xl">search_off</span>
-                        </div>
-                        <h3 class="font-headline text-lg font-bold text-primary dark:text-surface">No se encontraron equipos con los filtros seleccionados</h3>
-                        <p class="mt-1 text-sm text-on-surface-variant dark:text-inverse-primary max-w-md mx-auto">
-                            No hay resultados para la búsqueda actual. Puedes intentar con otras palabras o restablecer los filtros para ver todo el inventario disponible.
-                        </p>
-                        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                            @if (request()->hasAny(['q', 'category']))
-                                <a href="{{ route($catalogRoute) }}" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-5 py-2.5 font-mono text-xs font-bold uppercase text-on-surface-variant transition hover:bg-surface-container dark:text-inverse-primary dark:hover:bg-primary">
-                                    <span class="material-symbols-outlined text-base">filter_alt_off</span>
-                                    <span>Limpiar filtros</span>
-                                </a>
-                            @else
-                                <a href="{{ route($catalogRoute) }}" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-5 py-2.5 font-mono text-xs font-bold uppercase text-on-surface-variant transition hover:bg-surface-container dark:text-inverse-primary dark:hover:bg-primary">
-                                    <span class="material-symbols-outlined text-base">restart_alt</span>
-                                    <span>Ver catálogo completo</span>
-                                </a>
-                            @endif
-                        </div>
-                    </div>
-                @endforelse
-            </div>
-
-            @if ($equipment->hasPages())
-                <div class="pt-8">{{ $equipment->links() }}</div>
-            @endif
+<div id="catalogEquipmentContainer" class="transition-opacity duration-150">@include("public.partials.catalog-equipment")</div>
             </div>
             @endif
         </div>
     </div>
 </section>
+{{-- Drawer inferior de categorías para móvil/tablet (< 1024px) --}}
+<div id="mobileCategoryDrawer" class="fixed inset-0 z-[80] hidden items-end justify-center bg-primary/70 backdrop-blur-xs lg:hidden" role="dialog" aria-modal="true" aria-labelledby="mobileCategoryDrawerTitle">
+    <div class="w-full max-w-lg rounded-t-2xl border-t border-outline-variant/50 bg-surface p-4 shadow-2xl dark:bg-primary-container max-h-[80vh] overflow-y-auto">
+        <div class="mb-3 flex items-center justify-between border-b border-outline-variant/40 pb-2.5">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg text-secondary">category</span>
+                <h2 id="mobileCategoryDrawerTitle" class="font-headline text-sm font-bold text-primary dark:text-surface">Tipo de equipo</h2>
+            </div>
+            <button type="button" id="closeMobileCategoryDrawer" aria-label="Cerrar filtros" class="rounded-lg p-1 text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary cursor-pointer">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+        <nav class="space-y-1">
+            <a
+                href="{{ route($catalogRoute, array_filter(['q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
+                class="flex items-center justify-between rounded-xl px-3 py-2 text-xs transition {{ !request('category') ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary' }}"
+            >
+                <span class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">apps</span>
+                    Todos los equipos
+                </span>
+                @if ($showInventoryCounts)
+                    <span class="font-mono text-[11px]">{{ $availableEquipmentCount }}</span>
+                @endif
+            </a>
+            @if ($totalKitsCount > 0)
+                <a
+                    href="{{ route($catalogRoute, array_filter(['category' => 'KITS', 'q' => request('q'), 'per_page' => request('per_page')])) }}"
+                    class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs transition {{ $isKitsFilter ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary' }}"
+                >
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="material-symbols-outlined text-base shrink-0">inventory_2</span>
+                        <span class="truncate">Kits de Préstamo</span>
+                    </span>
+                    @if ($showInventoryCounts)
+                        <span class="font-mono text-[10px]">{{ $availableKitsCount }}/{{ $totalKitsCount }}</span>
+                    @endif
+                </a>
+            @endif
+            @foreach ($categories as $cat)
+                @php
+                    $cName = $friendlyNames[$cat->code] ?? $cat->name;
+                    $catStock = (int) ($cat->available_stock_sum ?? $cat->available_equipment_count);
+                @endphp
+                <a
+                    href="{{ route($catalogRoute, array_filter(['category' => $cat->code, 'q' => request('q'), 'per_page' => request('per_page'), 'include_unavailable' => $includeUnavailable ? 1 : null])) }}"
+                    class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs transition {{ request('category') === $cat->code ? 'bg-primary-container font-bold text-white' : 'text-on-surface-variant hover:bg-surface-container-low dark:text-inverse-primary' }}"
+                >
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="material-symbols-outlined text-base shrink-0">{{ $catIcons[$cat->code] ?? 'devices' }}</span>
+                        <span class="truncate">{{ $cName }}</span>
+                    </span>
+                    @if ($showInventoryCounts)
+                        <span class="font-mono text-[10px]">{{ $catStock }}</span>
+                    @endif
+                </a>
+            @endforeach
+        </nav>
+    </div>
+</div>
 
 <div id="equipmentDetailsModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-primary/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="equipmentDetailsTitle">
     <div class="neu-raised flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-outline-variant/40 shadow-2xl">
@@ -727,7 +653,7 @@
 <!-- ========================================================================= -->
 <!-- SECCIÓN DE INFORMACIÓN: CÓMO FUNCIONA EL PRÉSTAMO                         -->
 <!-- ========================================================================= -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="como-funciona">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20 sm:scroll-mt-24" id="como-funciona">
     <div class="p-8 sm:p-12 rounded-3xl neu-inset">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="font-mono text-xs text-secondary uppercase tracking-widest font-bold">Procedimiento Institucional</span>
@@ -771,7 +697,7 @@
 <!-- ========================================================================= -->
 <!-- HORARIOS DE ATENCIÓN Y ENTREGA                                            -->
 <!-- ========================================================================= -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="horarios">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20 sm:scroll-mt-24" id="horarios">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div>
             <span class="font-mono text-xs text-secondary uppercase tracking-widest font-bold">Ventanilla y bodega central</span>
@@ -810,7 +736,7 @@
 <!-- ========================================================================= -->
 <!-- REGLAMENTO DE RESGUARDO Y PRIVACIDAD                                      -->
 <!-- ========================================================================= -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="terminos">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20 sm:scroll-mt-24" id="terminos">
     <div class="neu-raised rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div>
             <span class="font-mono text-xs text-secondary uppercase tracking-widest font-bold">Reglamento institucional</span>
@@ -941,6 +867,96 @@
 <script>
     const equipmentDetailsModal = document.getElementById('equipmentDetailsModal');
     const equipmentDetailsCloseButton = document.getElementById('closeEquipmentDetailsModal');
+    const mobileCategoryDrawer = document.getElementById('mobileCategoryDrawer');
+    const openMobileCategoryBtn = document.getElementById('openMobileCategoryDrawer');
+    const closeMobileCategoryBtn = document.getElementById('closeMobileCategoryDrawer');
+    const catalogEquipmentContainer = document.getElementById('catalogEquipmentContainer');
+
+    async function loadCatalogPage(url, pushHistory = true, shouldScroll = true) {
+        if (!catalogEquipmentContainer || !url) return;
+        catalogEquipmentContainer.style.opacity = '0.6';
+        try {
+            const response = await fetch(url, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                },
+            });
+            if (!response.ok) {
+                window.location.href = url;
+                return;
+            }
+            const data = await response.json();
+            if (typeof data.html === 'string') {
+                catalogEquipmentContainer.innerHTML = data.html;
+                if (pushHistory) {
+                    window.history.pushState({ catalogUrl: url }, '', url);
+                } else {
+                    window.history.replaceState({ catalogUrl: url }, '', url);
+                }
+                if (shouldScroll) {
+                    document.getElementById('catalogo-equipos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        } catch (error) {
+            window.location.href = url;
+        } finally {
+            catalogEquipmentContainer.style.opacity = '1';
+        }
+    }
+
+    const mobileCatalogMedia = window.matchMedia('(max-width: 767px)');
+    function syncCatalogPerPage(isInitial = false) {
+        if (!catalogEquipmentContainer) return;
+        const targetPerPage = mobileCatalogMedia.matches ? '6' : '12';
+        const currentUrl = new URL(window.location.href);
+        const currentPerPage = currentUrl.searchParams.get('per_page') || '12';
+        if (currentPerPage === targetPerPage) return;
+
+        currentUrl.searchParams.set('per_page', targetPerPage);
+        if (!isInitial) {
+            currentUrl.searchParams.set('page', '1');
+        }
+        loadCatalogPage(currentUrl.toString(), false, false);
+    }
+
+    if (mobileCatalogMedia.matches) {
+        syncCatalogPerPage(true);
+    }
+    mobileCatalogMedia.addEventListener('change', () => syncCatalogPerPage(false));
+
+    catalogEquipmentContainer?.addEventListener('click', (event) => {
+        if (event.target.closest('header, [data-main-nav]')) return;
+        const link = event.target.closest('[data-catalog-pagination] a');
+        if (!link) return;
+        event.preventDefault();
+        loadCatalogPage(link.href, true);
+    });
+
+    window.addEventListener('popstate', (event) => {
+        if (catalogEquipmentContainer && event.state && event.state.catalogUrl && !window.location.hash) {
+            loadCatalogPage(event.state.catalogUrl, false);
+        }
+    });
+
+    function closeMobileCategoryDrawer() {
+        if (!mobileCategoryDrawer) return;
+        mobileCategoryDrawer.classList.add('hidden');
+        mobileCategoryDrawer.classList.remove('flex');
+        openMobileCategoryBtn?.setAttribute('aria-expanded', 'false');
+    }
+
+    openMobileCategoryBtn?.addEventListener('click', () => {
+        if (!mobileCategoryDrawer) return;
+        mobileCategoryDrawer.classList.remove('hidden');
+        mobileCategoryDrawer.classList.add('flex');
+        openMobileCategoryBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    closeMobileCategoryBtn?.addEventListener('click', closeMobileCategoryDrawer);
+    mobileCategoryDrawer?.addEventListener('click', (event) => {
+        if (event.target === mobileCategoryDrawer) closeMobileCategoryDrawer();
+    });
     let equipmentDetailsPreviousFocus = null;
     let equipmentDetailsPreviousOverflow = '';
 

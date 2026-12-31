@@ -38,7 +38,7 @@ class PublicCatalogController extends Controller
     /**
      * Muestra el portal público de consulta de activos y catálogo institucional.
      */
-    public function index(Request $request, EquipmentSearchService $searchService, KitInventoryService $kitInventory): View
+    public function index(Request $request, EquipmentSearchService $searchService, KitInventoryService $kitInventory): View|JsonResponse
     {
         $isInternalCatalog = $request->routeIs('portal.catalog');
         $showInventoryCounts = $isInternalCatalog && Auth::check();
@@ -83,8 +83,12 @@ class PublicCatalogController extends Controller
             $query->whereRaw('1 = 0');
         }
 
+        $perPage = in_array((int) $request->input('per_page', 12), [6, 12], true)
+            ? (int) $request->input('per_page', 12)
+            : 12;
+
         $equipment = $query->latest()
-            ->paginate(12)
+            ->paginate($perPage)
             ->withQueryString();
 
         $categories = Category::where('is_active', true)
@@ -119,6 +123,18 @@ class PublicCatalogController extends Controller
                 return str_contains($haystack, $needle);
             })->values()
             : collect();
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'html' => view('public.partials.catalog-equipment', compact(
+                    'equipment',
+                    'friendlyNames',
+                    'isInternalCatalog',
+                    'showInventoryCounts',
+                    'catalogRoute'
+                ))->render(),
+            ]);
+        }
 
         return view('public.catalog', compact(
             'equipment',
