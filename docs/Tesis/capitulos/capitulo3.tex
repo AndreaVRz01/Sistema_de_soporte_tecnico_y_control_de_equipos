@@ -1005,36 +1005,6 @@ condition} & \texttt{enum ('excelente', 'bueno', 'regular', 'malo')} & NOT NULL,
 |>{\hsize=.8\hsize\raggedright\arraybackslash}X
 |>{\hsize=1.2\hsize\raggedright\arraybackslash}X
 |>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
-\hline %tabla failed_jobs
-\multicolumn{4}{|c|}{\textbf{tabla failed\_jobs}} \\
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-\hline
-\textbf{id (failed\_jobs)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la tarea fallida \\
-\hline
-\textbf{uuid} & \texttt{varchar(255)} & NOT NULL & UUID de la tarea fallida \\
-\hline
-\textbf{connection} & text & NOT NULL & Conexión a la cola de tareas \\
-\hline
-\textbf{queue} & text & NOT NULL & Cola de tareas \\
-\hline
-\textbf{payload} & longtext & NOT NULL & Payload de la tarea fallida \\
-\hline
-\textbf{exception} & longtext & NOT NULL & Excepción ocurrida \\
-\hline
-\textbf{failed\_at} & timestamp & NOT NULL, DEFAULT CURRENT\_TIMESTAMP & Fecha y hora del fallo \\
-\hline
-
-\caption{Diccionario de datos:  failed\_jobs}
-\end{xltabular}
-
-
-
-\begin{xltabular}{\textwidth}{
-|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
-|>{\hsize=.8\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
 \hline %tabla incidents
 \multicolumn{4}{|c|}{\textbf{tabla incidents}} \\
 \hline
@@ -1156,71 +1126,6 @@ condition} & \texttt{enum ('excelente', 'bueno', 'regular', 'malo')} & NOT NULL,
 
 
 
-\begin{xltabular}{\textwidth}{
-|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
-|>{\hsize=.8\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
-\hline %tabla jobs
-\multicolumn{4}{|c|}{\textbf{tabla jobs}} \\
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-\hline
-\textbf{id (jobs)} & \texttt{bigint(20)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador del trabajo \\
-\hline
-\textbf{queue} & \texttt{varchar(255)} & NOT NULL & Cola \\
-\hline
-\textbf{payload} & longtext & NOT NULL & Carga útil \\
-\hline
-\textbf{attempts} & \texttt{tinyint(3)} & NOT NULL & Intentos \\
-\hline
-\textbf{reserved\_at} & \texttt{int(10)} & NULL & Reservado a \\
-\hline
-\textbf{available\_at} & \texttt{int(10)} & NOT NULL & Disponible a \\
-\hline
-\textbf{created\_at} & \texttt{int(10)} & NOT NULL & Creado a \\
-\hline
-
-\caption{Diccionario de datos:  jobs}
-\end{xltabular}
-
-
-
-\begin{xltabular}{\textwidth}{
-|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
-|>{\hsize=.8\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
-\hline %tabla job_batches
-\multicolumn{4}{|c|}{\textbf{tabla job\_batches}} \\
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-\hline
-\textbf{id (job\_batches)} & \texttt{varchar(255)} & PRIMARY KEY, NOT NULL  & Identificador del lote de trabajos \\
-\hline
-\textbf{name} & \texttt{varchar(255)} & NOT NULL & Nombre \\
-\hline
-\textbf{total\_jobs} & \texttt{int(11)} & NOT NULL & Trabajos totales \\
-\hline
-\textbf{pending\_jobs} & \texttt{int(11)} & NOT NULL & Trabajos pendientes \\
-\hline
-\textbf{failed\_jobs} & \texttt{int(11)} & NOT NULL & Trabajos fallidos \\
-\hline
-\textbf{failed\_job\_ids} & longtext & NOT NULL & IDs de trabajos fallidos \\
-\hline
-\textbf{options} & mediumtext & NULL & Opciones \\
-\hline
-\textbf{cancelled\_at} & \texttt{int(11)} & NULL & Cancelado a \\
-\hline
-\textbf{created\_at} & \texttt{int(11)} & NOT NULL & Creado a \\
-\hline
-\textbf{finished\_at} & \texttt{int(11)} & NULL & Finalizado a \\
-\hline
-
-\caption{Diccionario de datos:  job\_batches}
-\end{xltabular}
-
-
 
 \begin{xltabular}{\textwidth}{
 |>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
@@ -1320,28 +1225,6 @@ condition} & \texttt{enum ('excelente', 'bueno', 'regular', 'malo')} & NOT NULL,
 \hline
 
 \caption{Diccionario de datos:  loan\_items}
-\end{xltabular}
-
-
-
-\begin{xltabular}{\textwidth}{
-|>{\hsize=.9\hsize\columncolor{gray!20}\raggedright\arraybackslash}X
-|>{\hsize=.8\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.2\hsize\raggedright\arraybackslash}X
-|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|}
-\hline %tabla migrations
-\multicolumn{4}{|c|}{\textbf{tabla migration}} \\
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-\hline
-\textbf{id (migrations)} & \texttt{int(10)} & PRIMARY KEY, NOT NULL, AUTO\_INCREMENT & Identificador de la migración \\
-\hline
-\textbf{migration} & \texttt{varchar(255)} & NOT NULL & Nombre de la migración \\
-\hline
-\textbf{batch} & \texttt{int(11)} & NOT NULL & Lote de la migración \\
-\hline
-
-\caption{Diccionario de datos:  migrations}
 \end{xltabular}
 
 
@@ -1786,18 +1669,6 @@ atributos:
 \textbf{updated\_at:} Fecha y hora de actualización, de tipo timestamp, permitiendo valores NULL.
 
 
-\textbf{Tabla: failed\_jobs}
-Almacena el registro de tareas en cola que fallaron durante su ejecución.
-atributos:
-\textbf{id:} Identificador de la tarea fallida, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
-\textbf{uuid:} UUID de la tarea fallida, de tipo varchar(255), con restricción NOT NULL.
-\textbf{connection:} Conexión a la cola de tareas, de tipo text, con restricción NOT NULL.
-\textbf{queue:} Cola de tareas, de tipo text, con restricción NOT NULL.
-\textbf{payload:} Payload de la tarea fallida, de tipo longtext, con restricción NOT NULL.
-\textbf{exception:} Excepción ocurrida, de tipo longtext, con restricción NOT NULL.
-\textbf{failed\_at:} Fecha y hora del fallo, de tipo timestamp, con restricciones NOT NULL, DEFAULT CURRENT TIMESTAMP.
-
-
 \textbf{Tabla: incidents}
 Gestiona los incidentes reportados sobre equipos o préstamos, incluyendo prioridad, estado, diagnóstico, costos y resolución.
 atributos:
@@ -1852,33 +1723,6 @@ atributos:
 \textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.
 
 
-\textbf{Tabla: jobs}
-Almacena los trabajos en cola pendientes o en procesamiento dentro del sistema.
-atributos:
-\textbf{id:} Identificador del trabajo, de tipo bigint (20), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
-\textbf{queue:} Cola, de tipo varchar(255), con restricción NOT NULL.
-\textbf{payload:} Carga útil, de tipo longtext, con restricción NOT NULL.
-\textbf{attempts:} Intentos, de tipo tinyint (3), con restricción NOT NULL.
-\textbf{reserved\_at:} Reservado a, de tipo int (10), permitiendo valores NULL.
-\textbf{available\_at:} Disponible a, de tipo int (10), con restricción NOT NULL.
-\textbf{created\_at:} Creado a, de tipo int (10), con restricción NOT NULL.
-
-
-\textbf{Tabla: job\_batches}
-Gestiona los lotes de trabajos ejecutados en conjunto y su estado de avance.
-atributos:
-\textbf{id:} Identificador del lote de trabajos, de tipo varchar(255), con restricciones PRIMARY KEY, NOT NULL.
-\textbf{name:} Nombre, de tipo varchar(255), con restricción NOT NULL.
-\textbf{total\_jobs:} Trabajos totales, de tipo int (11), con restricción NOT NULL.
-\textbf{pending\_jobs:} Trabajos pendientes, de tipo int (11), con restricción NOT NULL.
-\textbf{failed\_jobs:} Trabajos fallidos, de tipo int (11), con restricción NOT NULL.
-\textbf{failed\_job\_ids:} IDs de trabajos fallidos, de tipo longtext, con restricción NOT NULL.
-\textbf{options:} Opciones, de tipo mediumtext, permitiendo valores NULL.
-\textbf{cancelled\_at:} Cancelado a, de tipo int (11), permitiendo valores NULL.
-\textbf{created\_at:} Creado a, de tipo int (11), con restricción NOT NULL.
-\textbf{finished\_at:} Finalizado a, de tipo int (11), permitiendo valores NULL.
-
-
 \textbf{Tabla: loans}
 Administra las solicitudes, autorizaciones, entregas, devoluciones y estados de los préstamos de equipos o kits.
 atributos:
@@ -1922,14 +1766,6 @@ atributos:
 \textbf{returned\_at:} Fecha de devolución, de tipo timestamp, permitiendo valores NULL.
 \textbf{created\_at:} Fecha de creación, de tipo timestamp, permitiendo valores NULL.
 \textbf{updated\_at:} Fecha de actualización, de tipo timestamp, permitiendo valores NULL.  
-
-
-\textbf{Tabla: migrations}
-Lleva el control de las migraciones de base de datos ejecutadas en el sistema.
-atributos:
-\textbf{id:} Identificador de la migración, de tipo int (10), con restricciones PRIMARY KEY, NOT NULL, AUTO INCREMENT.
-\textbf{migration:} Nombre de la migración, de tipo varchar(255), con restricción NOT NULL.
-\textbf{batch:} Lote de la migración, de tipo int (11), con restricción NOT NULL.  
 
 
 \textbf{Tabla: movimientos\_refacciones}
